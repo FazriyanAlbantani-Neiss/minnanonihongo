@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1530">
+<title>Referensi Cepat — IKUZE JAPAN</title>
+<link rel="preconnect" href="../bab-1/index.html">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#5645d4; --primary-pressed:#4534b3; --primary-soft:#edeafb;
+  --navy:#0a1530; --navy-mid:#1a2a52; --navy-deep:#070f24;
+  --link:#0075de; --orange:#dd5b00; --green:#1aae39; --pink:#ff64c8;
+  --purple:#7b3ff2; --teal:#2a9d99; --yellow:#f5d75e; --red:#e03131;
+  --canvas:#ffffff; --surface:#f6f5f4; --surface-soft:#fafaf9;
+  --hairline:#e5e3df; --hairline-soft:#ede9e4; --hairline-strong:#c8c4be;
+  --ink:#1a1a1a; --ink-deep:#000; --slate:#5d5b54; --steel:#787671; --stone:#a4a097;
+  --font:'Inter',system-ui,'Segoe UI',sans-serif;
+  --jp:'Noto Sans JP','Hiragino Kaku Gothic ProN',Meiryo,sans-serif;
+  --r-md:8px; --r-lg:12px; --r-xl:16px; --r-full:9999px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+body{
+  font-family:var(--font);font-size:16px;line-height:1.55;color:var(--ink);
+  background:linear-gradient(180deg,var(--navy) 0%,var(--navy-mid) 55%,var(--navy) 100%);
+  background-attachment:fixed;min-height:100vh;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.jp{font-family:var(--jp)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+/* HEADER */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(10,21,48,0.94);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  padding-top:env(safe-area-inset-top,0px)}
+.topbar-inner{max-width:920px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.back-link{min-height:44px;color:#fff;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.1);padding:8px 16px;border-radius:var(--r-full);white-space:nowrap;
+  transition:background .15s}
+.back-link:active{background:rgba(255,255,255,0.24)}
+.topbar h1{color:#fff;font-size:15px;font-weight:800;letter-spacing:.4px;margin-left:auto;text-align:right}
+
+/* HERO */
+.hero{padding:30px 20px 14px;text-align:center;max-width:920px;margin:0 auto}
+.hero .eb{font-size:11px;color:#a4a097;text-transform:uppercase;letter-spacing:2.5px;font-weight:700;margin-bottom:10px}
+.hero h2{color:#fff;font-size:30px;font-weight:900;letter-spacing:.5px;line-height:1.1;margin-bottom:8px}
+.hero p{color:#a4a097;font-size:14px;max-width:520px;margin:0 auto;line-height:1.55}
+
+/* NAV PILLS — inside sticky header, full-bleed horizontal scroll */
+.pillnav{display:flex;gap:7px;overflow-x:auto;max-width:920px;margin:0 auto;
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));
+  background:rgba(7,15,36,0.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  border-top:1px solid rgba(255,255,255,0.06);scrollbar-width:none}
+.pillnav::-webkit-scrollbar{display:none}
+.pill{flex-shrink:0;font-size:13px;font-weight:600;color:#cfcde0;
+  background:rgba(255,255,255,0.08);padding:9px 14px;min-height:36px;
+  display:inline-flex;align-items:center;border-radius:var(--r-full);
+  white-space:nowrap;transition:background .15s,color .15s}
+.pill:active{background:var(--primary);color:#fff}
+.pill.active{background:var(--primary);color:#fff}
+
+/* CONTENT WRAP */
+.wrap{max-width:920px;margin:0 auto;padding:8px 16px 60px}
+section{margin-top:30px;scroll-margin-top:120px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.sec-num{font-family:var(--jp);font-size:13px;font-weight:700;color:#fff;
+  background:var(--primary);padding:3px 9px;border-radius:var(--r-full);white-space:nowrap}
+.sec-title{color:#fff;font-size:21px;font-weight:800;letter-spacing:-.2px}
+.sec-desc{color:#a4a097;font-size:14px;line-height:1.55;margin-bottom:16px}
+
+/* CARD / PANEL */
+.panel{background:var(--canvas);border-radius:var(--r-xl);padding:18px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.06);margin-bottom:14px}
+.panel h4{font-size:15px;font-weight:700;color:var(--ink-deep);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.panel h4 .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:var(--r-full);color:#fff}
+.tag.g1{background:var(--red)} .tag.g2{background:var(--link)} .tag.g3{background:var(--purple)}
+.panel p.lead{font-size:14px;color:var(--slate);line-height:1.6;margin-bottom:12px}
+
+/* TABLE BASE — mobile-first: fluid, wraps to fit small screens */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--hairline);border-radius:var(--r-lg);margin:6px 0 4px;position:relative}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--hairline-soft);
+  vertical-align:top;overflow-wrap:break-word;word-break:normal}
+thead th{background:var(--surface);font-weight:700;color:var(--slate);
+  font-size:11px;text-transform:uppercase;letter-spacing:.3px}
+tbody tr:nth-child(even){background:var(--surface-soft)}
+td .jp-cell{font-family:var(--jp);font-weight:600;color:var(--ink-deep);font-size:15px}
+td .ro{font-size:11px;color:var(--steel);display:block;margin-top:2px}
+
+/* WIDE tables (master, counter khusus): horizontal scroll + PINNED first column */
+.tbl-wide table{min-width:600px}
+.tbl-wide thead th{white-space:nowrap}
+.tbl-wide thead th:first-child{position:sticky;left:0;z-index:3;background:var(--surface)}
+.tbl-wide tbody td:first-child{
+  position:sticky;left:0;z-index:1;background:var(--canvas);
+  box-shadow:6px 0 10px -6px rgba(0,0,0,0.22)}
+.tbl-wide tbody tr:nth-child(even) td:first-child{background:var(--surface-soft)}
+
+/* PLAIN scroll table (single wide row, e.g. 1–10 counter) */
+.tbl-scroll table{min-width:540px}
+.tbl-scroll thead th,.tbl-scroll td{text-align:center}
+
+/* Scroll hint caption shown under scrollable tables on small screens */
+.scroll-note{display:none;margin-top:6px;font-size:11px;color:var(--steel);text-align:center}
+.form-label{font-weight:700;color:var(--ink-deep);white-space:nowrap}
+.form-label small{display:block;font-weight:500;color:var(--steel);font-size:11px}
+.hl{color:var(--primary);font-weight:700}
+.hg{color:var(--green);font-weight:700}
+.hr{color:var(--red);font-weight:700}
+.ho{color:var(--orange);font-weight:700}
+.note{font-size:12.5px;color:var(--steel);line-height:1.55;background:var(--surface);
+  border-radius:var(--r-md);padding:10px 12px;margin-top:10px}
+.note b{color:var(--ink-deep)}
+.kbd{font-family:var(--jp);background:var(--surface);border:1px solid var(--hairline);
+  border-radius:5px;padding:1px 6px;font-size:13px;font-weight:600;color:var(--ink-deep)}
+
+/* PILL ROW (chips) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:var(--r-full);background:var(--surface);color:var(--slate);border:1px solid var(--hairline)}
+.chip .jp{font-family:var(--jp);color:var(--ink-deep);font-weight:700}
+.chip b{color:var(--primary)}
+
+/* PARTIKEL / KEEGO 2-col */
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:680px){.grid2{grid-template-columns:1fr 1fr}}
+
+/* MAPPING INDEX */
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.idx-card{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-md);padding:10px 12px}
+.idx-card .n{font-size:11px;font-weight:700;color:var(--primary);letter-spacing:.5px}
+.idx-card .t{font-size:12.5px;color:var(--ink);font-weight:600;line-height:1.35;margin-top:2px}
+
+/* FORMULA BOX */
+.fbox{background:var(--surface);border-radius:var(--r-md);padding:12px 14px;font-size:14.5px;font-weight:600;text-align:center;margin:6px 0}
+.fbox .arrow{color:var(--stone);margin:0 6px}
+
+/* FOOTER */
+.foot{text-align:center;padding:30px 20px 50px;color:#7e7b94;font-size:12.5px;line-height:1.7}
+.foot b{color:#fff}
+
+/* LEGEND */
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--steel);margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+/* ============================================================
+   ROTATE / DESKTOP NOTICE (mobile portrait only)
+   ============================================================ */
+.rotate-notice{display:none}
+@media (max-width:900px) and (orientation:portrait){
+  .rotate-notice.show{
+    display:block;
+    max-width:920px;margin:0 auto 0;
+    padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(135deg,#dd5b00,#7b3ff2);
+    color:#fff;
+  }
+}
+.rotate-inner{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,0.14);
+  border-radius:14px;padding:12px 14px;
+}
+.rotate-icon{font-size:24px;flex-shrink:0;line-height:1}
+.rotate-text{flex:1;font-size:13px;line-height:1.5}
+.rotate-text strong{display:block;font-size:14px;font-weight:800;margin-bottom:2px}
+.rotate-text b{font-weight:800;background:rgba(255,255,255,0.22);padding:0 4px;border-radius:4px}
+.rotate-close{
+  flex-shrink:0;width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,0.25);color:#fff;font-size:14px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.rotate-close:active{background:rgba(255,255,255,0.4)}
+
+/* ============================================================
+   BEGINNER GUIDE (Panduan Pemula)
+   ============================================================ */
+.guide-panel{
+  background:var(--canvas);border-radius:var(--r-xl);padding:20px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.25);margin-bottom:18px;
+  border-left:5px solid var(--primary);
+}
+.guide-panel .gh{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.guide-panel .gh .emoji{font-size:26px}
+.guide-panel .gh h3{font-size:18px;font-weight:800;color:var(--ink-deep)}
+.guide-panel .gh p{font-size:12px;color:var(--steel);font-weight:600}
+.read-demo{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+  background:var(--primary-soft);border-radius:var(--r-md);padding:14px;margin:10px 0}
+.read-demo .item{text-align:center}
+.read-demo .label{font-size:10px;font-weight:700;color:var(--steel);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.read-demo .kanji{font-family:var(--jp);font-size:30px;font-weight:700;color:var(--ink-deep);line-height:1}
+.read-demo .romaji{font-size:15px;font-weight:700;color:var(--primary)}
+.read-demo .arti{font-size:14px;font-weight:600;color:var(--ink)}
+.read-demo .arr{color:var(--stone);font-size:18px;font-weight:700}
+.color-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(min-width:560px){.color-legend{grid-template-columns:1fr 1fr 1fr 1fr}}
+.cleg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--slate);background:var(--surface);border-radius:var(--r-md);padding:7px 9px}
+.cleg .dot{width:12px;height:12px;border-radius:4px;flex-shrink:0}
+.glossary{margin-top:14px;border:1px solid var(--hairline);border-radius:var(--r-md);overflow:hidden}
+.glossary .gitem{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid var(--hairline-soft);font-size:13px}
+.glossary .gitem:last-child{border-bottom:none}
+.glossary .gterm{font-weight:700;color:var(--ink-deep);min-width:110px;flex-shrink:0}
+.glossary .gterm .jp{font-family:var(--jp);color:var(--primary);font-weight:700}
+.glossary .gdef{color:var(--slate);line-height:1.5}
+.pron-hint{background:#fff8e1;border:1px solid #ffe082;border-radius:var(--r-md);padding:10px 12px;margin-top:10px;font-size:12.5px;color:#7a5c00;line-height:1.55}
+.pron-hint b{color:#5a4500}
+.tip-box{display:flex;gap:10px;align-items:flex-start;background:var(--primary-soft);border-radius:var(--r-md);padding:10px 12px;margin-top:10px;font-size:12.5px;color:var(--primary-deep);line-height:1.5}
+.tip-box .tip-ic{flex-shrink:0;font-size:16px}
+
+/* ============================================================
+   MOBILE OPTIMIZATION (Android / iPhone)
+   ============================================================ */
+@media (max-width:680px){
+  html{scroll-padding-top:120px}
+  /* Hero */
+  .hero{padding:22px 18px 10px}
+  .hero h2{font-size:26px}
+  .hero p{font-size:13.5px}
+  /* Section spacing */
+  section{margin-top:24px;scroll-margin-top:120px}
+  .sec-title{font-size:19px}
+  .sec-desc{font-size:13.5px;margin-bottom:12px}
+  .wrap{padding:8px 12px 56px}
+  /* Panels: less padding to maximize content width */
+  .panel{padding:14px}
+  .panel p.lead{font-size:13.5px}
+  /* Tables: tighter cells, slightly smaller kanji */
+  table{font-size:13px}
+  td .jp-cell{font-size:14px}
+  th,td{padding:9px 10px}
+  /* Notes & chips */
+  .note{font-size:12px;padding:9px 11px}
+  .chip{font-size:12px}
+  /* Peta bab grid: 2 columns on phone */
+  .idx-grid{grid-template-columns:repeat(2,1fr);gap:7px}
+  .idx-card{padding:9px 10px}
+  /* Legend wraps tighter */
+  .legend{gap:10px}
+  /* Show scroll hint under scrollable tables */
+  .scroll-note{display:block}
+  /* Pillnav fills width */
+  .pillnav{max-width:none}
+}
+
+/* Very small phones */
+@media (max-width:380px){
+  .hero h2{font-size:23px}
+  .panel{padding:12px}
+  table{font-size:12.5px}
+  td .jp-cell{font-size:13.5px}
+  th,td{padding:8px 9px}
+  .idx-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ===== Floating "back to top" button (mobile-friendly) ===== */
+.totop{
+  position:fixed;right:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  z-index:200;width:48px;height:48px;border-radius:50%;
+  background:var(--primary);color:#fff;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(86,69,212,0.45);
+  opacity:0;visibility:hidden;transform:translateY(12px);
+  transition:opacity .25s ease,visibility .25s ease,transform .25s ease;
+}
+.totop.show{opacity:1;visibility:visible;transform:translateY(0)}
+.totop:active{transform:scale(0.92)}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-link" href="../index.html">← Beranda</a>
+    <h1>IKUZE JAPAN</h1>
+  </div>
+  <nav class="pillnav">
+    <a class="pill" href="#peta">🗺️ Peta Bab</a>
+    <a class="pill" href="#golongan">① Golongan KK</a>
+    <a class="pill" href="#master">② Tabel Induk</a>
+    <a class="pill" href="#te">③ Bentuk Te</a>
+    <a class="pill" href="#sifat">④ Kata Sifat</a>
+    <a class="pill" href="#biasa">⑤ Sopan vs Biasa</a>
+    <a class="pill" href="#counter">⑥ Counter</a>
+    <a class="pill" href="#partikel">⑦ Partikel</a>
+    <a class="pill" href="#bentuk">⑧ Semua Bentuk</a>
+    <a class="pill" href="#keigo">⑨ Keigo</a>
+  </nav>
+</header>
+
+<!-- ===== ROTATE / DESKTOP NOTICE (mobile portrait) ===== -->
+<div class="rotate-notice show" id="rotateNotice">
+  <div class="rotate-inner">
+    <div class="rotate-icon">📱↻🖥️</div>
+    <div class="rotate-text">
+      <strong>Untuk hasil maksimal</strong>
+      Putar HP ke mode <b>lanskap (horizontal)</b> atau aktifkan menu <b>“Lihat situs desktop”</b> di browser. Tabel akan lebih mudah dibaca.
+    </div>
+    <button class="rotate-close" id="rotateClose" aria-label="Tutup pemberitahuan">✕</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eb">Buku Pegangan · Minna no Nihongo</div>
+  <h2>Referensi Cepat</h2>
+  <p>Semua tabel bentuk &amp; perubahan kata kerja, kata sifat, partikel, dan lainnya — dirangkum dari Bab 1–50. Dipakai untuk mengingat cepat saat belajar.</p>
+</div>
+
+<div class="wrap">
+
+<!-- ============ PETA BAB (dipindah ke paling awal) ============ -->
+<section id="peta">
+  <div class="sec-head"><span class="sec-num">0</span><span class="sec-title">Peta Materi per Bab</span></div>
+  <p class="sec-desc">Ringkasan bab mana membahas materi tata bahasa dan bentuk konjugasi apa. Jadikan ini peta navigasi sebelum mendalami tabel-tabel di bawah.</p>
+
+  <div class="panel">
+    <div class="idx-grid">
+      <div class="idx-card"><div class="n">BAB 4</div><div class="t">Bentuk Masu · waktu</div></div>
+      <div class="idx-card"><div class="n">BAB 8</div><div class="t">Kata sifat i &amp; na</div></div>
+      <div class="idx-card"><div class="n">BAB 11</div><div class="t">Counter / bilangan</div></div>
+      <div class="idx-card"><div class="n">BAB 12</div><div class="t">Sifat lampau · tara</div></div>
+      <div class="idx-card"><div class="n">BAB 14</div><div class="t">Bentuk Te</div></div>
+      <div class="idx-card"><div class="n">BAB 15</div><div class="t">Te: izin/larang/keadaan</div></div>
+      <div class="idx-card"><div class="n">BAB 17</div><div class="t">Bentuk Nai · kewajiban</div></div>
+      <div class="idx-card"><div class="n">BAB 18</div><div class="t">Bentuk Kamus · potensial</div></div>
+      <div class="idx-card"><div class="n">BAB 19</div><div class="t">Bentuk Ta · pengalaman</div></div>
+      <div class="idx-card"><div class="n">BAB 20</div><div class="t">Bentuk biasa (普通形)</div></div>
+      <div class="idx-card"><div class="n">BAB 25</div><div class="t">Tara · temo</div></div>
+      <div class="idx-card"><div class="n">BAB 27</div><div class="t">Potensial (可能形) · shika</div></div>
+      <div class="idx-card"><div class="n">BAB 29</div><div class="t">Te shimau</div></div>
+      <div class="idx-card"><div class="n">BAB 30</div><div class="t">Te aru · te oku</div></div>
+      <div class="idx-card"><div class="n">BAB 31</div><div class="t">Bentuk ajakan (意向形)</div></div>
+      <div class="idx-card"><div class="n">BAB 33</div><div class="t">Bentuk perintah (命令形)</div></div>
+      <div class="idx-card"><div class="n">BAB 35</div><div class="t">Bentuk Ba · nara</div></div>
+      <div class="idx-card"><div class="n">BAB 37</div><div class="t">Pasif (受身 / Ukemi)</div></div>
+      <div class="idx-card"><div class="n">BAB 40</div><div class="t">Te miru</div></div>
+      <div class="idx-card"><div class="n">BAB 43</div><div class="t">Te kuru · sou desu</div></div>
+      <div class="idx-card"><div class="n">BAB 48</div><div class="t">Kausatif (使役 / Shieki)</div></div>
+      <div class="idx-card"><div class="n">BAB 49</div><div class="t">Sonkeigo (hormat)</div></div>
+      <div class="idx-card"><div class="n">BAB 50</div><div class="t">Kenjougo (rendah hati)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 1. KLASIFIKASI GOLONGAN KATA KERJA ============ -->
+<section id="golongan">
+  <div class="sec-head"><span class="sec-num">1</span><span class="sec-title">Klasifikasi Golongan Kata Kerja</span></div>
+  <p class="sec-desc">Seluruh sistem konjugasi kata kerja bahasa Jepang bertumpu pada penentuan golongan. Setiap kata kerja diklasifikasikan ke dalam salah satu dari tiga golongan. Setelah golongan ditetapkan, pola perubahan bentuknya menjadi konsisten dan dapat diterapkan secara sistematis.</p>
+
+  <!-- METODE IDENTIFIKASI -->
+  <div class="panel">
+    <h4>Metode Identifikasi Golongan</h4>
+    <p class="lead">Identifikasi dilakukan secara berurutan dalam tiga tahap. Mulai dari pengecekan paling sederhana (Golongan III), lalu analisis bunyi vokal pada bentuk <span class="kbd">ます</span>, dan terakhir konfirmasi melalui bentuk kamus.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Tahap</th><th>Kriteria Pengujian</th><th>Hasil</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="form-label">Tahap 1<br><small>Uji Golongan III</small></td>
+            <td>Apakah kata kerja tersebut <span class="jp">する</span> <span class="ro">suru</span> atau <span class="jp">来る</span> <span class="ro">kuru</span>?</td>
+            <td><span class="tag g3">III</span> <b style="color:var(--purple)">Ya → Golongan III</b></td>
+          </tr>
+          <tr>
+            <td class="form-label">Tahap 2<br><small>Uji vokal -e-</small></td>
+            <td>Pada bentuk <span class="kbd">ます</span>, apakah bunyi sebelum <span class="kbd">ます</span> mengandung vokal <span class="hg">e</span>? (contoh: 食べます <span class="ro">ta-be-masu</span>)</td>
+            <td><span class="tag g2">II</span> <b style="color:var(--link)">Ya → Golongan II</b></td>
+          </tr>
+          <tr>
+            <td class="form-label">Tahap 3<br><small>Uji bentuk kamus</small></td>
+            <td>Apakah bentuk kamus berakhir <span class="ho">-iru</span> / <span class="ho">-eru</span>? (contoh: <span class="jp">見る</span> <span class="ro">mi-ru</span>, <span class="jp">起きる</span> <span class="ro">oki-ru</span>)</td>
+            <td><span class="tag g2">II</span> <b style="color:var(--link)">Ya → Golongan II</b> <span style="color:var(--red)">(periksa pengecualian!)</span></td>
+          </tr>
+          <tr>
+            <td class="form-label">Default<br><small>Selain di atas</small></td>
+            <td>Bentuk kamus berakhir suku kata lain: <span class="ho">-ku, -gu, -su, -tsu, -nu, -bu, -mu, -u</span></td>
+            <td><span class="tag g1">I</span> <b style="color:var(--red)">Golongan I</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">Pada <b>Tahap 2 &amp; 3</b>, kata kerja dengan vokal <span class="hg">e</span> sebelum <span class="kbd">ます</span> (seperti <span class="jp">食べます</span> <span class="ro">tabemasu</span>) <b>selalu</b> Golongan II. Namun kata kerja dengan vokal <span class="ho">i</span> sebelum <span class="kbd">ます</span> <b>bisa Golongan I atau II</b> — oleh karena itu wajib dikonfirmasi melalui bentuk kamus (Tahap 3) dan daftar pengecualian di bawah.</div>
+  </div>
+
+  <!-- GOLONGAN I -->
+  <div class="panel" style="border-left:5px solid var(--red)">
+    <h4><span class="tag g1">I</span> Golongan I — Godan (五段形)</h4>
+    <p class="lead">Golongan terbesar, mencakup mayoritas kata kerja bahasa Jepang. Disebut <b>Godan</b> (<span class="jp">五段</span>, "lima baris") karena huruf akhir kata kerja dapat berpindah ke lima kolom vokal (<span class="ho">a · i · u · e · o</span>) sesuai bentuk yang dibentuk. Bentuk kamus selalu berakhir vokal <span class="ho">-u</span>.</p>
+    <table>
+      <thead><tr><th>Bentuk Kamus</th><th>Bunyi</th><th>Makna</th><th>Akhiran</th></tr></thead>
+      <tbody>
+        <tr><td><span class="jp-cell">書く</span><span class="ro">kaku</span></td><td>ka-ku</td><td>menulis</td><td class="ho">〜ku</td></tr>
+        <tr><td><span class="jp-cell">泳ぐ</span><span class="ro">oyogu</span></td><td>oyo-gu</td><td>berenang</td><td class="ho">〜gu</td></tr>
+        <tr><td><span class="jp-cell">話す</span><span class="ro">hanasu</span></td><td>hana-su</td><td>berbicara</td><td class="ho">〜su</td></tr>
+        <tr><td><span class="jp-cell">待つ</span><span class="ro">matsu</span></td><td>ma-tsu</td><td>menunggu</td><td class="ho">〜tsu</td></tr>
+        <tr><td><span class="jp-cell">遊ぶ</span><span class="ro">asobu</span></td><td>aso-bu</td><td>bermain</td><td class="ho">〜bu</td></tr>
+        <tr><td><span class="jp-cell">飲む</span><span class="ro">nomu</span></td><td>no-mu</td><td>minum</td><td class="ho">〜mu</td></tr>
+        <tr><td><span class="jp-cell">買う</span><span class="ro">kau</span></td><td>ka-u</td><td>membeli</td><td class="ho">〜u</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Mekanisme perubahan: huruf akhir diganti ke kolom vokal yang sesuai. Contoh pada <span class="jp">書く</span> <span class="ro">kaku</span>: <span class="jp">書<span class="hl">き</span>ます</span> <span class="ro">ka-kimasu</span> (kolom <span class="hg">i</span>), <span class="jp">書<span class="hl">か</span>ない</span> <span class="ro">ka-kanai</span> (kolom <span class="ho">a</span>), <span class="jp">書<span class="hl">い</span>て</span> <span class="ro">ka-ite</span> (kolom <span class="hg">i</span>).</div>
+  </div>
+
+  <!-- GOLONGAN II -->
+  <div class="panel" style="border-left:5px solid var(--link)">
+    <h4><span class="tag g2">II</span> Golongan II — Ichidan (一段形)</h4>
+    <p class="lead">Kata kerja yang bentuk kamusnya berakhir <span class="hg">-iru</span> atau <span class="hg">-eru</span>. Disebut <b>Ichidan</b> (<span class="jp">一段</span>, "satu baris") karena konjugasinya sederhana: cukup membuang <span class="kbd">る</span> <span class="ro">ru</span> lalu menambahkan akhiran bentuk yang dituju. Dua sub-kelompok dibedakan berdasarkan vokal sebelum <span class="kbd">る</span>:</p>
+    <table>
+      <thead><tr><th>Sub-kelompok</th><th>Bentuk Kamus</th><th>Bunyi</th><th>Bentuk ます</th><th>Makna</th></tr></thead>
+      <tbody>
+        <tr><td class="form-label" style="color:var(--link)">-eru<br><small>vokal e</small></td><td><span class="jp-cell">食べる</span><span class="ro">taberu</span></td><td>ta-be-ru</td><td><span class="jp-cell">食べます</span><span class="ro">tabemasu</span></td><td>makan</td></tr>
+        <tr><td class="form-label" style="color:var(--link)">-eru<br><small>vokal e</small></td><td><span class="jp-cell">教える</span><span class="ro">oshieru</span></td><td>oshie-ru</td><td><span class="jp-cell">教えます</span><span class="ro">oshiemasu</span></td><td>mengajar</td></tr>
+        <tr><td class="form-label" style="color:var(--link)">-eru<br><small>vokal e</small></td><td><span class="jp-cell">寝る</span><span class="ro">neru</span></td><td>ne-ru</td><td><span class="jp-cell">寝ます</span><span class="ro">nemasu</span></td><td>tidur</td></tr>
+        <tr><td class="form-label" style="color:var(--link)">-iru<br><small>vokal i</small></td><td><span class="jp-cell">見る</span><span class="ro">miru</span></td><td>mi-ru</td><td><span class="jp-cell">見ます</span><span class="ro">mimasu</span></td><td>melihat</td></tr>
+        <tr><td class="form-label" style="color:var(--link)">-iru<br><small>vokal i</small></td><td><span class="jp-cell">起きる</span><span class="ro">okiru</span></td><td>oki-ru</td><td><span class="jp-cell">起きます</span><span class="ro">okimasu</span></td><td>bangun</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Catatan penting mengenai <span class="jp">見ます</span> <span class="ro">mimasu</span>:</b> Bentuk <span class="kbd">ます</span>-nya memiliki vokal <span class="ho">i</span> (<span class="jp">見<span class="ho">ま</span>す</span>), yang oleh pemula sering dikira ciri Golongan I. Namun karena bentuk kamusnya berakhir <span class="hg">-iru</span> (<span class="jp">見る</span> <span class="ro">miru</span>), kata ini <b>tergolong Golongan II</b> dan konjugasinya mengikuti pola Ichidan. Inilah mengapa uji vokal <span class="ho">i</span> saja tidak cukup — selalu konfirmasi dengan bentuk kamus.</div>
+  </div>
+
+  <!-- KASUS KHUSUS / PENGECUALIAN -->
+  <div class="panel" style="border-left:5px solid var(--orange);background:#fffdf7">
+    <h4><span class="tag" style="background:var(--orange)">!</span> Kasus Khusus — Pengecualian Golongan</h4>
+    <p class="lead">Kata-kata berikut bentuk kamusnya berakhir <span class="ho">-iru</span> atau <span class="ho">-eru</span>, sehingga <b>secara lahiriah menyerupai Golongan II</b>. Namun kenyataannya <b>tergolong Golongan I</b> dan mengikuti pola konjugasi Godan. Daftar ini wajib dihafal karena menjadi sumber kesalahan paling umum.</p>
+    <table>
+      <thead><tr><th>Bentuk Kamus</th><th>Bunyi</th><th>Bentuk ます</th><th>Golongan Aktual</th><th>Makna</th></tr></thead>
+      <tbody>
+        <tr><td><span class="jp-cell">帰る</span><span class="ro">kaeru</span></td><td>kae-ru</td><td><span class="jp-cell">帰ります</span><span class="ro">kaerimasu</span></td><td><span class="tag g1">I</span></td><td>pulang</td></tr>
+        <tr><td><span class="jp-cell">入る</span><span class="ro">hairu</span></td><td>hai-ru</td><td><span class="jp-cell">入ります</span><span class="ro">hairimasu</span></td><td><span class="tag g1">I</span></td><td>masuk</td></tr>
+        <tr><td><span class="jp-cell">走る</span><span class="ro">hashiru</span></td><td>hashi-ru</td><td><span class="jp-cell">走ります</span><span class="ro">hashirimasu</span></td><td><span class="tag g1">I</span></td><td>berlari</td></tr>
+        <tr><td><span class="jp-cell">知る</span><span class="ro">shiru</span></td><td>shi-ru</td><td><span class="jp-cell">知ります</span><span class="ro">shirimasu</span></td><td><span class="tag g1">I</span></td><td>mengetahui</td></tr>
+        <tr><td><span class="jp-cell">切る</span><span class="ro">kiru</span></td><td>ki-ru</td><td><span class="jp-cell">切ります</span><span class="ro">kirimasu</span></td><td><span class="tag g1">I</span></td><td>memotong</td></tr>
+        <tr><td><span class="jp-cell">限る</span><span class="ro">kagiru</span></td><td>kagi-ru</td><td><span class="jp-cell">限ります</span><span class="ro">kagirimasu</span></td><td><span class="tag g1">I</span></td><td>terbatas</td></tr>
+        <tr><td><span class="jp-cell">滑る</span><span class="ro">suberu</span></td><td>sube-ru</td><td><span class="jp-cell">滑ります</span><span class="ro">suberimasu</span></td><td><span class="tag g1">I</span></td><td>tergelincir</td></tr>
+        <tr><td><span class="jp-cell">蹴る</span><span class="ro">keru</span></td><td>ke-ru</td><td><span class="jp-cell">蹴ります</span><span class="ro">kerimasu</span></td><td><span class="tag g1">I</span></td><td>menendang</td></tr>
+        <tr><td><span class="jp-cell">減る</span><span class="ro">heru</span></td><td>he-ru</td><td><span class="jp-cell">減ります</span><span class="ro">herimasu</span></td><td><span class="tag g1">I</span></td><td>berkurang</td></tr>
+        <tr><td><span class="jp-cell">焦る</span><span class="ro">aseru</span></td><td>ase-ru</td><td><span class="jp-cell">焦ります</span><span class="ro">aserimasu</span></td><td><span class="tag g1">I</span></td><td>tergesa-gesa</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Cara membedakan secara andal:</b> Kata Golongan II yang berakhir <span class="ho">-iru</span>/<span class="ho">-eru</span> membentuk <span class="kbd">ます</span> dengan <b>melepas</b> <span class="kbd">る</span> secara langsung (<span class="jp">見る</span>→<span class="jp">見ます</span>). Sedangkan pengecualian Golongan I di atas <b>mengubah</b> suku kata (<span class="jp">帰る</span>→<span class="jp">帰<span class="hl">り</span>ます</span>, bukan <span class="hr">帰ます</span>). Bila ragu, periksa kamus.</div>
+  </div>
+
+  <!-- GOLONGAN III -->
+  <div class="panel" style="border-left:5px solid var(--purple)">
+    <h4><span class="tag g3">III</span> Golongan III — Tidak Beraturan (不規則形)</h4>
+    <p class="lead">Hanya terdiri dari dua kata kerja yang tidak mengikuti pola reguler mana pun. Konjugasinya bersifat idiosinkratik dan harus dihafal secara individual. Karena jumlahnya terbatas, penguasaannya relatif mudah.</p>
+    <table>
+      <thead><tr><th>Bentuk Kamus</th><th>Bunyi</th><th>Bentuk ます</th><th>Makna</th></tr></thead>
+      <tbody>
+        <tr><td><span class="jp-cell">する</span><span class="ro">suru</span></td><td>su-ru</td><td><span class="jp-cell">します</span><span class="ro">shimasu</span></td><td>melakukan</td></tr>
+        <tr><td><span class="jp-cell">来る</span><span class="ro">kuru</span></td><td>ku-ru</td><td><span class="jp-cell">来ます</span><span class="ro">kimasu</span></td><td>datang</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><span class="jp">する</span> <span class="ro">suru</span> sangat produktif — dapat bergabung dengan banyak kata benda untuk membentuk kata kerja baru: <span class="jp">勉強する</span> <span class="ro">benkyou suru</span> (belajar), <span class="jp">勉強します</span> <span class="ro">benkyou shimasu</span>.</div>
+  </div>
+</section>
+
+<!-- ============ 2. TABEL INDUK ============ -->
+<section id="master">
+  <div class="sec-head"><span class="sec-num">2</span><span class="sec-title">Tabel Induk Konjugasi</span></div>
+  <p class="sec-desc">Satu tabel ini menampilkan SEMUA bentuk kata kerja. Geser ke samping di HP. Contoh perwakilan tiap golongan; terapkan pola yang sama ke kata kerja lain.</p>
+
+  <div class="legend">
+    <span><i style="background:var(--red)"></i> Gol 1 (kau・kaku)</span>
+    <span><i style="background:var(--link)"></i> Gol 2 (taberu)</span>
+    <span><i style="background:var(--purple)"></i> Gol 3 (suru・kuru)</span>
+  </div>
+
+  <div class="panel" style="padding:12px">
+    <div class="tbl-wrap tbl-wide">
+      <table>
+        <thead>
+          <tr>
+            <th>Bentuk</th>
+            <th>書く <span style="font-weight:400;color:var(--steel)">G1</span></th>
+            <th>飲む <span style="font-weight:400;color:var(--steel)">G1</span></th>
+            <th>話す <span style="font-weight:400;color:var(--steel)">G1</span></th>
+            <th>食べる <span style="font-weight:400;color:var(--steel)">G2</span></th>
+            <th>する <span style="font-weight:400;color:var(--steel)">G3</span></th>
+            <th>来る <span style="font-weight:400;color:var(--steel)">G3</span></th>
+            <th>Bab</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="form-label">Jisho <small>辞書 (jisho) · kamus</small></td><td><span class="jp-cell">書く</span><span class="ro">kaku</span></td><td><span class="jp-cell">飲む</span><span class="ro">nomu</span></td><td><span class="jp-cell">話す</span><span class="ro">hanasu</span></td><td><span class="jp-cell">食べる</span><span class="ro">taberu</span></td><td><span class="jp-cell">する</span><span class="ro">suru</span></td><td><span class="jp-cell">来る</span><span class="ro">kuru</span></td><td>4</td></tr>
+          <tr><td class="form-label">Masu <small>丁寧 (teinei) · sopan</small></td><td><span class="jp-cell">書きます</span><span class="ro">kakimasu</span></td><td><span class="jp-cell">飲みます</span><span class="ro">nomimasu</span></td><td><span class="jp-cell">話します</span><span class="ro">hanashimasu</span></td><td><span class="jp-cell">食べます</span><span class="ro">tabemasu</span></td><td><span class="jp-cell">します</span><span class="ro">shimasu</span></td><td><span class="jp-cell">来ます</span><span class="ro">kimasu</span></td><td>4</td></tr>
+          <tr><td class="form-label">Nai <small>否定 (hitei) · tidak</small></td><td><span class="jp-cell">書かない</span><span class="ro">kakanai</span></td><td><span class="jp-cell">飲まない</span><span class="ro">nomanai</span></td><td><span class="jp-cell">話さない</span><span class="ro">hanasanai</span></td><td><span class="jp-cell">食べない</span><span class="ro">tabenai</span></td><td><span class="jp-cell">しない</span><span class="ro">shinai</span></td><td><span class="jp-cell">来ない</span><span class="ro">konai</span></td><td>17</td></tr>
+          <tr><td class="form-label">Te <small>て (te) · sambung</small></td><td><span class="jp-cell">書いて</span><span class="ro">kaite</span></td><td><span class="jp-cell">飲んで</span><span class="ro">nonde</span></td><td><span class="jp-cell">話して</span><span class="ro">hanashite</span></td><td><span class="jp-cell">食べて</span><span class="ro">tabete</span></td><td><span class="jp-cell">して</span><span class="ro">shite</span></td><td><span class="jp-cell">来て</span><span class="ro">kite</span></td><td>14</td></tr>
+          <tr><td class="form-label">Ta <small>過去 (kako) · lampau</small></td><td><span class="jp-cell">書いた</span><span class="ro">kaita</span></td><td><span class="jp-cell">飲んだ</span><span class="ro">nonda</span></td><td><span class="jp-cell">話した</span><span class="ro">hanashita</span></td><td><span class="jp-cell">食べた</span><span class="ro">tabeta</span></td><td><span class="jp-cell">した</span><span class="ro">shita</span></td><td><span class="jp-cell">来た</span><span class="ro">kita</span></td><td>19</td></tr>
+          <tr><td class="form-label">Kanou <small>可能 (kanou) · bisa</small></td><td><span class="jp-cell">書ける</span><span class="ro">kakeru</span></td><td><span class="jp-cell">飲める</span><span class="ro">nomeru</span></td><td><span class="jp-cell">話せる</span><span class="ro">hanaseru</span></td><td><span class="jp-cell">食べられる</span><span class="ro">taberareru</span></td><td><span class="jp-cell">できる</span><span class="ro">dekiru</span></td><td><span class="jp-cell">来られる</span><span class="ro">korareru</span></td><td>27</td></tr>
+          <tr><td class="form-label">Ukemi <small>受身 (ukemi) · pasif</small></td><td><span class="jp-cell">書かれる</span><span class="ro">kakareru</span></td><td><span class="jp-cell">飲まれる</span><span class="ro">nomareru</span></td><td><span class="jp-cell">話される</span><span class="ro">hanasareru</span></td><td><span class="jp-cell">食べられる</span><span class="ro">taberareru</span></td><td><span class="jp-cell">される</span><span class="ro">sareru</span></td><td><span class="jp-cell">来られる</span><span class="ro">korareru</span></td><td>37</td></tr>
+          <tr><td class="form-label">Shieki <small>使役 (shieki) · menyuruh</small></td><td><span class="jp-cell">書かせる</span><span class="ro">kakaseru</span></td><td><span class="jp-cell">飲ませる</span><span class="ro">nomaseru</span></td><td><span class="jp-cell">話させる</span><span class="ro">hanasaseru</span></td><td><span class="jp-cell">食べさせる</span><span class="ro">tabesaseru</span></td><td><span class="jp-cell">させる</span><span class="ro">saseru</span></td><td><span class="jp-cell">来させる</span><span class="ro">kosaseru</span></td><td>48</td></tr>
+          <tr><td class="form-label">Meirei <small>命令 (meirei) · perintah</small></td><td><span class="jp-cell">書け</span><span class="ro">kake</span></td><td><span class="jp-cell">飲め</span><span class="ro">nome</span></td><td><span class="jp-cell">話せ</span><span class="ro">hanase</span></td><td><span class="jp-cell">食べろ</span><span class="ro">tabero</span></td><td><span class="jp-cell">しろ</span><span class="ro">shiro</span></td><td><span class="jp-cell">来い</span><span class="ro">koi</span></td><td>33</td></tr>
+          <tr><td class="form-label">Ba <small>条件 (jouken) · jika</small></td><td><span class="jp-cell">書けば</span><span class="ro">kakeba</span></td><td><span class="jp-cell">飲めば</span><span class="ro">nomeba</span></td><td><span class="jp-cell">話せば</span><span class="ro">hanaseba</span></td><td><span class="jp-cell">食べれば</span><span class="ro">tabereba</span></td><td><span class="jp-cell">すれば</span><span class="ro">sureba</span></td><td><span class="jp-cell">来れば</span><span class="ro">kureba</span></td><td>35</td></tr>
+          <tr><td class="form-label">Tara <small>〜たら (tara) · jika</small></td><td><span class="jp-cell">書いたら</span><span class="ro">kaitara</span></td><td><span class="jp-cell">飲んだら</span><span class="ro">nondara</span></td><td><span class="jp-cell">話したら</span><span class="ro">hanashitara</span></td><td><span class="jp-cell">食べたら</span><span class="ro">tabetara</span></td><td><span class="jp-cell">したら</span><span class="ro">shitara</span></td><td><span class="jp-cell">来たら</span><span class="ro">kitara</span></td><td>25</td></tr>
+          <tr><td class="form-label">I <small>意向 (ikou) · ajakan</small></td><td><span class="jp-cell">書こう</span><span class="ro">kakou</span></td><td><span class="jp-cell">飲もう</span><span class="ro">nomou</span></td><td><span class="jp-cell">話そう</span><span class="ro">hanasou</span></td><td><span class="jp-cell">食べよう</span><span class="ro">tabeyou</span></td><td><span class="jp-cell">しよう</span><span class="ro">shiyou</span></td><td><span class="jp-cell">来よう</span><span class="ro">koyou</span></td><td>31</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Isi tabel bisa digeser horizontal.</b> Tara (§11) = bentuk <span class="kbd">ta</span> + <span class="kbd">ら</span>. Te &amp; Ta bentuknya identik, hanya beda akhiran (<span class="jp">て</span>/<span class="jp">た</span>, <span class="jp">で</span>/<span class="jp">だ</span>).</div>
+  </div>
+</section>
+
+<!-- ============ 3. BENTUK TE ============ -->
+<section id="te">
+  <div class="sec-head"><span class="sec-num">3</span><span class="sec-title">Aturan Bentuk Te (て)</span></div>
+  <p class="sec-desc">Bentuk Te dipakai hampir di semua bab (14–31, 36, 39–44). Ada 4 aturan kelompok berdasarkan akhiran Golongan 1. Dasar: Bab 14.</p>
+
+  <div class="panel">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Akhiran kamus (Gol 1)</th><th>Ubah ke</th><th>Contoh</th></tr></thead>
+        <tbody>
+          <tr><td class="hl">〜い・ち・り</td><td class="hg">〜って</td><td><span class="jp-cell">買う→買って</span><span class="ro">kau→katte</span> · <span class="jp-cell">待つ→待って</span><span class="ro">matsu→matte</span></td></tr>
+          <tr><td class="hl">〜み・び・に</td><td class="hg">〜んで</td><td><span class="jp-cell">飲む→飲んで</span><span class="ro">nomu→nonde</span> · <span class="jp-cell">遊ぶ→遊んで</span><span class="ro">asobu→asonde</span></td></tr>
+          <tr><td class="hl">〜き</td><td class="hg">〜いて</td><td><span class="jp-cell">書く→書いて</span><span class="ro">kaku→kaite</span></td></tr>
+          <tr><td class="hl">〜ぎ</td><td class="hg">〜いで</td><td><span class="jp-cell">泳ぐ→泳いで</span><span class="ro">oyogu→oyoide</span></td></tr>
+          <tr><td class="hl">〜し</td><td class="hg">〜して</td><td><span class="jp-cell">話す→話して</span><span class="ro">hanasu→hanashite</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Golongan 2:</b> buang <span class="kbd">る</span> + <span class="kbd">て</span> → <span class="jp">食べる→食べて</span>. <b>Golongan 3:</b> <span class="jp">する→して</span>, <span class="jp">来る→来て</span>. <b>Pengecualian terkenal:</b> <span class="jp">行く→行<span class="hr">って</span></span> (bukan 行いて).</div>
+  </div>
+
+  <div class="panel">
+    <h4>Lanjutan Bentuk Te yang sering muncul</h4>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Pola</th><th>Makna</th><th>Contoh</th><th>Bab</th></tr></thead>
+        <tbody>
+          <tr><td><span class="jp-cell">〜てください</span><span class="ro">~te kudasai</span></td><td>silakan ～</td><td><span class="jp-cell">書いてください</span><span class="ro">kaite kudasai</span></td><td>14</td></tr>
+          <tr><td><span class="jp-cell">〜ています</span><span class="ro">~te imasu</span></td><td>sedang / keadaan</td><td><span class="jp-cell">食べています</span><span class="ro">tabete imasu</span></td><td>14·15</td></tr>
+          <tr><td><span class="jp-cell">〜てもいいです</span><span class="ro">~te mo ii desu</span></td><td>boleh ～</td><td><span class="jp-cell">帰ってもいいです</span><span class="ro">kaette mo ii desu</span></td><td>15</td></tr>
+          <tr><td><span class="jp-cell">〜てはいけません</span><span class="ro">~te wa ikemasen</span></td><td>jangan ～</td><td><span class="jp-cell">吸ってはいけません</span><span class="ro">sutte wa ikemasen</span></td><td>15</td></tr>
+          <tr><td><span class="jp-cell">〜てから</span><span class="ro">~te kara</span></td><td>setelah ～</td><td><span class="jp-cell">食べてから</span><span class="ro">tabete kara</span></td><td>16</td></tr>
+          <tr><td><span class="jp-cell">〜てしまいます</span><span class="ro">~te shimaimasu</span></td><td>terlanjur / sampai habis</td><td><span class="jp-cell">食べてしまいました</span><span class="ro">tabete shimaimashita</span></td><td>29</td></tr>
+          <tr><td><span class="jp-cell">〜てあります</span><span class="ro">~te arimasu</span></td><td>telah disiapkan</td><td><span class="jp-cell">貼ってあります</span><span class="ro">hatte arimasu</span></td><td>30</td></tr>
+          <tr><td><span class="jp-cell">〜ておきます</span><span class="ro">~te okimasu</span></td><td>menyiapkan sebelumnya</td><td><span class="jp-cell">買っておきます</span><span class="ro">katte okimasu</span></td><td>30</td></tr>
+          <tr><td><span class="jp-cell">〜てみます</span><span class="ro">~te mimasu</span></td><td>mencoba ～</td><td><span class="jp-cell">食べてみます</span><span class="ro">tabete mimasu</span></td><td>40</td></tr>
+          <tr><td><span class="jp-cell">〜てきます</span><span class="ro">~te kimasu</span></td><td>pergi sebentar lalu kembali</td><td><span class="jp-cell">買ってきます</span><span class="ro">katte kimasu</span></td><td>43</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. KATA SIFAT ============ -->
+<section id="sifat">
+  <div class="sec-head"><span class="sec-num">4</span><span class="sec-title">Kata Sifat i &amp; na</span></div>
+  <p class="sec-desc">Dua jenis kata sifat dengan pola perubahan berbeda. Dasar: Bab 8 &amp; 12.</p>
+
+  <div class="grid2">
+    <div class="panel">
+      <h4><span class="tag g1">i</span> Kata Sifat-i</h4>
+      <p class="lead">Berakhir <span class="hl">〜い</span> (contoh: <span class="jp">高い</span> takai). Contoh: <span class="jp">高い</span>.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Bentuk</th><th> bentuk</th></tr></thead>
+          <tbody>
+            <tr><td>Afirmatif</td><td><span class="jp-cell">高い</span><span class="ro">takai</span></td></tr>
+            <tr><td>Negatif</td><td><span class="jp-cell">高くない</span><span class="ro">takakunai</span></td></tr>
+            <tr><td>Lampau</td><td><span class="jp-cell">高かった</span><span class="ro">takakatta</span></td></tr>
+            <tr><td>Lampau negatif</td><td><span class="jp-cell">高くなかった</span><span class="ro">takakunakatta</span></td></tr>
+            <tr><td>Sopan (+desu)</td><td><span class="jp-cell">高いです</span><span class="ro">takai desu</span></td></tr>
+            <tr><td>Te (sambung)</td><td><span class="jp-cell">高くて</span><span class="ro">takakute</span></td></tr>
+            <tr><td>Keterangan ( adverbia)</td><td><span class="jp-cell">高く</span><span class="ro">takaku</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note"><b>Perhatian:</b> <span class="jp">いい</span> (ii, baik) → lampau <span class="jp"><span class="hr">よ</span>かった</span> (tidak いかった). <span class="jp">高いです</span> = sopan, <span class="jp">高くないです</span> atau <span class="jp">高くありません</span> = negatif sopan.</div>
+    </div>
+
+    <div class="panel">
+      <h4><span class="tag g2">na</span> Kata Sifat-na</h4>
+      <p class="lead">Ditambah <span class="hl">な</span> sebelum kata benda (contoh: <span class="jp">静かな</span> shizukana). Perubahannya seperti kata benda + desu.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Bentuk</th><th>Contoh (静か)</th></tr></thead>
+          <tbody>
+            <tr><td>Afirmatif</td><td><span class="jp-cell">静かです</span><span class="ro">shizuka desu</span></td></tr>
+            <tr><td>Negatif</td><td><span class="jp-cell">静かじゃありません</span><span class="ro">shizuka ja arimasen</span></td></tr>
+            <tr><td>Lampau</td><td><span class="jp-cell">静かでした</span><span class="ro">shizuka deshita</span></td></tr>
+            <tr><td>Lampau negatif</td><td><span class="jp-cell">静かじゃありませんでした</span><span class="ro">shizuka ja arimasen deshita</span></td></tr>
+            <tr><td>Te (sambung)</td><td><span class="jp-cell">静かで</span><span class="ro">shizuka de</span></td></tr>
+            <tr><td>Sebelum benda</td><td><span class="jp-cell">静かな部屋</span><span class="ro">shizuka na heya</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">Sifat-na dipakai tanpa <span class="kbd">な</span> di akhir kalimat (<span class="jp">この部屋は静かです</span>), tapi <b>dengan</b> <span class="kbd">な</span> bila menerangkan kata benda (<span class="jp">静かな部屋</span>).</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SOPAN VS BIASA ============ -->
+<section id="biasa">
+  <div class="sec-head"><span class="sec-num">5</span><span class="sec-title">Bentuk Sopan vs Biasa</span></div>
+  <p class="sec-desc">Bab 20. Bandingkan bentuk sopan (～です/ます) dan bentuk biasa (untuk percakapan santai &amp; tulisan). Ini juga dipakai di pola lain (toki, koto ga aru, dll).</p>
+
+  <div class="panel">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Jenis</th><th>Sopan (丁寧)</th><th>Biasa (普通)</th></tr></thead>
+        <tbody>
+          <tr><td>KK afirmatif</td><td><span class="jp-cell">書きます</span><span class="ro">kakimasu</span></td><td><span class="jp-cell">書く</span><span class="ro">kaku</span></td></tr>
+          <tr><td>KK negatif</td><td><span class="jp-cell">書きません</span><span class="ro">kakimasen</span></td><td><span class="jp-cell">書かない</span><span class="ro">kakanai</span></td></tr>
+          <tr><td>KK lampau</td><td><span class="jp-cell">書きました</span><span class="ro">kakimashita</span></td><td><span class="jp-cell">書いた</span><span class="ro">kaita</span></td></tr>
+          <tr><td>KK lampau negatif</td><td><span class="jp-cell">書きませんでした</span><span class="ro">kakimasen deshita</span></td><td><span class="jp-cell">書かなかった</span><span class="ro">kakanakatta</span></td></tr>
+          <tr><td>Sifat-i</td><td><span class="jp-cell">高いです</span><span class="ro">takai desu</span></td><td><span class="jp-cell">高い</span><span class="ro">takai</span></td></tr>
+          <tr><td>Sifat-i negatif</td><td><span class="jp-cell">高くないです</span><span class="ro">takakunai desu</span></td><td><span class="jp-cell">高くない</span><span class="ro">takakunai</span></td></tr>
+          <tr><td>Sifat-na</td><td><span class="jp-cell">静かです</span><span class="ro">shizuka desu</span></td><td><span class="jp-cell">静かだ</span><span class="ro">shizuka da</span></td></tr>
+          <tr><td>Kata benda</td><td><span class="jp-cell">学生です</span><span class="ro">gakusei desu</span></td><td><span class="jp-cell">学生だ</span><span class="ro">gakusei da</span></td></tr>
+          <tr><td>Pertanyaan</td><td><span class="jp-cell">書きますか</span><span class="ro">kakimasu ka</span></td><td><span class="jp-cell">書く？</span><span class="ro">kaku?</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chips">
+      <span class="chip">Jawaban santai YA → <b class="jp">うん</b></span>
+      <span class="chip">Jawaban santai TIDAK → <b class="jp">ううん</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. COUNTER ============ -->
+<section id="counter">
+  <div class="sec-head"><span class="sec-num">6</span><span class="sec-title">Kata Bantu Bilangan (Counter)</span></div>
+  <p class="sec-desc">Bab 11. Bahasa Jepang memakai "counter" berbeda untuk tiap jenis benda. Hanya <span class="hl">1～10</span> yang bentuknya tak beraturan dan harus dihafal.</p>
+
+  <div class="panel">
+    <h4>Hitungan umum &amp; wadah (〜つ)</h4>
+    <div class="tbl-wrap tbl-scroll">
+      <table>
+        <thead><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+        <tbody>
+          <tr><td><span class="jp-cell">一つ</span><span class="ro">hitotsu</span></td><td><span class="jp-cell">二つ</span><span class="ro">futatsu</span></td><td><span class="jp-cell">三つ</span><span class="ro">mittsu</span></td><td><span class="jp-cell">四つ</span><span class="ro">yottsu</span></td><td><span class="jp-cell">五つ</span><span class="ro">itsutsu</span></td><td><span class="jp-cell">六つ</span><span class="ro">muttsu</span></td><td><span class="jp-cell">七つ</span><span class="ro">nanatsu</span></td><td><span class="jp-cell">八つ</span><span class="ro">yattsu</span></td><td><span class="jp-cell">九つ</span><span class="ro">kokonotsu</span></td><td><span class="jp-cell">十</span><span class="ro">too</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><span class="jp">〜つ</span> dipakai untuk benda umum. Untuk angka <b>11+</b> atau abstrak, gunakan <span class="jp">〜個</span>(ko).</div>
+  </div>
+
+  <div class="panel">
+    <h4>Counter khusus (1–10) — perhatikan yang menyimpang</h4>
+    <div class="tbl-wrap tbl-wide">
+      <table>
+        <thead><tr><th>Benda</th><th>1</th><th>2</th><th>3</th><th>4</th><th>6</th><th>8</th><th>10</th></tr></thead>
+        <tbody>
+          <tr><td>Orang <span class="jp">(人)</span></td><td><span class="jp-cell">一人</span><span class="ro">hitori</span></td><td><span class="jp-cell">二人</span><span class="ro">futari</span></td><td><span class="jp-cell">三人</span><span class="ro">sannin</span></td><td><span class="jp-cell">四人</span><span class="ro">yonin</span></td><td><span class="jp-cell">六人</span><span class="ro">rokunin</span></td><td><span class="jp-cell">八人</span><span class="ro">hachinin</span></td><td><span class="jp-cell">十人</span><span class="ro">juunin</span></td></tr>
+          <tr><td>Benda datar <span class="jp">(枚)</span></td><td><span class="jp-cell">一枚</span><span class="ro">ichimai</span></td><td><span class="jp-cell">二枚</span><span class="ro">nimai</span></td><td><span class="jp-cell">三枚</span><span class="ro">sanmai</span></td><td><span class="jp-cell">四枚</span><span class="ro">yomai</span></td><td><span class="jp-cell">六枚</span><span class="ro">rokumai</span></td><td><span class="jp-cell">八枚</span><span class="ro">hachimai</span></td><td><span class="jp-cell">十枚</span><span class="ro">jumai</span></td></tr>
+          <tr><td>Buku/tongkat <span class="jp">(本)</span></td><td><span class="jp-cell">一本</span><span class="ro">ippon</span></td><td><span class="jp-cell">二本</span><span class="ro">nihon</span></td><td><span class="jp-cell">三本</span><span class="ro">sanbon</span></td><td><span class="jp-cell">四本</span><span class="ro">yonhon</span></td><td><span class="jp-cell">六本</span><span class="ro">roppon</span></td><td><span class="jp-cell">八本</span><span class="ro">happon</span></td><td><span class="jp-cell">十本</span><span class="ro">juppon</span></td></tr>
+          <tr><td>Kali <span class="jp">(回)</span></td><td><span class="jp-cell">一回</span><span class="ro">ikkai</span></td><td><span class="jp-cell">二回</span><span class="ro">nikai</span></td><td><span class="jp-cell">三回</span><span class="ro">sankai</span></td><td><span class="jp-cell">四回</span><span class="ro">yonkai</span></td><td><span class="jp-cell">六回</span><span class="ro">rokkai</span></td><td><span class="jp-cell">八回</span><span class="ro">hakkai</span></td><td><span class="jp-cell">十回</span><span class="ro">jukkai</span></td></tr>
+          <tr><td>Mesin <span class="jp">(台)</span></td><td><span class="jp-cell">一台</span><span class="ro">ichidai</span></td><td><span class="jp-cell">二台</span><span class="ro">nidai</span></td><td><span class="jp-cell">三台</span><span class="ro">sandai</span></td><td><span class="jp-cell">四台</span><span class="ro">yondai</span></td><td><span class="jp-cell">六台</span><span class="ro">rokudai</span></td><td><span class="jp-cell">八台</span><span class="ro">hachidai</span></td><td><span class="jp-cell">十台</span><span class="ro">judai</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Hati-hati bacaan <b class="jp">4</b>=yon/shi, <b class="jp">7</b>=nana/shichi, <b class="jp">9</b>=ku/kyuu yang berbeda tiap counter. Tanya "berapa" = <span class="jp">何〜</span> (nan〜): <span class="jp">何人</span>(nannin), <span class="jp">何枚</span>(nanmai), <span class="jp">何個</span>(nanko). Berapa lama = <span class="jp">どのくらい</span>.</div>
+  </div>
+</section>
+
+<!-- ============ 7. PARTIKEL ============ -->
+<section id="partikel">
+  <div class="sec-head"><span class="sec-num">7</span><span class="sec-title">Ringkasan Partikel</span></div>
+  <p class="sec-desc">Partikel dijabar bertahap dari Bab 1. Ini kumpulan fungsinya untuk membantu membedakan.</p>
+
+  <div class="panel">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Partikel</th><th>Fungsi utama</th><th>Contoh</th><th>Bab</th></tr></thead>
+        <tbody>
+          <tr><td><span class="jp-cell">は</span> <span class="ro">wa</span></td><td>penanda topik</td><td><span class="jp-cell">私は学生です</span><span class="ro">watashi wa gakusei desu</span></td><td>1</td></tr>
+          <tr><td><span class="jp-cell">も</span> <span class="ro">mo</span></td><td>juga</td><td><span class="jp-cell">私も学生です</span><span class="ro">watashi mo gakusei desu</span></td><td>1</td></tr>
+          <tr><td><span class="jp-cell">の</span> <span class="ro">no</span></td><td>milik / penghubung benda</td><td><span class="jp-cell">私の本</span><span class="ro">watashi no hon</span></td><td>1·38</td></tr>
+          <tr><td><span class="jp-cell">を</span> <span class="ro">o</span></td><td>objek langsung</td><td><span class="jp-cell">ご飯を食べる</span><span class="ro">gohan o taberu</span></td><td>6</td></tr>
+          <tr><td><span class="jp-cell">に</span> <span class="ro">ni</span></td><td>tujuan / waktu / ada</td><td><span class="jp-cell">7時に学校に行く</span><span class="ro">shichiji ni gakkou ni iku</span></td><td>4·5·7</td></tr>
+          <tr><td><span class="jp-cell">で</span> <span class="ro">de</span></td><td>tempat aksi / alat / cara</td><td><span class="jp-cell">バスで行く</span><span class="ro">basu de iku</span></td><td>5·6</td></tr>
+          <tr><td><span class="jp-cell">と</span> <span class="ro">to</span></td><td>bersama / dan</td><td><span class="jp-cell">友達と行く</span><span class="ro">tomodachi to iku</span></td><td>5·6</td></tr>
+          <tr><td><span class="jp-cell">へ</span> <span class="ro">e</span></td><td>arah tujuan</td><td><span class="jp-cell">日本へ行く</span><span class="ro">nihon e iku</span></td><td>5</td></tr>
+          <tr><td><span class="jp-cell">が</span> <span class="ro">ga</span></td><td>subjek / suka·pandai·ada</td><td><span class="jp-cell">車がある</span><span class="ro">kuruma ga aru</span></td><td>9·10</td></tr>
+          <tr><td><span class="jp-cell">から</span> <span class="ro">kara</span></td><td>dari / karena / mulai</td><td><span class="jp-cell">9時から</span><span class="ro">kuji kara</span></td><td>3·9</td></tr>
+          <tr><td><span class="jp-cell">まで</span> <span class="ro">made</span></td><td>sampai</td><td><span class="jp-cell">5時まで</span><span class="ro">goji made</span></td><td>4</td></tr>
+          <tr><td><span class="jp-cell">や</span> <span class="ro">ya</span></td><td>dan (tidak lengkap)</td><td><span class="jp-cell">りんごやみかん</span><span class="ro">ringo ya mikan</span></td><td>6</td></tr>
+          <tr><td><span class="jp-cell">ね</span> <span class="ro">ne</span></td><td>kan? (konfirmasi)</td><td><span class="jp-cell">いい天気ですね</span><span class="ro">ii tenki desu ne</span></td><td>21</td></tr>
+          <tr><td><span class="jp-cell">しか</span> <span class="ro">shika</span></td><td>hanya (+negatif)</td><td><span class="jp-cell">一つしかない</span><span class="ro">hitotsu shika nai</span></td><td>27</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>は vs が:</b> <span class="kbd">は</span> menandai <i>topik</i> yang sudah dikenal; <span class="kbd">が</span> menandai <i>subjek baru/informasi baru</i> dan wajib dipakai dengan kata suka(<span class="jp">好き</span>), pandai(<span class="jp">上手</span>), ada/tidak(<span class="jp">ある/いる</span>), keinginan(<span class="jp">欲しい</span>).</div>
+  </div>
+</section>
+
+<!-- ============ 8. SEMUA BENTUK ============ -->
+<section id="bentuk">
+  <div class="sec-head"><span class="sec-num">8</span><span class="sec-title">Semua Bentuk &amp; Maknanya</span></div>
+  <p class="sec-desc">Daftar cepat semua bentuk yang diajarkan beserta makna dan contoh. Lihat Tabel Induk (§2) untuk bentuk kata kerjanya.</p>
+
+  <div class="panel">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Bentuk</th><th>Nama Jepang</th><th>Makna</th><th>Contoh</th><th>Bab</th></tr></thead>
+        <tbody>
+          <tr><td class="form-label">Masu</td><td><span class="jp-cell">丁寧形</span><span class="ro">teineikei</span></td><td>bentuk sopan</td><td><span class="jp-cell">書きます</span><span class="ro">kakimasu</span></td><td>4</td></tr>
+          <tr><td class="form-label">Te</td><td><span class="jp-cell">て形</span><span class="ro">te-kei</span></td><td>sambung / permintaan</td><td><span class="jp-cell">書いてください</span><span class="ro">kaite kudasai</span></td><td>14</td></tr>
+          <tr><td class="form-label">Nai</td><td><span class="jp-cell">ない形</span><span class="ro">nai-kei</span></td><td>negatif / larangan</td><td><span class="jp-cell">書かない / 書くな</span><span class="ro">kakanai / kakuna</span></td><td>17·33</td></tr>
+          <tr><td class="form-label">Jisho</td><td><span class="jp-cell">辞書形</span><span class="ro">jishokei</span></td><td>bentuk kamus</td><td><span class="jp-cell">書く</span><span class="ro">kaku</span></td><td>18</td></tr>
+          <tr><td class="form-label">Ta</td><td><span class="jp-cell">た形</span><span class="ro">ta-kei</span></td><td>lampau / pengalaman</td><td><span class="jp-cell">書いたことがある</span><span class="ro">kaita koto ga aru</span></td><td>19</td></tr>
+          <tr><td class="form-label">Kanou</td><td><span class="jp-cell">可能形</span><span class="ro">kanoukei</span></td><td>bisa / mampu</td><td><span class="jp-cell">書ける</span><span class="ro">kakeru</span></td><td>27</td></tr>
+          <tr><td class="form-label">Meirei</td><td><span class="jp-cell">命令形</span><span class="ro">meireikei</span></td><td>perintah keras</td><td><span class="jp-cell">書け</span><span class="ro">kake</span></td><td>33</td></tr>
+          <tr><td class="form-label">Ba</td><td><span class="jp-cell">仮定形</span><span class="ro">kateikei</span></td><td>jika (kondisi)</td><td><span class="jp-cell">書けば</span><span class="ro">kakeba</span></td><td>35</td></tr>
+          <tr><td class="form-label">Tara</td><td><span class="jp-cell">〜たら</span><span class="ro">tara</span></td><td>jika / ketika</td><td><span class="jp-cell">書いたら</span><span class="ro">kaitara</span></td><td>25</td></tr>
+          <tr><td class="form-label">I (kō)</td><td><span class="jp-cell">意向形</span><span class="ro">ikoukei</span></td><td>ajakan / niat</td><td><span class="jp-cell">書こう</span><span class="ro">kakou</span></td><td>31</td></tr>
+          <tr><td class="form-label">Ukemi</td><td><span class="jp-cell">受身</span><span class="ro">ukemi</span></td><td>pasif</td><td><span class="jp-cell">書かれる</span><span class="ro">kakareru</span></td><td>37</td></tr>
+          <tr><td class="form-label">Shieki</td><td><span class="jp-cell">使役</span><span class="ro">shieki</span></td><td>menyuruh / membiarkan</td><td><span class="jp-cell">書かせる</span><span class="ro">kakaseru</span></td><td>48</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. KEIGO ============ -->
+<section id="keigo">
+  <div class="sec-head"><span class="sec-num">9</span><span class="sec-title">Keigo — Bahasa Hormat &amp; Rendah Hati</span></div>
+  <p class="sec-desc">Bab 49 (Sonkeigo = hormat untuk orang lain) &amp; Bab 50 (Kenjougo = rendah hati untuk diri sendiri). Bandingkan tiga tingkatan kata kerja yang sama.</p>
+
+  <div class="panel">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Biasa</th><th>Sopan (Teineigo)</th><th>Hormat (Sonkeigo)</th><th>Rendah hati (Kenjougo)</th></tr></thead>
+        <tbody>
+          <tr><td><span class="jp-cell">行く・来る</span><span class="ro">iku / kuru</span></td><td><span class="jp-cell">行きます</span><span class="ro">ikimasu</span></td><td><span class="jp-cell">いらっしゃる</span><span class="ro">irassharu</span></td><td><span class="jp-cell">参る</span><span class="ro">mairu</span></td></tr>
+          <tr><td><span class="jp-cell">いる</span><span class="ro">iru</span></td><td><span class="jp-cell">います</span><span class="ro">imasu</span></td><td><span class="jp-cell">いらっしゃる</span><span class="ro">irassharu</span></td><td><span class="jp-cell">おります</span><span class="ro">orimasu</span></td></tr>
+          <tr><td><span class="jp-cell">する</span><span class="ro">suru</span></td><td><span class="jp-cell">します</span><span class="ro">shimasu</span></td><td><span class="jp-cell">なさる</span><span class="ro">nasaru</span></td><td><span class="jp-cell">いたす</span><span class="ro">itasu</span></td></tr>
+          <tr><td><span class="jp-cell">言う</span><span class="ro">iu</span></td><td><span class="jp-cell">言います</span><span class="ro">iimasu</span></td><td><span class="jp-cell">おっしゃる</span><span class="ro">ossharu</span></td><td><span class="jp-cell">申す</span><span class="ro">mousu</span></td></tr>
+          <tr><td><span class="jp-cell">見る</span><span class="ro">miru</span></td><td><span class="jp-cell">見ます</span><span class="ro">mimasu</span></td><td><span class="jp-cell">ご覧になる</span><span class="ro">goran ni naru</span></td><td><span class="jp-cell">拝見する</span><span class="ro">haiken suru</span></td></tr>
+          <tr><td><span class="jp-cell">食べる・飲む</span><span class="ro">taberu / nomu</span></td><td><span class="jp-cell">食べます</span><span class="ro">tabemasu</span></td><td><span class="jp-cell">召し上がる</span><span class="ro">meshiagaru</span></td><td><span class="jp-cell">いただく</span><span class="ro">itadaku</span></td></tr>
+          <tr><td><span class="jp-cell">聞く</span><span class="ro">kiku</span></td><td><span class="jp-cell">聞きます</span><span class="ro">kikimasu</span></td><td><span class="jp-cell">—</span></td><td><span class="jp-cell">伺う</span><span class="ro">ukagau</span></td></tr>
+          <tr><td><span class="jp-cell">会う</span><span class="ro">au</span></td><td><span class="jp-cell">会います</span><span class="ro">aimasu</span></td><td><span class="jp-cell">—</span></td><td><span class="jp-cell">お目にかかる</span><span class="ro">ome ni kakaru</span></td></tr>
+          <tr><td><span class="jp-cell">知っている</span><span class="ro">shitte iru</span></td><td><span class="jp-cell">知っています</span><span class="ro">shitte imasu</span></td><td><span class="jp-cell">ご存じです</span><span class="ro">gozonji desu</span></td><td><span class="jp-cell">存じております</span><span class="ro">zonjite orimasu</span></td></tr>
+          <tr><td><span class="jp-cell">もらう</span><span class="ro">morau</span></td><td><span class="jp-cell">もらいます</span><span class="ro">moraimasu</span></td><td><span class="jp-cell">—</span></td><td><span class="jp-cell">いただく</span><span class="ro">itadaku</span></td></tr>
+          <tr><td><span class="jp-cell">くれる</span><span class="ro">kureru</span></td><td><span class="jp-cell">くれます</span><span class="ro">kuremasu</span></td><td><span class="jp-cell">くださる</span><span class="ro">kudasaru</span></td><td><span class="jp-cell">—</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Sonkeiki (hormat):</b> dipakai untuk tindakan <i>orang yang dihormati</i>. <b>Kenjougo (rendah hati):</b> untuk tindakan <i>diri sendiri</i> saat berbicara dengan orang yang dihormati. <b>Pola umum:</b> Sonkeigo <span class="jp">お＋ます-stem＋になる</span>; Kenjougo <span class="jp">お＋ます-stem＋する/いたす</span> → <span class="jp">書く→お書きになる / お書きする</span>.</div>
+  </div>
+</section>
+
+</div>
+
+<!-- FOOTER -->
+<div class="foot">
+  <div><b>IKUZE JAPAN</b> · Referensi Cepat — Minna no Nihongo 1–50</div>
+  <div style="margin-top:4px">Tabel ini ringkasan belajar, bukan pengganti tiap bab.</div>
+  <div style="margin-top:8px"><a class="back-link" href="../index.html" style="display:inline-flex">← Kembali ke daftar bab</a></div>
+</div>
+
+<!-- ===== Floating back-to-top button ===== -->
+<button class="totop" id="toTop" aria-label="Kembali ke atas">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+</button>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---- 0. Rotate notice close ---- */
+  var rClose = document.getElementById('rotateClose');
+  var rNotice = document.getElementById('rotateNotice');
+  if(rClose && rNotice){
+    rClose.addEventListener('click', function(){
+      rNotice.classList.remove('show');
+      try{ sessionStorage.setItem('ikuzeRotateDismissed','1'); }catch(e){}
+    });
+    try{
+      if(sessionStorage.getItem('ikuzeRotateDismissed') === '1'){
+        rNotice.classList.remove('show');
+      }
+    }catch(e){}
+  }
+
+  /* ---- 1. Scroll hint caption di bawah tabel yang bisa digeser ---- */
+  document.querySelectorAll('.tbl-wrap').forEach(function(wrap){
+    function check(){
+      var scrollable = wrap.scrollWidth - wrap.clientWidth > 6;
+      var note = wrap.nextElementSibling;
+      // hanya tampilkan caption di layar kecil (CSS kontrol .scroll-note)
+      if(scrollable && !wrap.dataset.hint){
+        wrap.dataset.hint = '1';
+        var el = document.createElement('div');
+        el.className = 'scroll-note';
+        el.textContent = '← geser tabel untuk lihat semua →';
+        wrap.parentNode.insertBefore(el, wrap.nextSibling);
+      }
+    }
+    check();
+    window.addEventListener('load', check);
+  });
+
+  /* ---- 2. Active pill (scroll spy) ---- */
+  var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
+  var sections = pills.map(function(p){
+    var id = p.getAttribute('href').slice(1);
+    return { id:id, el:document.getElementById(id), pill:p };
+  }).filter(function(s){ return s.el; });
+
+  if('IntersectionObserver' in window && sections.length){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          sections.forEach(function(s){
+            if(s.el === entry.target){
+              s.pill.classList.add('active');
+              // gulir pill aktif agar terlihat
+              var pr = s.pill.getBoundingClientRect();
+              var nav = s.pill.parentNode;
+              if(pr.left < nav.scrollLeft || pr.right > nav.scrollLeft + nav.clientWidth){
+                nav.scrollTo({ left: s.pill.offsetLeft - 12, behavior:'smooth' });
+              }
+            } else {
+              s.pill.classList.remove('active');
+            }
+          });
+        }
+      });
+    }, { rootMargin:'-45% 0px -50% 0px', threshold:0 });
+    sections.forEach(function(s){ spy.observe(s.el); });
+  }
+
+  /* ---- 3. Floating back-to-top ---- */
+  var toTop = document.getElementById('toTop');
+  if(toTop){
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 500){ toTop.classList.add('show'); }
+      else { toTop.classList.remove('show'); }
+    }, { passive:true });
+    toTop.addEventListener('click', function(){
+      window.scrollTo({ top:0, behavior:'smooth' });
+    });
+  }
+})();
+</script>
+
+<!-- 
+  ============================================================
+  POPUP KOMUNITAS IKUZE JAPAN  (snippet reusable)
+  ------------------------------------------------------------
+  - Murni HTML/CSS/JS, TANPA PHP, TANPA batasan VIP/non-VIP.
+    Semua pengunjung melihat popup ini.
+  - Kotak popup BISA DIGULIR (scroll) ke bawah karena tombolnya
+    akan banyak. Tombol tutup (X) tetap menempel di atas.
+  - Untuk MENAMBAH TOMBOL BARU: cukup tambahkan elemen <a class="popup-btn">
+    di dalam <div class="popup-btns"> di bawah.
+  - Muncul otomatis 5 detik setelah halaman dibuka, sekali per
+    sesi tab (sessionStorage) agar tidak mengganggu.
+  ============================================================
+-->
+
+<!-- ===== STYLES (ter-scoped di bawah #community-popup agar tidak bentrok) ===== -->
+<style>
+#community-popup{
+  position:fixed;inset:0;z-index:99998;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  background:rgba(7,15,36,0.74);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity 300ms ease,visibility 300ms ease;
+}
+#community-popup.show{
+  opacity:1;visibility:visible;pointer-events:auto;
+}
+#community-popup .popup-box{
+  position:relative;
+  display:flex;flex-direction:column;
+  width:100%;max-width:380px;
+  max-height:85vh;                 /* batas tinggi -> bikin scroll */
+  overflow:hidden;                 /* box sendiri tidak scroll, isi .popup-scroll yg scroll */
+  background:linear-gradient(180deg,#0a1530 0%,#1a2a52 100%);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:22px;
+  box-shadow:0 24px 64px -12px rgba(0,0,0,0.6);
+  transform:translateY(18px) scale(0.96);
+  transition:transform 320ms cubic-bezier(0.34,1.56,0.64,1);
+}
+#community-popup.show .popup-box{transform:translateY(0) scale(1);}
+
+/* Header non-scroll: tombol X selalu terlihat walau isi digulir */
+#community-popup .popup-head{
+  position:relative;flex-shrink:0;
+  display:flex;justify-content:flex-end;
+  padding:12px 12px 0;
+}
+#community-popup .popup-close-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,0.12);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;
+  transition:background 150ms ease,transform 120ms ease;
+}
+#community-popup .popup-close-btn:hover{background:rgba(255,255,255,0.22);}
+#community-popup .popup-close-btn:active{transform:scale(0.9);}
+
+/* Area konten yang digulir */
+#community-popup .popup-scroll{
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:4px 22px 26px;
+}
+#community-popup .popup-scroll::-webkit-scrollbar{width:6px;}
+#community-popup .popup-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.22);border-radius:99px;}
+#community-popup .popup-scroll::-webkit-scrollbar-track{background:transparent;}
+
+#community-popup .popup-badge-icon{
+  width:92px;height:92px;border-radius:50%;
+  margin:2px auto 14px;
+  background:linear-gradient(135deg,#ff64c8,#7b3ff2,#5645d4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:42px;line-height:1;
+  box-shadow:0 10px 28px rgba(123,63,242,0.45);
+}
+#community-popup .popup-title{
+  font-size:22px;font-weight:800;letter-spacing:0.5px;
+  margin-bottom:6px;color:#fff;
+}
+#community-popup .popup-sub{
+  font-size:14px;color:#b9b6c4;line-height:1.55;
+  margin-bottom:20px;
+}
+#community-popup .popup-btns{
+  display:flex;flex-direction:column;gap:10px;
+}
+#community-popup .popup-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;min-height:50px;padding:0 16px;
+  border-radius:13px;font-size:15px;font-weight:700;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:transform 120ms ease,filter 150ms ease,box-shadow 150ms ease;
+  font-family:inherit;
+}
+#community-popup .popup-btn:hover{filter:brightness(1.05);}
+#community-popup .popup-btn:active{transform:scale(0.98);}
+#community-popup .popup-btn .ic{font-size:18px;}
+#community-popup .popup-btn.wa{background:#25D366;color:#06210f;box-shadow:0 6px 16px rgba(37,211,102,0.3);}
+#community-popup .popup-btn.grp{background:#ffffff;color:#0a1530;}
+#community-popup .popup-btn.alt{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.18);}
+
+#community-popup .popup-footnote{
+  margin-top:18px;font-size:11px;color:#7e7b94;line-height:1.5;
+}
+
+@media (max-width:380px){
+  #community-popup .popup-scroll{padding:4px 16px 22px;}
+  #community-popup .popup-title{font-size:20px;}
+}
+</style>
+
+<!-- ===== POPUP MARKUP ===== -->
+<div id="community-popup" aria-hidden="true">
+  <div class="popup-box" role="dialog" aria-modal="true" aria-label="Komunitas IKUZE JAPAN">
+    <!-- Header (tidak ikut scroll) -->
+    <div class="popup-head">
+      <button type="button" class="popup-close-btn" data-ikuze-close="1" aria-label="Tutup">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <!-- Konten yang bisa digulir -->
+    <div class="popup-scroll">
+      <div class="popup-badge-icon">&#x1F1EF;&#x1F1F5;</div>
+      <div class="popup-title">IKUZE JAPAN</div>
+      <p class="popup-sub">Gabung komunitas belajar bahasa Jepang kami! Pilih salah satu tombol di bawah untuk terhubung dengan kami.</p>
+      <div class="popup-btns">
+        <!-- TAMBAHKAN TOMBOL BARU DI BAWAH SINI -->
+        <a href="https://whatsapp.com/channel/0029Vb7hzsdDzgTKCVpmJI0Y" target="_blank" rel="noopener" class="popup-btn wa">
+          <span class="ic">&#x1F4E2;</span> Ikuti Saluran WA
+        </a>
+        <a href="https://chat.whatsapp.com/DmVyvk8Twuc7ozZXUsgO9f" target="_blank" rel="noopener" class="popup-btn grp">
+          <span class="ic">&#x1F4AC;</span> Gabung Grup JFT
+        </a>
+        <a href="https://chat.whatsapp.com/CigMsJAw9biGfRkQSRgHbU" target="_blank" rel="noopener" class="popup-btn grp">
+          <span class="ic">&#x1F5E3;&#xFE0F;</span> Gabung Grup Kaiwa
+        </a>
+        <!-- Contoh tombol tambahan (salin & ubah untuk menambah): -->
+        <!-- <a href="LINK-ANDA" target="_blank" rel="noopener" class="popup-btn alt"><span class="ic">&#x2B50;</span> Tombol Baru</a> -->
+      </div>
+      <p class="popup-footnote">Gratis &amp; terbuka untuk semua. Sampai jumpa di grup! &#x1F44B;</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIKA TAMPIL/TUTUP ===== -->
+<script>
+(function(){
+  'use strict';
+  if(window.__ikuzePopupInit){return;}
+  window.__ikuzePopupInit=true;
+
+  var POPUP_KEY='ikuzePopupShown';
+  var DELAY_MS=5000;                       // muncul setelah 5 detik
+
+  function getPopup(){return document.getElementById('community-popup');}
+
+  function showPopup(){
+    var p=getPopup();if(!p){return;}
+    p.classList.add('show');
+    p.setAttribute('aria-hidden','false');
+    try{sessionStorage.setItem(POPUP_KEY,'1');}catch(e){}
+  }
+  function closePopup(){
+    var p=getPopup();if(!p){return;}
+    p.classList.remove('show');
+    p.setAttribute('aria-hidden','true');
+  }
+  window.closeIkuzePopup=closePopup;       // expose agar tombol lain bisa panggil
+
+  // Klik area gelap luar -> tutup
+  document.addEventListener('click',function(e){
+    if(e.target&&e.target.id==='community-popup'){closePopup();}
+  });
+  // Tombol X -> tutup
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('[data-ikuze-close]'):null;
+    if(t){closePopup();}
+  });
+  // Tombol Escape -> tutup
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePopup();}});
+
+  // Cek apakah sudah tampil di sesi tab ini
+  var shown=false;
+  try{shown=sessionStorage.getItem(POPUP_KEY)==='1';}catch(e){}
+
+  if(!shown){
+    if(document.readyState==='loading'){
+      document.addEventListener('DOMContentLoaded',function(){setTimeout(showPopup,DELAY_MS);});
+    }else{
+      setTimeout(showPopup,DELAY_MS);
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

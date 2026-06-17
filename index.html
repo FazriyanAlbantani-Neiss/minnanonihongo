@@ -316,6 +316,39 @@ img,svg{display:block;max-width:100%}
 .card:nth-child(3){animation-delay:320ms}
 .card:nth-child(4){animation-delay:400ms}
 .footer{animation-delay:480ms}
+
+/* ============================================================
+   REFERENCE BANNER
+   ============================================================ */
+.ref-banner{
+  display:flex;align-items:center;gap:14px;
+  background:linear-gradient(135deg,#7b3ff2 0%,#5645d4 100%);
+  color:#fff;
+  border-radius:var(--r-xl);
+  padding:16px 18px;
+  margin-bottom:18px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(123,63,242,0.35);
+  animation:fadeUp 280ms ease both;
+  animation-delay:120ms;
+}
+.ref-banner:active{transform:scale(0.99)}
+.ref-banner .ref-icon{
+  flex-shrink:0;width:42px;height:42px;border-radius:var(--r-md);
+  background:rgba(255,255,255,0.18);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+}
+.ref-banner .ref-text{flex:1;min-width:0}
+.ref-banner .ref-title{font-size:15px;font-weight:800;letter-spacing:.2px;margin-bottom:2px}
+.ref-banner .ref-desc{font-size:12px;color:rgba(255,255,255,0.82);line-height:1.4}
+.ref-banner .ref-arrow{font-size:20px;opacity:0.8}
+.ref-banner::after{
+  content:'';position:absolute;right:-20px;top:-20px;
+  width:80px;height:80px;border-radius:50%;
+  background:rgba(255,255,255,0.08);
+}
 </style>
 </head>
 <body>
@@ -354,6 +387,16 @@ img,svg{display:block;max-width:100%}
   <!-- ===== MAIN ===== -->
   <div class="container">
 
+    <!-- ===== REFERENCE QUICK ACCESS ===== -->
+    <a class="ref-banner" href="referensi/index.html">
+      <span class="ref-icon">📚</span>
+      <span class="ref-text">
+        <span class="ref-title">Referensi Cepat</span>
+        <span class="ref-desc">Tabel konjugasi: golongan 1·2·3, bentuk Te·Ta·Nai, Potensial, Pasif, Keigo &amp; lainnya.</span>
+      </span>
+      <span class="ref-arrow">→</span>
+    </a>
+
     <div class="section-label">Pilih Bab</div>
 
     <div class="list" id="list"></div>
@@ -372,37 +415,405 @@ img,svg{display:block;max-width:100%}
    ============================================================ */
 const CHAPTERS = [
   {
+    num: 1,
+    title: 'Perkenalan Diri dan Kalimat Dasar Desu',
+    description: 'Belajar perkenalan diri, menyebut identitas dengan desu, bertanya dengan ka, serta memakai wa, mo, dan no.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-1/index.html',
+    storageKey: 'ikuzebab1-v1'
+  },
+  {
+    num: 2,
+    title: 'Kore, Sore, Are dan Menunjuk Benda',
+    description: 'Belajar menunjuk benda dengan kore, sore, are, bertanya ini apa, dan menyatakan kepemilikan dengan no.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-2/index.html',
+    storageKey: 'ikuzebab2-v1'
+  },
+  {
+    num: 3,
+    title: 'Tempat, Arah, Asal Barang, dan Harga',
+    description: 'Belajar menunjukkan tempat dengan koko, soko, asoko, bertanya lokasi dengan doko, lantai dengan nangai, dan harga dengan ikura.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-3/index.html',
+    storageKey: 'ikuzebab3-v1'
+  },
+  {
+    num: 4,
+    title: 'Waktu, Hari, dan Kata Kerja Masu',
+    description: 'Belajar kata kerja bentuk masu, waktu dengan ni, serta rentang waktu dengan kara dan made.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-4/index.html',
+    storageKey: 'ikuzebab4-v1'
+  },
+  {
     num: 5,
     title: 'Kalender dan Partikel Baru',
-    description: 'Cara menyebut tanggal, bulan, dan tahun. Plus 4 partikel baru: へ, で, と, も.',
+    description: 'Hari ini kamu akan belajar cara menyebut tanggal, bulan, tahun, plus 4 partikel baru: へ, で, と, も.',
     meta: ['12 kosakata', '6 pola', '7 langkah'],
-    url: '../bab-5/index.html',
+    url: 'bab-5/index.html',
     storageKey: 'ikuzebab5-v1'
   },
   {
     num: 6,
-    title: 'Kata Kerja Transitif dan Mengajak',
-    description: 'Kata kerja yang butuh objek (を), tempat kegiatan (で), dan cara mengajak orang lain.',
+    title: 'Kata Kerja Transitif & Mengajak',
+    description: 'Belajar kata kerja yang butuh objek (を), tempat kegiatan (で), dan cara mengajak orang lain.',
     meta: ['12 kosakata', '6 pola', '7 langkah'],
-    url: '../bab-6/index.html',
+    url: 'bab-6/index.html',
     storageKey: 'ikuzebab6-v1'
   },
   {
     num: 7,
     title: 'Memberi, Menerima, dan Sudah',
-    description: 'Cara memberi dan menerima dengan partikel に, kata もう untuk "sudah", dan menghilangkan partikel.',
+    description: 'Cara memberi dan menerima sesuatu, mengatakan sudah, dan menghilangkan partikel dalam percakapan.',
     meta: ['12 kosakata', '6 pola', '7 langkah'],
-    url: '../bab-7/index.html',
+    url: 'bab-7/index.html',
     storageKey: 'ikuzebab7-v1'
   },
   {
     num: 8,
     title: 'Kata Sifat i & na',
-    description: 'Dua jenis kata sifat dalam bahasa Jepang, negasi, totemo/amari, dan cara bertanya "seperti apa".',
+    description: 'Dua jenis kata sifat dalam bahasa Jepang: kata sifat i dan na. Plus cara bertanya seperti apa dengan donna.',
     meta: ['12 kosakata', '6 pola', '7 langkah'],
-    url: '../bab-8/index.html',
+    url: 'bab-8/index.html',
     storageKey: 'ikuzebab8-v1'
-  }
+  },
+  {
+    num: 9,
+    title: 'Partikel ga, Keterangan, dan Kara',
+    description: 'Partikel ga untuk kata sifat khusus (suka, pandai, ada), kata keterangan tingkatan, dan kara untuk karena.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-9/index.html',
+    storageKey: 'ikuzebab9-v1'
+  },
+  {
+    num: 10,
+    title: 'Arimas, Imas, dan Posisi',
+    description: 'Perbedaan arimasu dan imasu, partikel posisi (atas, bawah, depan, belakang), dan bertanya ada siapa atau ada apa.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-10/index.html',
+    storageKey: 'ikuzebab10-v1'
+  },
+  {
+    num: 11,
+    title: 'Kata Bantu Bilangan dan Lama Waktu',
+    description: 'Belajar cara menghitung benda, orang, kali, minggu, bulan, jam, dan tahun. Plus bertanya berapa lama dengan どのくらい.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-11/index.html',
+    storageKey: 'ikuzebab11-v1'
+  },
+  {
+    num: 12,
+    title: 'Kata Sifat Lampau dan Perbandingan',
+    description: 'Belajar kata sifat lampau, perbandingan dengan より, memilih antara dua dengan どちらが, dan paling dengan いちばん.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-12/index.html',
+    storageKey: 'ikuzebab12-v1'
+  },
+  {
+    num: 13,
+    title: 'Keinginan dan Tujuan Pergi',
+    description: 'Belajar mengatakan ingin sesuatu, ingin melakukan sesuatu, pergi untuk tujuan tertentu, serta dokoka dan nanika.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-13/index.html',
+    storageKey: 'ikuzebab13-v1'
+  },
+  {
+    num: 14,
+    title: 'Bentuk Te, Permintaan, dan Kegiatan Sedang Berlangsung',
+    description: 'Belajar bentuk te, cara meminta tolong, menawarkan bantuan, dan mengatakan kegiatan yang sedang berlangsung.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-14/index.html',
+    storageKey: 'ikuzebab14-v1'
+  },
+  {
+    num: 15,
+    title: 'Izin, Larangan, dan Keadaan dengan Bentuk Te',
+    description: 'Belajar meminta izin, memberi izin, melarang, dan memakai te imasu untuk keadaan sekarang.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-15/index.html',
+    storageKey: 'ikuzebab15-v1'
+  },
+  {
+    num: 16,
+    title: 'Menghubungkan Kegiatan dan Menjelaskan Ciri',
+    description: 'Belajar menyambung kegiatan, memakai te kara, menghubungkan kata sifat, dan bertanya cara.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-16/index.html',
+    storageKey: 'ikuzebab16-v1'
+  },
+  {
+    num: 17,
+    title: 'Bentuk Nai, Larangan, dan Kewajiban',
+    description: 'Belajar bentuk nai, cara bilang jangan, harus, tidak perlu, dan memakai wa untuk penekanan.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-17/index.html',
+    storageKey: 'ikuzebab17-v1'
+  },
+  {
+    num: 18,
+    title: 'Bentuk Kamus, Bisa, dan Hobi',
+    description: 'Belajar bentuk kamus, cara mengatakan bisa, menyebut hobi, dan memakai pola sebelum melakukan.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-18/index.html',
+    storageKey: 'ikuzebab18-v1'
+  },
+  {
+    num: 19,
+    title: 'Bentuk Ta, Pengalaman, dan Menjadi',
+    description: 'Belajar bentuk ta, pengalaman pernah melakukan sesuatu, menyebut beberapa kegiatan, dan perubahan keadaan.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-19/index.html',
+    storageKey: 'ikuzebab19-v1'
+  },
+  {
+    num: 20,
+    title: 'Bentuk Biasa dan Percakapan Santai',
+    description: 'Belajar bentuk biasa untuk percakapan santai, pertanyaan pendek, dan jawaban un atau uun.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-20/index.html',
+    storageKey: 'ikuzebab20-v1'
+  },
+  {
+    num: 21,
+    title: 'Menurut Saya, Katanya, dan Konfirmasi',
+    description: 'Belajar menyampaikan pendapat, mengutip ucapan orang, bertanya pendapat, dan konfirmasi ringan.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-21/index.html',
+    storageKey: 'ikuzebab21-v1'
+  },
+  {
+    num: 22,
+    title: 'Menjelaskan Kata Benda dengan Kalimat Pendek',
+    description: 'Belajar menjelaskan kata benda dengan kalimat pendek, seperti orang yang memakai kacamata atau apartemen yang sewanya murah.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-22/index.html',
+    storageKey: 'ikuzebab22-v1'
+  },
+  {
+    num: 23,
+    title: 'Ketika Melakukan Sesuatu dan Jika Terjadi',
+    description: 'Belajar memakai toki untuk ketika, dan to untuk hasil otomatis, mesin, serta petunjuk arah.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-23/index.html',
+    storageKey: 'ikuzebab23-v1'
+  },
+  {
+    num: 24,
+    title: 'Memberi, Menerima, dan Membantu Orang Lain',
+    description: 'Belajar mengatakan memberi, menerima, dan mendapat bantuan dari orang lain dengan rasa terima kasih.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-24/index.html',
+    storageKey: 'ikuzebab24-v1'
+  },
+  {
+    num: 25,
+    title: 'Jika, Walaupun, dan Kondisi dengan Tara',
+    description: 'Belajar memakai tara untuk jika atau kalau, dan temo untuk walaupun dalam rencana sehari-hari.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-25/index.html',
+    storageKey: 'ikuzebab25-v1'
+  },
+  {
+    num: 26,
+    title: 'Penjelasan dengan N desu dan Meminta Saran',
+    description: 'Belajar memakai n desu untuk penjelasan, bertanya saran dengan tara ii desu ka, dan meminta bantuan dengan sopan.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-26/index.html',
+    storageKey: 'ikuzebab26-v1'
+  },
+  {
+    num: 27,
+    title: 'Bentuk Potensial, Terlihat, Terdengar, dan Shika',
+    description: 'Belajar bentuk potensial untuk mengatakan bisa, serta miemasu, kikoemasu, dekimasu, dan shika.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-27/index.html',
+    storageKey: 'ikuzebab27-v1'
+  },
+  {
+    num: 28,
+    title: 'Sambil Melakukan, Kebiasaan, dan Alasan Berurutan',
+    description: 'Belajar dua kegiatan bersamaan dengan nagara, kebiasaan dengan te imasu, dan beberapa alasan dengan shi.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-28/index.html',
+    storageKey: 'ikuzebab28-v1'
+  },
+  {
+    num: 29,
+    title: 'Keadaan Benda dan Telanjur Melakukan',
+    description: 'Belajar menjelaskan keadaan benda dengan te imasu dan memakai te shimaimashita untuk hal yang terlanjur terjadi.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-29/index.html',
+    storageKey: 'ikuzebab29-v1'
+  },
+  {
+    num: 30,
+    title: 'Keadaan yang Disiapkan dan Persiapan dengan Te Oku',
+    description: 'Belajar memakai te arimasu untuk keadaan yang sudah disiapkan dan te okimasu untuk persiapan sebelum kegiatan.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-30/index.html',
+    storageKey: 'ikuzebab30-v1'
+  },
+  {
+    num: 31,
+    title: 'Bentuk Ajakan, Niat, dan Rencana',
+    description: 'Belajar bentuk ajakan, niat dengan you to omotte imasu, maksud dengan tsumori, dan rencana dengan yotei.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-31/index.html',
+    storageKey: 'ikuzebab31-v1'
+  },
+  {
+    num: 32,
+    title: 'Saran, Perkiraan, dan Kemungkinan',
+    description: 'Belajar memberi saran dengan hou ga ii desu, perkiraan dengan deshou, dan kemungkinan dengan kamoshiremasen.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-32/index.html',
+    storageKey: 'ikuzebab32-v1'
+  },
+  {
+    num: 33,
+    title: 'Bentuk Perintah, Larangan, dan Arti Tanda',
+    description: 'Belajar bentuk perintah dan larangan keras, membaca tulisan pada tanda, serta menjelaskan arti tanda.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-33/index.html',
+    storageKey: 'ikuzebab33-v1'
+  },
+  {
+    num: 34,
+    title: 'Sesuai Instruksi, Setelah, dan Tanpa Melakukan',
+    description: 'Belajar mengikuti instruksi dengan toori ni, mengatakan setelah dengan ato de, dan tanpa hal lain dengan nai de.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-34/index.html',
+    storageKey: 'ikuzebab34-v1'
+  },
+  {
+    num: 35,
+    title: 'Bentuk Ba, Jika Bisa, dan Saran dengan Nara',
+    description: 'Belajar bentuk ba untuk kalau, takereba untuk kalau ingin, dan nara untuk memberi rekomendasi.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-35/index.html',
+    storageKey: 'ikuzebab35-v1'
+  },
+  {
+    num: 36,
+    title: 'Agar Bisa, Menjadi Bisa, dan Membiasakan Diri',
+    description: 'Belajar memakai you ni untuk tujuan, perubahan kemampuan dengan you ni narimasu, dan kebiasaan dengan you ni shite imasu.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-36/index.html',
+    storageKey: 'ikuzebab36-v1'
+  },
+  {
+    num: 37,
+    title: 'Bentuk Pasif dan Kejadian yang Dilakukan Orang Lain',
+    description: 'Belajar bentuk pasif untuk dipuji, dimarahi, dirugikan, serta informasi seperti ditemukan atau diadakan.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-37/index.html',
+    storageKey: 'ikuzebab37-v1'
+  },
+  {
+    num: 38,
+    title: 'Menjadikan Kata Kerja sebagai Kata Benda dengan No',
+    description: 'Belajar memakai no untuk mengubah kegiatan menjadi hal, agar bisa mengatakan suka, pandai, lupa, tahu, melihat, mendengar aksi.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-38/index.html',
+    storageKey: 'ikuzebab38-v1'
+  },
+  {
+    num: 39,
+    title: 'Sebab Akibat, Alasan dengan Node, dan Saat di Tengah Kegiatan',
+    description: 'Belajar sebab akibat dengan bentuk te dan de, alasan sopan dengan node, serta kejadian di tengah kegiatan dengan tochuu de.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-39/index.html',
+    storageKey: 'ikuzebab39-v1'
+  },
+  {
+    num: 40,
+    title: 'Bertanya Tidak Langsung dan Mencoba Melakukan',
+    description: 'Belajar pertanyaan tidak langsung dengan ka, memastikan ya/tidak dengan ka dou ka, dan mencoba dengan te mimasu.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-40/index.html',
+    storageKey: 'ikuzebab40-v1'
+  },
+  {
+    num: 41,
+    title: 'Memberi dan Menerima dengan Bahasa Sopan',
+    description: 'Belajar memberi dan menerima dengan bahasa sopan: kudasaimasu, itadakimasu, yarimasu, dan bentuk bantuannya.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-41/index.html',
+    storageKey: 'ikuzebab41-v1'
+  },
+  {
+    num: 42,
+    title: 'Tujuan, Kegunaan, dan Waktu yang Diperlukan',
+    description: 'Belajar memakai tame ni untuk tujuan, no ni untuk kegunaan/kebutuhan, serta kakarimasu untuk waktu dan biaya.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-42/index.html',
+    storageKey: 'ikuzebab42-v1'
+  },
+  {
+    num: 43,
+    title: 'Kelihatannya, Hampir Terjadi, dan Pergi Sebentar',
+    description: 'Belajar mengatakan kelihatannya dengan sou desu, hampir terjadi dengan kata kerja sou, dan pergi sebentar dengan te kimasu.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-43/index.html',
+    storageKey: 'ikuzebab43-v1'
+  },
+  {
+    num: 44,
+    title: 'Terlalu, Mudah/Sulit Dilakukan, dan Membuat Menjadi',
+    description: 'Belajar terlalu dengan sugimasu, mudah/sulit dengan yasui dan nikui, serta membuat sesuatu menjadi keadaan tertentu.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-44/index.html',
+    storageKey: 'ikuzebab44-v1'
+  },
+  {
+    num: 45,
+    title: 'Jika dalam Keadaan Tertentu dan Walaupun dengan Noni',
+    description: 'Belajar memakai baai wa untuk keadaan tertentu dan noni untuk mengatakan padahal hasilnya tidak sesuai harapan.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-45/index.html',
+    storageKey: 'ikuzebab45-v1'
+  },
+  {
+    num: 46,
+    title: 'Baru Saja, Sedang Akan, dan Seharusnya',
+    description: 'Belajar memakai tokoro desu untuk tahap kegiatan, bakari desu untuk baru saja, dan hazu desu untuk seharusnya.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-46/index.html',
+    storageKey: 'ikuzebab46-v1'
+  },
+  {
+    num: 47,
+    title: 'Katanya, Sepertinya, dan Terasa atau Terdengar',
+    description: 'Belajar menyampaikan kabar dengan sou desu, dugaan dengan you desu, dan suara/bau/rasa dengan ga shimasu.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-47/index.html',
+    storageKey: 'ikuzebab47-v1'
+  },
+  {
+    num: 48,
+    title: 'Bentuk Causative, Menyuruh, dan Meminta Izin Sopan',
+    description: 'Belajar bentuk causative untuk menyuruh/membiarkan orang melakukan sesuatu, serta meminta izin dengan sangat sopan.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-48/index.html',
+    storageKey: 'ikuzebab48-v1'
+  },
+  {
+    num: 49,
+    title: 'Bahasa Hormat untuk Orang Lain',
+    description: 'Belajar bahasa hormat untuk meninggikan tindakan orang lain, seperti irasshaimasu, meshiagarimasu, dan o-yomi ni narimasu.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-49/index.html',
+    storageKey: 'ikuzebab49-v1'
+  },
+  {
+    num: 50,
+    title: 'Bahasa Rendah Hati untuk Diri Sendiri',
+    description: 'Belajar bahasa rendah hati untuk tindakan diri sendiri, seperti mairimasu, moushimasu, haiken shimasu, dan goannai shimasu.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: 'bab-50/index.html',
+    storageKey: 'ikuzebab50-v1'
+  },
 ];
 
 const TOTAL_STEPS = 7;
@@ -450,5 +861,204 @@ function render(){
 
 render();
 </script>
+<!-- 
+  ============================================================
+  POPUP KOMUNITAS IKUZE JAPAN  (snippet reusable)
+  ------------------------------------------------------------
+  - Murni HTML/CSS/JS, TANPA PHP, TANPA batasan VIP/non-VIP.
+    Semua pengunjung melihat popup ini.
+  - Kotak popup BISA DIGULIR (scroll) ke bawah karena tombolnya
+    akan banyak. Tombol tutup (X) tetap menempel di atas.
+  - Untuk MENAMBAH TOMBOL BARU: cukup tambahkan elemen <a class="popup-btn">
+    di dalam <div class="popup-btns"> di bawah.
+  - Muncul otomatis 5 detik setelah halaman dibuka, sekali per
+    sesi tab (sessionStorage) agar tidak mengganggu.
+  ============================================================
+-->
+
+<!-- ===== STYLES (ter-scoped di bawah #community-popup agar tidak bentrok) ===== -->
+<style>
+#community-popup{
+  position:fixed;inset:0;z-index:99998;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  background:rgba(7,15,36,0.74);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity 300ms ease,visibility 300ms ease;
+}
+#community-popup.show{
+  opacity:1;visibility:visible;pointer-events:auto;
+}
+#community-popup .popup-box{
+  position:relative;
+  display:flex;flex-direction:column;
+  width:100%;max-width:380px;
+  max-height:85vh;                 /* batas tinggi -> bikin scroll */
+  overflow:hidden;                 /* box sendiri tidak scroll, isi .popup-scroll yg scroll */
+  background:linear-gradient(180deg,#0a1530 0%,#1a2a52 100%);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:22px;
+  box-shadow:0 24px 64px -12px rgba(0,0,0,0.6);
+  transform:translateY(18px) scale(0.96);
+  transition:transform 320ms cubic-bezier(0.34,1.56,0.64,1);
+}
+#community-popup.show .popup-box{transform:translateY(0) scale(1);}
+
+/* Header non-scroll: tombol X selalu terlihat walau isi digulir */
+#community-popup .popup-head{
+  position:relative;flex-shrink:0;
+  display:flex;justify-content:flex-end;
+  padding:12px 12px 0;
+}
+#community-popup .popup-close-btn{
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,0.12);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;
+  transition:background 150ms ease,transform 120ms ease;
+}
+#community-popup .popup-close-btn:hover{background:rgba(255,255,255,0.22);}
+#community-popup .popup-close-btn:active{transform:scale(0.9);}
+
+/* Area konten yang digulir */
+#community-popup .popup-scroll{
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:4px 22px 26px;
+}
+#community-popup .popup-scroll::-webkit-scrollbar{width:6px;}
+#community-popup .popup-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.22);border-radius:99px;}
+#community-popup .popup-scroll::-webkit-scrollbar-track{background:transparent;}
+
+#community-popup .popup-badge-icon{
+  width:92px;height:92px;border-radius:50%;
+  margin:2px auto 14px;
+  background:linear-gradient(135deg,#ff64c8,#7b3ff2,#5645d4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:42px;line-height:1;
+  box-shadow:0 10px 28px rgba(123,63,242,0.45);
+}
+#community-popup .popup-title{
+  font-size:22px;font-weight:800;letter-spacing:0.5px;
+  margin-bottom:6px;color:#fff;
+}
+#community-popup .popup-sub{
+  font-size:14px;color:#b9b6c4;line-height:1.55;
+  margin-bottom:20px;
+}
+#community-popup .popup-btns{
+  display:flex;flex-direction:column;gap:10px;
+}
+#community-popup .popup-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;min-height:50px;padding:0 16px;
+  border-radius:13px;font-size:15px;font-weight:700;
+  text-decoration:none;cursor:pointer;border:none;
+  transition:transform 120ms ease,filter 150ms ease,box-shadow 150ms ease;
+  font-family:inherit;
+}
+#community-popup .popup-btn:hover{filter:brightness(1.05);}
+#community-popup .popup-btn:active{transform:scale(0.98);}
+#community-popup .popup-btn .ic{font-size:18px;}
+#community-popup .popup-btn.wa{background:#25D366;color:#06210f;box-shadow:0 6px 16px rgba(37,211,102,0.3);}
+#community-popup .popup-btn.grp{background:#ffffff;color:#0a1530;}
+#community-popup .popup-btn.alt{background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.18);}
+
+#community-popup .popup-footnote{
+  margin-top:18px;font-size:11px;color:#7e7b94;line-height:1.5;
+}
+
+@media (max-width:380px){
+  #community-popup .popup-scroll{padding:4px 16px 22px;}
+  #community-popup .popup-title{font-size:20px;}
+}
+</style>
+
+<!-- ===== POPUP MARKUP ===== -->
+<div id="community-popup" aria-hidden="true">
+  <div class="popup-box" role="dialog" aria-modal="true" aria-label="Komunitas IKUZE JAPAN">
+    <!-- Header (tidak ikut scroll) -->
+    <div class="popup-head">
+      <button type="button" class="popup-close-btn" data-ikuze-close="1" aria-label="Tutup">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <!-- Konten yang bisa digulir -->
+    <div class="popup-scroll">
+      <div class="popup-badge-icon">&#x1F1EF;&#x1F1F5;</div>
+      <div class="popup-title">IKUZE JAPAN</div>
+      <p class="popup-sub">Gabung komunitas belajar bahasa Jepang kami! Pilih salah satu tombol di bawah untuk terhubung dengan kami.</p>
+      <div class="popup-btns">
+        <!-- TAMBAHKAN TOMBOL BARU DI BAWAH SINI -->
+        <a href="https://whatsapp.com/channel/0029Vb7hzsdDzgTKCVpmJI0Y" target="_blank" rel="noopener" class="popup-btn wa">
+          <span class="ic">&#x1F4E2;</span> Ikuti Saluran WA
+        </a>
+        <a href="https://chat.whatsapp.com/DmVyvk8Twuc7ozZXUsgO9f" target="_blank" rel="noopener" class="popup-btn grp">
+          <span class="ic">&#x1F4AC;</span> Gabung Grup JFT
+        </a>
+        <a href="https://chat.whatsapp.com/CigMsJAw9biGfRkQSRgHbU" target="_blank" rel="noopener" class="popup-btn grp">
+          <span class="ic">&#x1F5E3;&#xFE0F;</span> Gabung Grup Kaiwa
+        </a>
+        <!-- Contoh tombol tambahan (salin & ubah untuk menambah): -->
+        <!-- <a href="LINK-ANDA" target="_blank" rel="noopener" class="popup-btn alt"><span class="ic">&#x2B50;</span> Tombol Baru</a> -->
+      </div>
+      <p class="popup-footnote">Gratis &amp; terbuka untuk semua. Sampai jumpa di grup! &#x1F44B;</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIKA TAMPIL/TUTUP ===== -->
+<script>
+(function(){
+  'use strict';
+  if(window.__ikuzePopupInit){return;}
+  window.__ikuzePopupInit=true;
+
+  var POPUP_KEY='ikuzePopupShown';
+  var DELAY_MS=5000;                       // muncul setelah 5 detik
+
+  function getPopup(){return document.getElementById('community-popup');}
+
+  function showPopup(){
+    var p=getPopup();if(!p){return;}
+    p.classList.add('show');
+    p.setAttribute('aria-hidden','false');
+    try{sessionStorage.setItem(POPUP_KEY,'1');}catch(e){}
+  }
+  function closePopup(){
+    var p=getPopup();if(!p){return;}
+    p.classList.remove('show');
+    p.setAttribute('aria-hidden','true');
+  }
+  window.closeIkuzePopup=closePopup;       // expose agar tombol lain bisa panggil
+
+  // Klik area gelap luar -> tutup
+  document.addEventListener('click',function(e){
+    if(e.target&&e.target.id==='community-popup'){closePopup();}
+  });
+  // Tombol X -> tutup
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('[data-ikuze-close]'):null;
+    if(t){closePopup();}
+  });
+  // Tombol Escape -> tutup
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePopup();}});
+
+  // Cek apakah sudah tampil di sesi tab ini
+  var shown=false;
+  try{shown=sessionStorage.getItem(POPUP_KEY)==='1';}catch(e){}
+
+  if(!shown){
+    if(document.readyState==='loading'){
+      document.addEventListener('DOMContentLoaded',function(){setTimeout(showPopup,DELAY_MS);});
+    }else{
+      setTimeout(showPopup,DELAY_MS);
+    }
+  }
+})();
+</script>
+
 </body>
 </html>
