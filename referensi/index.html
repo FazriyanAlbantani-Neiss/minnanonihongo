@@ -287,16 +287,16 @@ td .ro{font-size:11px;color:var(--steel);display:block;margin-top:2px}
     <h1>IKUZE JAPAN</h1>
   </div>
   <nav class="pillnav">
-    <a class="pill" href="#peta">🗺️ Peta Bab</a>
-    <a class="pill" href="#golongan">① Golongan KK</a>
-    <a class="pill" href="#master">② Tabel Induk</a>
-    <a class="pill" href="#te">③ Bentuk Te</a>
-    <a class="pill" href="#sifat">④ Kata Sifat</a>
-    <a class="pill" href="#biasa">⑤ Sopan vs Biasa</a>
-    <a class="pill" href="#counter">⑥ Counter</a>
-    <a class="pill" href="#partikel">⑦ Partikel</a>
-    <a class="pill" href="#bentuk">⑧ Semua Bentuk</a>
-    <a class="pill" href="#keigo">⑨ Keigo</a>
+    <a class="pill" href="#peta">① Peta Bab</a>
+    <a class="pill" href="#golongan">② Golongan KK</a>
+    <a class="pill" href="#partikel">③ Partikel</a>
+    <a class="pill" href="#bentuk">④ Semua Bentuk</a>
+    <a class="pill" href="#master">⑤ Tabel Induk</a>
+    <a class="pill" href="#te">⑥ Bentuk Te</a>
+    <a class="pill" href="#sifat">⑦ Kata Sifat</a>
+    <a class="pill" href="#biasa">⑧ Sopan vs Biasa</a>
+    <a class="pill" href="#counter">⑨ Counter</a>
+    <a class="pill" href="#keigo">⑩ Keigo</a>
   </nav>
 </header>
 
@@ -323,7 +323,7 @@ td .ro{font-size:11px;color:var(--steel);display:block;margin-top:2px}
 
 <!-- ============ PETA BAB (dipindah ke paling awal) ============ -->
 <section id="peta">
-  <div class="sec-head"><span class="sec-num">0</span><span class="sec-title">Peta Materi per Bab</span></div>
+  <div class="sec-head"><span class="sec-num">1</span><span class="sec-title">Peta Materi per Bab</span></div>
   <p class="sec-desc">Ringkasan bab mana membahas materi tata bahasa dan bentuk konjugasi apa. Jadikan ini peta navigasi sebelum mendalami tabel-tabel di bawah.</p>
 
   <div class="panel">
@@ -357,121 +357,119 @@ td .ro{font-size:11px;color:var(--steel);display:block;margin-top:2px}
 
 <!-- ============ 1. KLASIFIKASI GOLONGAN KATA KERJA ============ -->
 <section id="golongan">
-  <div class="sec-head"><span class="sec-num">1</span><span class="sec-title">Klasifikasi Golongan Kata Kerja</span></div>
-  <p class="sec-desc">Seluruh sistem konjugasi kata kerja bahasa Jepang bertumpu pada penentuan golongan. Setiap kata kerja diklasifikasikan ke dalam salah satu dari tiga golongan. Setelah golongan ditetapkan, pola perubahan bentuknya menjadi konsisten dan dapat diterapkan secara sistematis.</p>
+  <div class="sec-head"><span class="sec-num">2</span><span class="sec-title">Golongan Kata Kerja 1, 2, dan 3</span></div>
+  <p class="sec-desc">Panduan cepat ini membantu mengenali golongan kata kerja dari bentuk <span class="kbd">ます</span>. Penjelasan dibuat ringkas agar mudah dipahami dan langsung dipakai saat belajar.</p>
 
-  <!-- METODE IDENTIFIKASI -->
-  <div class="panel">
-    <h4>Metode Identifikasi Golongan</h4>
-    <p class="lead">Identifikasi dilakukan secara berurutan dalam tiga tahap. Mulai dari pengecekan paling sederhana (Golongan III), lalu analisis bunyi vokal pada bentuk <span class="kbd">ます</span>, dan terakhir konfirmasi melalui bentuk kamus.</p>
-
+  <div class="panel" style="border-left:5px solid var(--red)">
+    <h4><span class="tag g1">1</span> Golongan 1 — Vokal i</h4>
+    <p class="lead">Golongan 1 dikenali dari bunyi <b>i</b> sebelum <span class="kbd">ます</span>. Golongan ini paling sering muncul dan pola perubahannya memakai perubahan akhiran kata kerja.</p>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Tahap</th><th>Kriteria Pengujian</th><th>Hasil</th></tr></thead>
+        <thead><tr><th>Bentuk ます</th><th>Romaji</th><th>Makna</th></tr></thead>
         <tbody>
-          <tr>
-            <td class="form-label">Tahap 1<br><small>Uji Golongan III</small></td>
-            <td>Apakah kata kerja tersebut <span class="jp">する</span> <span class="ro">suru</span> atau <span class="jp">来る</span> <span class="ro">kuru</span>?</td>
-            <td><span class="tag g3">III</span> <b style="color:var(--purple)">Ya → Golongan III</b></td>
-          </tr>
-          <tr>
-            <td class="form-label">Tahap 2<br><small>Uji vokal -e-</small></td>
-            <td>Pada bentuk <span class="kbd">ます</span>, apakah bunyi sebelum <span class="kbd">ます</span> mengandung vokal <span class="hg">e</span>? (contoh: 食べます <span class="ro">ta-be-masu</span>)</td>
-            <td><span class="tag g2">II</span> <b style="color:var(--link)">Ya → Golongan II</b></td>
-          </tr>
-          <tr>
-            <td class="form-label">Tahap 3<br><small>Uji bentuk kamus</small></td>
-            <td>Apakah bentuk kamus berakhir <span class="ho">-iru</span> / <span class="ho">-eru</span>? (contoh: <span class="jp">見る</span> <span class="ro">mi-ru</span>, <span class="jp">起きる</span> <span class="ro">oki-ru</span>)</td>
-            <td><span class="tag g2">II</span> <b style="color:var(--link)">Ya → Golongan II</b> <span style="color:var(--red)">(periksa pengecualian!)</span></td>
-          </tr>
-          <tr>
-            <td class="form-label">Default<br><small>Selain di atas</small></td>
-            <td>Bentuk kamus berakhir suku kata lain: <span class="ho">-ku, -gu, -su, -tsu, -nu, -bu, -mu, -u</span></td>
-            <td><span class="tag g1">I</span> <b style="color:var(--red)">Golongan I</b></td>
-          </tr>
+          <tr><td><span class="jp-cell">書きます</span></td><td>kakimasu</td><td>menulis</td></tr>
+          <tr><td><span class="jp-cell">飲みます</span></td><td>nomimasu</td><td>minum</td></tr>
+          <tr><td><span class="jp-cell">話します</span></td><td>hanashimasu</td><td>berbicara</td></tr>
         </tbody>
       </table>
     </div>
-
-    <div class="note">Pada <b>Tahap 2 &amp; 3</b>, kata kerja dengan vokal <span class="hg">e</span> sebelum <span class="kbd">ます</span> (seperti <span class="jp">食べます</span> <span class="ro">tabemasu</span>) <b>selalu</b> Golongan II. Namun kata kerja dengan vokal <span class="ho">i</span> sebelum <span class="kbd">ます</span> <b>bisa Golongan I atau II</b> — oleh karena itu wajib dikonfirmasi melalui bentuk kamus (Tahap 3) dan daftar pengecualian di bawah.</div>
+    <div class="note"><b>Inti:</b> bila terdengar vokal <b>i</b> sebelum <span class="kbd">ます</span>, masukkan dulu ke pola Golongan 1 untuk referensi cepat.</div>
   </div>
 
-  <!-- GOLONGAN I -->
-  <div class="panel" style="border-left:5px solid var(--red)">
-    <h4><span class="tag g1">I</span> Golongan I — Godan (五段形)</h4>
-    <p class="lead">Golongan terbesar, mencakup mayoritas kata kerja bahasa Jepang. Disebut <b>Godan</b> (<span class="jp">五段</span>, "lima baris") karena huruf akhir kata kerja dapat berpindah ke lima kolom vokal (<span class="ho">a · i · u · e · o</span>) sesuai bentuk yang dibentuk. Bentuk kamus selalu berakhir vokal <span class="ho">-u</span>.</p>
-    <table>
-      <thead><tr><th>Bentuk Kamus</th><th>Bunyi</th><th>Makna</th><th>Akhiran</th></tr></thead>
-      <tbody>
-        <tr><td><span class="jp-cell">書く</span><span class="ro">kaku</span></td><td>ka-ku</td><td>menulis</td><td class="ho">〜ku</td></tr>
-        <tr><td><span class="jp-cell">泳ぐ</span><span class="ro">oyogu</span></td><td>oyo-gu</td><td>berenang</td><td class="ho">〜gu</td></tr>
-        <tr><td><span class="jp-cell">話す</span><span class="ro">hanasu</span></td><td>hana-su</td><td>berbicara</td><td class="ho">〜su</td></tr>
-        <tr><td><span class="jp-cell">待つ</span><span class="ro">matsu</span></td><td>ma-tsu</td><td>menunggu</td><td class="ho">〜tsu</td></tr>
-        <tr><td><span class="jp-cell">遊ぶ</span><span class="ro">asobu</span></td><td>aso-bu</td><td>bermain</td><td class="ho">〜bu</td></tr>
-        <tr><td><span class="jp-cell">飲む</span><span class="ro">nomu</span></td><td>no-mu</td><td>minum</td><td class="ho">〜mu</td></tr>
-        <tr><td><span class="jp-cell">買う</span><span class="ro">kau</span></td><td>ka-u</td><td>membeli</td><td class="ho">〜u</td></tr>
-      </tbody>
-    </table>
-    <div class="note">Mekanisme perubahan: huruf akhir diganti ke kolom vokal yang sesuai. Contoh pada <span class="jp">書く</span> <span class="ro">kaku</span>: <span class="jp">書<span class="hl">き</span>ます</span> <span class="ro">ka-kimasu</span> (kolom <span class="hg">i</span>), <span class="jp">書<span class="hl">か</span>ない</span> <span class="ro">ka-kanai</span> (kolom <span class="ho">a</span>), <span class="jp">書<span class="hl">い</span>て</span> <span class="ro">ka-ite</span> (kolom <span class="hg">i</span>).</div>
-  </div>
-
-  <!-- GOLONGAN II -->
   <div class="panel" style="border-left:5px solid var(--link)">
-    <h4><span class="tag g2">II</span> Golongan II — Ichidan (一段形)</h4>
-    <p class="lead">Kata kerja yang bentuk kamusnya berakhir <span class="hg">-iru</span> atau <span class="hg">-eru</span>. Disebut <b>Ichidan</b> (<span class="jp">一段</span>, "satu baris") karena konjugasinya sederhana: cukup membuang <span class="kbd">る</span> <span class="ro">ru</span> lalu menambahkan akhiran bentuk yang dituju. Dua sub-kelompok dibedakan berdasarkan vokal sebelum <span class="kbd">る</span>:</p>
-    <table>
-      <thead><tr><th>Sub-kelompok</th><th>Bentuk Kamus</th><th>Bunyi</th><th>Bentuk ます</th><th>Makna</th></tr></thead>
-      <tbody>
-        <tr><td class="form-label" style="color:var(--link)">-eru<br><small>vokal e</small></td><td><span class="jp-cell">食べる</span><span class="ro">taberu</span></td><td>ta-be-ru</td><td><span class="jp-cell">食べます</span><span class="ro">tabemasu</span></td><td>makan</td></tr>
-        <tr><td class="form-label" style="color:var(--link)">-eru<br><small>vokal e</small></td><td><span class="jp-cell">教える</span><span class="ro">oshieru</span></td><td>oshie-ru</td><td><span class="jp-cell">教えます</span><span class="ro">oshiemasu</span></td><td>mengajar</td></tr>
-        <tr><td class="form-label" style="color:var(--link)">-eru<br><small>vokal e</small></td><td><span class="jp-cell">寝る</span><span class="ro">neru</span></td><td>ne-ru</td><td><span class="jp-cell">寝ます</span><span class="ro">nemasu</span></td><td>tidur</td></tr>
-        <tr><td class="form-label" style="color:var(--link)">-iru<br><small>vokal i</small></td><td><span class="jp-cell">見る</span><span class="ro">miru</span></td><td>mi-ru</td><td><span class="jp-cell">見ます</span><span class="ro">mimasu</span></td><td>melihat</td></tr>
-        <tr><td class="form-label" style="color:var(--link)">-iru<br><small>vokal i</small></td><td><span class="jp-cell">起きる</span><span class="ro">okiru</span></td><td>oki-ru</td><td><span class="jp-cell">起きます</span><span class="ro">okimasu</span></td><td>bangun</td></tr>
-      </tbody>
-    </table>
-    <div class="note"><b>Catatan penting mengenai <span class="jp">見ます</span> <span class="ro">mimasu</span>:</b> Bentuk <span class="kbd">ます</span>-nya memiliki vokal <span class="ho">i</span> (<span class="jp">見<span class="ho">ま</span>す</span>), yang oleh pemula sering dikira ciri Golongan I. Namun karena bentuk kamusnya berakhir <span class="hg">-iru</span> (<span class="jp">見る</span> <span class="ro">miru</span>), kata ini <b>tergolong Golongan II</b> dan konjugasinya mengikuti pola Ichidan. Inilah mengapa uji vokal <span class="ho">i</span> saja tidak cukup — selalu konfirmasi dengan bentuk kamus.</div>
+    <h4><span class="tag g2">2</span> Golongan 2 — Vokal e</h4>
+    <p class="lead">Golongan 2 dikenali dari bunyi <b>e</b> sebelum <span class="kbd">ます</span>. Polanya lebih sederhana karena bentuk turunannya cenderung langsung dan mudah diingat.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Bentuk ます</th><th>Romaji</th><th>Makna</th></tr></thead>
+        <tbody>
+          <tr><td><span class="jp-cell">食べます</span></td><td>tabemasu</td><td>makan</td></tr>
+          <tr><td><span class="jp-cell">寝ます</span></td><td>nemasu</td><td>tidur</td></tr>
+          <tr><td><span class="jp-cell">教えます</span></td><td>oshiemasu</td><td>mengajar</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Inti:</b> bila terdengar vokal <b>e</b> sebelum <span class="kbd">ます</span>, gunakan pola Golongan 2.</div>
   </div>
 
-  <!-- KASUS KHUSUS / PENGECUALIAN -->
-  <div class="panel" style="border-left:5px solid var(--orange);background:#fffdf7">
-    <h4><span class="tag" style="background:var(--orange)">!</span> Kasus Khusus — Pengecualian Golongan</h4>
-    <p class="lead">Kata-kata berikut bentuk kamusnya berakhir <span class="ho">-iru</span> atau <span class="ho">-eru</span>, sehingga <b>secara lahiriah menyerupai Golongan II</b>. Namun kenyataannya <b>tergolong Golongan I</b> dan mengikuti pola konjugasi Godan. Daftar ini wajib dihafal karena menjadi sumber kesalahan paling umum.</p>
-    <table>
-      <thead><tr><th>Bentuk Kamus</th><th>Bunyi</th><th>Bentuk ます</th><th>Golongan Aktual</th><th>Makna</th></tr></thead>
-      <tbody>
-        <tr><td><span class="jp-cell">帰る</span><span class="ro">kaeru</span></td><td>kae-ru</td><td><span class="jp-cell">帰ります</span><span class="ro">kaerimasu</span></td><td><span class="tag g1">I</span></td><td>pulang</td></tr>
-        <tr><td><span class="jp-cell">入る</span><span class="ro">hairu</span></td><td>hai-ru</td><td><span class="jp-cell">入ります</span><span class="ro">hairimasu</span></td><td><span class="tag g1">I</span></td><td>masuk</td></tr>
-        <tr><td><span class="jp-cell">走る</span><span class="ro">hashiru</span></td><td>hashi-ru</td><td><span class="jp-cell">走ります</span><span class="ro">hashirimasu</span></td><td><span class="tag g1">I</span></td><td>berlari</td></tr>
-        <tr><td><span class="jp-cell">知る</span><span class="ro">shiru</span></td><td>shi-ru</td><td><span class="jp-cell">知ります</span><span class="ro">shirimasu</span></td><td><span class="tag g1">I</span></td><td>mengetahui</td></tr>
-        <tr><td><span class="jp-cell">切る</span><span class="ro">kiru</span></td><td>ki-ru</td><td><span class="jp-cell">切ります</span><span class="ro">kirimasu</span></td><td><span class="tag g1">I</span></td><td>memotong</td></tr>
-        <tr><td><span class="jp-cell">限る</span><span class="ro">kagiru</span></td><td>kagi-ru</td><td><span class="jp-cell">限ります</span><span class="ro">kagirimasu</span></td><td><span class="tag g1">I</span></td><td>terbatas</td></tr>
-        <tr><td><span class="jp-cell">滑る</span><span class="ro">suberu</span></td><td>sube-ru</td><td><span class="jp-cell">滑ります</span><span class="ro">suberimasu</span></td><td><span class="tag g1">I</span></td><td>tergelincir</td></tr>
-        <tr><td><span class="jp-cell">蹴る</span><span class="ro">keru</span></td><td>ke-ru</td><td><span class="jp-cell">蹴ります</span><span class="ro">kerimasu</span></td><td><span class="tag g1">I</span></td><td>menendang</td></tr>
-        <tr><td><span class="jp-cell">減る</span><span class="ro">heru</span></td><td>he-ru</td><td><span class="jp-cell">減ります</span><span class="ro">herimasu</span></td><td><span class="tag g1">I</span></td><td>berkurang</td></tr>
-        <tr><td><span class="jp-cell">焦る</span><span class="ro">aseru</span></td><td>ase-ru</td><td><span class="jp-cell">焦ります</span><span class="ro">aserimasu</span></td><td><span class="tag g1">I</span></td><td>tergesa-gesa</td></tr>
-      </tbody>
-    </table>
-    <div class="note"><b>Cara membedakan secara andal:</b> Kata Golongan II yang berakhir <span class="ho">-iru</span>/<span class="ho">-eru</span> membentuk <span class="kbd">ます</span> dengan <b>melepas</b> <span class="kbd">る</span> secara langsung (<span class="jp">見る</span>→<span class="jp">見ます</span>). Sedangkan pengecualian Golongan I di atas <b>mengubah</b> suku kata (<span class="jp">帰る</span>→<span class="jp">帰<span class="hl">り</span>ます</span>, bukan <span class="hr">帰ます</span>). Bila ragu, periksa kamus.</div>
-  </div>
-
-  <!-- GOLONGAN III -->
   <div class="panel" style="border-left:5px solid var(--purple)">
-    <h4><span class="tag g3">III</span> Golongan III — Tidak Beraturan (不規則形)</h4>
-    <p class="lead">Hanya terdiri dari dua kata kerja yang tidak mengikuti pola reguler mana pun. Konjugasinya bersifat idiosinkratik dan harus dihafal secara individual. Karena jumlahnya terbatas, penguasaannya relatif mudah.</p>
-    <table>
-      <thead><tr><th>Bentuk Kamus</th><th>Bunyi</th><th>Bentuk ます</th><th>Makna</th></tr></thead>
-      <tbody>
-        <tr><td><span class="jp-cell">する</span><span class="ro">suru</span></td><td>su-ru</td><td><span class="jp-cell">します</span><span class="ro">shimasu</span></td><td>melakukan</td></tr>
-        <tr><td><span class="jp-cell">来る</span><span class="ro">kuru</span></td><td>ku-ru</td><td><span class="jp-cell">来ます</span><span class="ro">kimasu</span></td><td>datang</td></tr>
-      </tbody>
-    </table>
-    <div class="note"><span class="jp">する</span> <span class="ro">suru</span> sangat produktif — dapat bergabung dengan banyak kata benda untuk membentuk kata kerja baru: <span class="jp">勉強する</span> <span class="ro">benkyou suru</span> (belajar), <span class="jp">勉強します</span> <span class="ro">benkyou shimasu</span>.</div>
+    <h4><span class="tag g3">3</span> Golongan 3 — します / 来ます</h4>
+    <p class="lead">Golongan 3 adalah kata kerja tidak beraturan. Yang paling penting untuk dihafal adalah <span class="jp">します</span> <span class="ro">shimasu</span> dan <span class="jp">来ます</span> <span class="ro">kimasu</span>, karena polanya tidak mengikuti Golongan 1 atau 2.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Bentuk ます</th><th>Romaji</th><th>Makna</th></tr></thead>
+        <tbody>
+          <tr><td><span class="jp-cell">します</span></td><td>shimasu</td><td>melakukan</td></tr>
+          <tr><td><span class="jp-cell">来ます</span></td><td>kimasu</td><td>datang</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Ringkasnya:</b> vokal <b>i</b> = Golongan 1, vokal <b>e</b> = Golongan 2, dan <span class="jp">します</span>/<span class="jp">来ます</span> = Golongan 3.</div>
   </div>
 </section>
 
-<!-- ============ 2. TABEL INDUK ============ -->
+<!-- ============ 3. SEMUA BENTUK ============ -->
+<!-- ============ 3. PARTIKEL ============ -->
+<section id="partikel">
+  <div class="sec-head"><span class="sec-num">3</span><span class="sec-title">Ringkasan Partikel</span></div>
+  <p class="sec-desc">Partikel dijabar bertahap dari Bab 1. Ini kumpulan fungsinya untuk membantu membedakan.</p>
+
+  <div class="panel">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Partikel</th><th>Fungsi utama</th><th>Contoh</th><th>Bab</th></tr></thead>
+        <tbody>
+          <tr><td><span class="jp-cell">は</span> <span class="ro">wa</span></td><td>penanda topik</td><td><span class="jp-cell">私は学生です</span><span class="ro">watashi wa gakusei desu</span></td><td>1</td></tr>
+          <tr><td><span class="jp-cell">も</span> <span class="ro">mo</span></td><td>juga</td><td><span class="jp-cell">私も学生です</span><span class="ro">watashi mo gakusei desu</span></td><td>1</td></tr>
+          <tr><td><span class="jp-cell">の</span> <span class="ro">no</span></td><td>milik / penghubung benda</td><td><span class="jp-cell">私の本</span><span class="ro">watashi no hon</span></td><td>1·38</td></tr>
+          <tr><td><span class="jp-cell">を</span> <span class="ro">o</span></td><td>objek langsung</td><td><span class="jp-cell">ご飯を食べる</span><span class="ro">gohan o taberu</span></td><td>6</td></tr>
+          <tr><td><span class="jp-cell">に</span> <span class="ro">ni</span></td><td>tujuan / waktu / ada</td><td><span class="jp-cell">7時に学校に行く</span><span class="ro">shichiji ni gakkou ni iku</span></td><td>4·5·7</td></tr>
+          <tr><td><span class="jp-cell">で</span> <span class="ro">de</span></td><td>tempat aksi / alat / cara</td><td><span class="jp-cell">バスで行く</span><span class="ro">basu de iku</span></td><td>5·6</td></tr>
+          <tr><td><span class="jp-cell">と</span> <span class="ro">to</span></td><td>bersama / dan</td><td><span class="jp-cell">友達と行く</span><span class="ro">tomodachi to iku</span></td><td>5·6</td></tr>
+          <tr><td><span class="jp-cell">へ</span> <span class="ro">e</span></td><td>arah tujuan</td><td><span class="jp-cell">日本へ行く</span><span class="ro">nihon e iku</span></td><td>5</td></tr>
+          <tr><td><span class="jp-cell">が</span> <span class="ro">ga</span></td><td>subjek / suka·pandai·ada</td><td><span class="jp-cell">車がある</span><span class="ro">kuruma ga aru</span></td><td>9·10</td></tr>
+          <tr><td><span class="jp-cell">から</span> <span class="ro">kara</span></td><td>dari / karena / mulai</td><td><span class="jp-cell">9時から</span><span class="ro">kuji kara</span></td><td>3·9</td></tr>
+          <tr><td><span class="jp-cell">まで</span> <span class="ro">made</span></td><td>sampai</td><td><span class="jp-cell">5時まで</span><span class="ro">goji made</span></td><td>4</td></tr>
+          <tr><td><span class="jp-cell">や</span> <span class="ro">ya</span></td><td>dan (tidak lengkap)</td><td><span class="jp-cell">りんごやみかん</span><span class="ro">ringo ya mikan</span></td><td>6</td></tr>
+          <tr><td><span class="jp-cell">ね</span> <span class="ro">ne</span></td><td>kan? (konfirmasi)</td><td><span class="jp-cell">いい天気ですね</span><span class="ro">ii tenki desu ne</span></td><td>21</td></tr>
+          <tr><td><span class="jp-cell">しか</span> <span class="ro">shika</span></td><td>hanya (+negatif)</td><td><span class="jp-cell">一つしかない</span><span class="ro">hitotsu shika nai</span></td><td>27</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>は vs が:</b> <span class="kbd">は</span> menandai <i>topik</i> yang sudah dikenal; <span class="kbd">が</span> menandai <i>subjek baru/informasi baru</i> dan wajib dipakai dengan kata suka(<span class="jp">好き</span>), pandai(<span class="jp">上手</span>), ada/tidak(<span class="jp">ある/いる</span>), keinginan(<span class="jp">欲しい</span>).</div>
+  </div>
+</section>
+
+<section id="bentuk">
+  <div class="sec-head"><span class="sec-num">4</span><span class="sec-title">Semua Bentuk &amp; Maknanya</span></div>
+  <p class="sec-desc">Daftar cepat semua bentuk yang diajarkan beserta makna dan contoh. Bagian ini ditempatkan setelah ringkasan partikel agar alurnya lebih rapi dan mudah diikuti.</p>
+
+  <div class="panel">
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Bentuk</th><th>Nama Jepang</th><th>Makna</th><th>Contoh</th><th>Bab</th></tr></thead>
+        <tbody>
+          <tr><td class="form-label">Masu</td><td><span class="jp-cell">丁寧形</span><span class="ro">teineikei</span></td><td>bentuk sopan</td><td><span class="jp-cell">書きます</span><span class="ro">kakimasu</span></td><td>4</td></tr>
+          <tr><td class="form-label">Te</td><td><span class="jp-cell">て形</span><span class="ro">te-kei</span></td><td>sambung / permintaan</td><td><span class="jp-cell">書いてください</span><span class="ro">kaite kudasai</span></td><td>14</td></tr>
+          <tr><td class="form-label">Nai</td><td><span class="jp-cell">ない形</span><span class="ro">nai-kei</span></td><td>negatif / larangan</td><td><span class="jp-cell">書かない / 書くな</span><span class="ro">kakanai / kakuna</span></td><td>17·33</td></tr>
+          <tr><td class="form-label">Jisho</td><td><span class="jp-cell">辞書形</span><span class="ro">jishokei</span></td><td>bentuk kamus</td><td><span class="jp-cell">書く</span><span class="ro">kaku</span></td><td>18</td></tr>
+          <tr><td class="form-label">Ta</td><td><span class="jp-cell">た形</span><span class="ro">ta-kei</span></td><td>lampau / pengalaman</td><td><span class="jp-cell">書いたことがある</span><span class="ro">kaita koto ga aru</span></td><td>19</td></tr>
+          <tr><td class="form-label">Kanou</td><td><span class="jp-cell">可能形</span><span class="ro">kanoukei</span></td><td>bisa / mampu</td><td><span class="jp-cell">書ける</span><span class="ro">kakeru</span></td><td>27</td></tr>
+          <tr><td class="form-label">Meirei</td><td><span class="jp-cell">命令形</span><span class="ro">meireikei</span></td><td>perintah keras</td><td><span class="jp-cell">書け</span><span class="ro">kake</span></td><td>33</td></tr>
+          <tr><td class="form-label">Ba</td><td><span class="jp-cell">仮定形</span><span class="ro">kateikei</span></td><td>jika (kondisi)</td><td><span class="jp-cell">書けば</span><span class="ro">kakeba</span></td><td>35</td></tr>
+          <tr><td class="form-label">Tara</td><td><span class="jp-cell">〜たら</span><span class="ro">tara</span></td><td>jika / ketika</td><td><span class="jp-cell">書いたら</span><span class="ro">kaitara</span></td><td>25</td></tr>
+          <tr><td class="form-label">I (kō)</td><td><span class="jp-cell">意向形</span><span class="ro">ikoukei</span></td><td>ajakan / niat</td><td><span class="jp-cell">書こう</span><span class="ro">kakou</span></td><td>31</td></tr>
+          <tr><td class="form-label">Ukemi</td><td><span class="jp-cell">受身</span><span class="ro">ukemi</span></td><td>pasif</td><td><span class="jp-cell">書かれる</span><span class="ro">kakareru</span></td><td>37</td></tr>
+          <tr><td class="form-label">Shieki</td><td><span class="jp-cell">使役</span><span class="ro">shieki</span></td><td>menyuruh / membiarkan</td><td><span class="jp-cell">書かせる</span><span class="ro">kakaseru</span></td><td>48</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. TABEL INDUK ============ -->
 <section id="master">
-  <div class="sec-head"><span class="sec-num">2</span><span class="sec-title">Tabel Induk Konjugasi</span></div>
+  <div class="sec-head"><span class="sec-num">5</span><span class="sec-title">Tabel Induk Konjugasi</span></div>
   <p class="sec-desc">Satu tabel ini menampilkan SEMUA bentuk kata kerja. Geser ke samping di HP. Contoh perwakilan tiap golongan; terapkan pola yang sama ke kata kerja lain.</p>
 
   <div class="legend">
@@ -517,7 +515,7 @@ td .ro{font-size:11px;color:var(--steel);display:block;margin-top:2px}
 
 <!-- ============ 3. BENTUK TE ============ -->
 <section id="te">
-  <div class="sec-head"><span class="sec-num">3</span><span class="sec-title">Aturan Bentuk Te (て)</span></div>
+  <div class="sec-head"><span class="sec-num">6</span><span class="sec-title">Aturan Bentuk Te (て)</span></div>
   <p class="sec-desc">Bentuk Te dipakai hampir di semua bab (14–31, 36, 39–44). Ada 4 aturan kelompok berdasarkan akhiran Golongan 1. Dasar: Bab 14.</p>
 
   <div class="panel">
@@ -560,7 +558,7 @@ td .ro{font-size:11px;color:var(--steel);display:block;margin-top:2px}
 
 <!-- ============ 4. KATA SIFAT ============ -->
 <section id="sifat">
-  <div class="sec-head"><span class="sec-num">4</span><span class="sec-title">Kata Sifat i &amp; na</span></div>
+  <div class="sec-head"><span class="sec-num">7</span><span class="sec-title">Kata Sifat i &amp; na</span></div>
   <p class="sec-desc">Dua jenis kata sifat dengan pola perubahan berbeda. Dasar: Bab 8 &amp; 12.</p>
 
   <div class="grid2">
@@ -607,7 +605,7 @@ td .ro{font-size:11px;color:var(--steel);display:block;margin-top:2px}
 
 <!-- ============ 5. SOPAN VS BIASA ============ -->
 <section id="biasa">
-  <div class="sec-head"><span class="sec-num">5</span><span class="sec-title">Bentuk Sopan vs Biasa</span></div>
+  <div class="sec-head"><span class="sec-num">8</span><span class="sec-title">Bentuk Sopan vs Biasa</span></div>
   <p class="sec-desc">Bab 20. Bandingkan bentuk sopan (～です/ます) dan bentuk biasa (untuk percakapan santai &amp; tulisan). Ini juga dipakai di pola lain (toki, koto ga aru, dll).</p>
 
   <div class="panel">
@@ -636,7 +634,7 @@ td .ro{font-size:11px;color:var(--steel);display:block;margin-top:2px}
 
 <!-- ============ 6. COUNTER ============ -->
 <section id="counter">
-  <div class="sec-head"><span class="sec-num">6</span><span class="sec-title">Kata Bantu Bilangan (Counter)</span></div>
+  <div class="sec-head"><span class="sec-num">9</span><span class="sec-title">Kata Bantu Bilangan (Counter)</span></div>
   <p class="sec-desc">Bab 11. Bahasa Jepang memakai "counter" berbeda untuk tiap jenis benda. Hanya <span class="hl">1～10</span> yang bentuknya tak beraturan dan harus dihafal.</p>
 
   <div class="panel">
@@ -670,68 +668,13 @@ td .ro{font-size:11px;color:var(--steel);display:block;margin-top:2px}
   </div>
 </section>
 
-<!-- ============ 7. PARTIKEL ============ -->
-<section id="partikel">
-  <div class="sec-head"><span class="sec-num">7</span><span class="sec-title">Ringkasan Partikel</span></div>
-  <p class="sec-desc">Partikel dijabar bertahap dari Bab 1. Ini kumpulan fungsinya untuk membantu membedakan.</p>
 
-  <div class="panel">
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Partikel</th><th>Fungsi utama</th><th>Contoh</th><th>Bab</th></tr></thead>
-        <tbody>
-          <tr><td><span class="jp-cell">は</span> <span class="ro">wa</span></td><td>penanda topik</td><td><span class="jp-cell">私は学生です</span><span class="ro">watashi wa gakusei desu</span></td><td>1</td></tr>
-          <tr><td><span class="jp-cell">も</span> <span class="ro">mo</span></td><td>juga</td><td><span class="jp-cell">私も学生です</span><span class="ro">watashi mo gakusei desu</span></td><td>1</td></tr>
-          <tr><td><span class="jp-cell">の</span> <span class="ro">no</span></td><td>milik / penghubung benda</td><td><span class="jp-cell">私の本</span><span class="ro">watashi no hon</span></td><td>1·38</td></tr>
-          <tr><td><span class="jp-cell">を</span> <span class="ro">o</span></td><td>objek langsung</td><td><span class="jp-cell">ご飯を食べる</span><span class="ro">gohan o taberu</span></td><td>6</td></tr>
-          <tr><td><span class="jp-cell">に</span> <span class="ro">ni</span></td><td>tujuan / waktu / ada</td><td><span class="jp-cell">7時に学校に行く</span><span class="ro">shichiji ni gakkou ni iku</span></td><td>4·5·7</td></tr>
-          <tr><td><span class="jp-cell">で</span> <span class="ro">de</span></td><td>tempat aksi / alat / cara</td><td><span class="jp-cell">バスで行く</span><span class="ro">basu de iku</span></td><td>5·6</td></tr>
-          <tr><td><span class="jp-cell">と</span> <span class="ro">to</span></td><td>bersama / dan</td><td><span class="jp-cell">友達と行く</span><span class="ro">tomodachi to iku</span></td><td>5·6</td></tr>
-          <tr><td><span class="jp-cell">へ</span> <span class="ro">e</span></td><td>arah tujuan</td><td><span class="jp-cell">日本へ行く</span><span class="ro">nihon e iku</span></td><td>5</td></tr>
-          <tr><td><span class="jp-cell">が</span> <span class="ro">ga</span></td><td>subjek / suka·pandai·ada</td><td><span class="jp-cell">車がある</span><span class="ro">kuruma ga aru</span></td><td>9·10</td></tr>
-          <tr><td><span class="jp-cell">から</span> <span class="ro">kara</span></td><td>dari / karena / mulai</td><td><span class="jp-cell">9時から</span><span class="ro">kuji kara</span></td><td>3·9</td></tr>
-          <tr><td><span class="jp-cell">まで</span> <span class="ro">made</span></td><td>sampai</td><td><span class="jp-cell">5時まで</span><span class="ro">goji made</span></td><td>4</td></tr>
-          <tr><td><span class="jp-cell">や</span> <span class="ro">ya</span></td><td>dan (tidak lengkap)</td><td><span class="jp-cell">りんごやみかん</span><span class="ro">ringo ya mikan</span></td><td>6</td></tr>
-          <tr><td><span class="jp-cell">ね</span> <span class="ro">ne</span></td><td>kan? (konfirmasi)</td><td><span class="jp-cell">いい天気ですね</span><span class="ro">ii tenki desu ne</span></td><td>21</td></tr>
-          <tr><td><span class="jp-cell">しか</span> <span class="ro">shika</span></td><td>hanya (+negatif)</td><td><span class="jp-cell">一つしかない</span><span class="ro">hitotsu shika nai</span></td><td>27</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note"><b>は vs が:</b> <span class="kbd">は</span> menandai <i>topik</i> yang sudah dikenal; <span class="kbd">が</span> menandai <i>subjek baru/informasi baru</i> dan wajib dipakai dengan kata suka(<span class="jp">好き</span>), pandai(<span class="jp">上手</span>), ada/tidak(<span class="jp">ある/いる</span>), keinginan(<span class="jp">欲しい</span>).</div>
-  </div>
-</section>
 
-<!-- ============ 8. SEMUA BENTUK ============ -->
-<section id="bentuk">
-  <div class="sec-head"><span class="sec-num">8</span><span class="sec-title">Semua Bentuk &amp; Maknanya</span></div>
-  <p class="sec-desc">Daftar cepat semua bentuk yang diajarkan beserta makna dan contoh. Lihat Tabel Induk (§2) untuk bentuk kata kerjanya.</p>
 
-  <div class="panel">
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>Bentuk</th><th>Nama Jepang</th><th>Makna</th><th>Contoh</th><th>Bab</th></tr></thead>
-        <tbody>
-          <tr><td class="form-label">Masu</td><td><span class="jp-cell">丁寧形</span><span class="ro">teineikei</span></td><td>bentuk sopan</td><td><span class="jp-cell">書きます</span><span class="ro">kakimasu</span></td><td>4</td></tr>
-          <tr><td class="form-label">Te</td><td><span class="jp-cell">て形</span><span class="ro">te-kei</span></td><td>sambung / permintaan</td><td><span class="jp-cell">書いてください</span><span class="ro">kaite kudasai</span></td><td>14</td></tr>
-          <tr><td class="form-label">Nai</td><td><span class="jp-cell">ない形</span><span class="ro">nai-kei</span></td><td>negatif / larangan</td><td><span class="jp-cell">書かない / 書くな</span><span class="ro">kakanai / kakuna</span></td><td>17·33</td></tr>
-          <tr><td class="form-label">Jisho</td><td><span class="jp-cell">辞書形</span><span class="ro">jishokei</span></td><td>bentuk kamus</td><td><span class="jp-cell">書く</span><span class="ro">kaku</span></td><td>18</td></tr>
-          <tr><td class="form-label">Ta</td><td><span class="jp-cell">た形</span><span class="ro">ta-kei</span></td><td>lampau / pengalaman</td><td><span class="jp-cell">書いたことがある</span><span class="ro">kaita koto ga aru</span></td><td>19</td></tr>
-          <tr><td class="form-label">Kanou</td><td><span class="jp-cell">可能形</span><span class="ro">kanoukei</span></td><td>bisa / mampu</td><td><span class="jp-cell">書ける</span><span class="ro">kakeru</span></td><td>27</td></tr>
-          <tr><td class="form-label">Meirei</td><td><span class="jp-cell">命令形</span><span class="ro">meireikei</span></td><td>perintah keras</td><td><span class="jp-cell">書け</span><span class="ro">kake</span></td><td>33</td></tr>
-          <tr><td class="form-label">Ba</td><td><span class="jp-cell">仮定形</span><span class="ro">kateikei</span></td><td>jika (kondisi)</td><td><span class="jp-cell">書けば</span><span class="ro">kakeba</span></td><td>35</td></tr>
-          <tr><td class="form-label">Tara</td><td><span class="jp-cell">〜たら</span><span class="ro">tara</span></td><td>jika / ketika</td><td><span class="jp-cell">書いたら</span><span class="ro">kaitara</span></td><td>25</td></tr>
-          <tr><td class="form-label">I (kō)</td><td><span class="jp-cell">意向形</span><span class="ro">ikoukei</span></td><td>ajakan / niat</td><td><span class="jp-cell">書こう</span><span class="ro">kakou</span></td><td>31</td></tr>
-          <tr><td class="form-label">Ukemi</td><td><span class="jp-cell">受身</span><span class="ro">ukemi</span></td><td>pasif</td><td><span class="jp-cell">書かれる</span><span class="ro">kakareru</span></td><td>37</td></tr>
-          <tr><td class="form-label">Shieki</td><td><span class="jp-cell">使役</span><span class="ro">shieki</span></td><td>menyuruh / membiarkan</td><td><span class="jp-cell">書かせる</span><span class="ro">kakaseru</span></td><td>48</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
 
 <!-- ============ 9. KEIGO ============ -->
 <section id="keigo">
-  <div class="sec-head"><span class="sec-num">9</span><span class="sec-title">Keigo — Bahasa Hormat &amp; Rendah Hati</span></div>
+  <div class="sec-head"><span class="sec-num">10</span><span class="sec-title">Keigo — Bahasa Hormat &amp; Rendah Hati</span></div>
   <p class="sec-desc">Bab 49 (Sonkeigo = hormat untuk orang lain) &amp; Bab 50 (Kenjougo = rendah hati untuk diri sendiri). Bandingkan tiga tingkatan kata kerja yang sama.</p>
 
   <div class="panel">
