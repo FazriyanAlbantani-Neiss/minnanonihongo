@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#5645d4">
+<meta name="mobile-web-app-capable" content="yes">
+<title>IKUZE JAPAN — Bab 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS (from design.md — Notion design system)
+   ============================================================ */
+:root{
+  --primary:#5645d4;
+  --primary-pressed:#4534b3;
+  --primary-deep:#3a2a99;
+  --on-primary:#ffffff;
+  --brand-navy:#0a1530;
+  --brand-navy-deep:#070f24;
+  --link-blue:#0075de;
+  --brand-orange:#dd5b00;
+  --brand-green:#1aae39;
+  --brand-pink:#ff64c8;
+  --canvas:#ffffff;
+  --surface:#f6f5f4;
+  --surface-soft:#fafaf9;
+  --hairline:#e5e3df;
+  --hairline-soft:#ede9e4;
+  --hairline-strong:#c8c4be;
+  --ink:#1a1a1a;
+  --ink-deep:#000000;
+  --charcoal:#37352f;
+  --slate:#5d5b54;
+  --steel:#787671;
+  --stone:#a4a097;
+  --muted:#bbb8b1;
+  --on-dark:#ffffff;
+  --on-dark-muted:#a4a097;
+  --success:#1aae39;
+  --error:#e03131;
+  --font:'Inter',-apple-system,system-ui,'Segoe UI',Helvetica,sans-serif;
+  --r-md:8px;
+  --r-lg:12px;
+  --r-xl:16px;
+  --r-full:9999px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* ============================================================
+   RESET + BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.55;
+  color:var(--ink);
+  background:var(--canvas);
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+input,textarea,select{font-family:inherit;font-size:16px;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none}
+a{color:var(--link-blue);text-decoration:none}
+img,svg{display:block;max-width:100%}
+
+/* ============================================================
+   APP CONTAINER
+   ============================================================ */
+#app{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--canvas);
+}
+
+/* ============================================================
+   HEADER (logo + chapter + step counter)
+   ============================================================ */
+.app-header{
+  position:sticky;top:0;z-index:50;
+  background:var(--canvas);
+  border-bottom:1px solid var(--hairline);
+  padding-top:var(--safe-top);
+}
+.header-row{
+  height:56px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  padding:0 16px;
+  gap:8px;
+}
+.logo{
+  font-weight:800;
+  font-size:14px;
+  letter-spacing:0.5px;
+  color:var(--ink-deep);
+  text-align:left;
+  white-space:nowrap;
+}
+.chapter{
+  font-weight:600;
+  font-size:15px;
+  color:var(--ink);
+  text-align:center;
+}
+.step-counter{
+  font-size:12px;
+  font-weight:600;
+  color:var(--steel);
+  text-align:right;
+  white-space:nowrap;
+}
+.progress-bar-track{
+  height:4px;
+  background:var(--hairline-soft);
+  position:relative;
+  overflow:hidden;
+}
+.progress-bar-fill{
+  position:absolute;left:0;top:0;bottom:0;
+  width:var(--p,0%);
+  background:var(--primary);
+  transition:width 250ms ease;
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+main{
+  flex:1;
+  padding:24px 20px 16px;
+  max-width:560px;
+  width:100%;
+  margin:0 auto;
+  animation:fadeIn 180ms ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ============================================================
+   SHARED COMPONENTS
+   ============================================================ */
+
+/* Screen title */
+.screen-title{
+  font-size:24px;
+  font-weight:700;
+  line-height:1.25;
+  color:var(--ink-deep);
+  margin-bottom:6px;
+  letter-spacing:-0.3px;
+}
+.instruction{
+  font-size:14px;
+  color:var(--steel);
+  line-height:1.5;
+  margin-bottom:24px;
+}
+
+/* Generic card */
+.card{
+  background:var(--canvas);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  padding:20px;
+  margin-bottom:12px;
+}
+.card-soft{background:var(--surface)}
+
+/* Big primary button (LANJUT) */
+.btn-primary{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;
+  height:56px;
+  padding:0 24px;
+  background:var(--primary);
+  color:var(--on-primary);
+  font-size:18px;
+  font-weight:700;
+  border-radius:var(--r-md);
+  letter-spacing:0.3px;
+  transition:background 150ms ease,transform 100ms ease;
+  user-select:none;
+}
+.btn-primary:active{background:var(--primary-pressed);transform:scale(0.99)}
+.btn-primary:disabled{background:var(--hairline);color:var(--muted);pointer-events:none}
+.btn-secondary{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;
+  height:52px;
+  background:var(--canvas);
+  color:var(--ink);
+  font-size:16px;
+  font-weight:600;
+  border:1px solid var(--hairline-strong);
+  border-radius:var(--r-md);
+  transition:background 150ms ease;
+}
+.btn-secondary:active{background:var(--surface)}
+.btn-text{
+  background:transparent;
+  color:var(--steel);
+  font-size:14px;
+  font-weight:500;
+  padding:8px 12px;
+  border-radius:var(--r-sm,6px);
+  min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.btn-text:active{background:var(--surface);color:var(--ink)}
+
+/* Bottom action area — placed at the end of the page (normal document
+   flow). User scrolls down to reach it. This way it NEVER blocks the
+   content above it. */
+.bottom-action{
+  background:var(--canvas);
+  border-top:1px solid var(--hairline);
+  padding:20px 20px 32px;
+  margin-top:24px;
+  max-width:560px;
+  width:100%;
+  margin-left:auto;
+  margin-right:auto;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  align-items:stretch;
+}
+.bottom-action .back-row{
+  display:flex;justify-content:center;
+  margin-bottom:-2px;
+}
+.bottom-action .back-row .btn-text{
+  font-size:13px;
+}
+
+/* ============================================================
+   STEP 1 — SELAMAT DATANG
+   ============================================================ */
+.welcome-hero{
+  background:var(--brand-navy);
+  color:var(--on-dark);
+  border-radius:var(--r-xl);
+  padding:32px 24px;
+  margin-bottom:20px;
+  text-align:center;
+}
+.welcome-hero .greet{
+  font-size:14px;
+  color:var(--on-dark-muted);
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-weight:600;
+  margin-bottom:8px;
+}
+.welcome-hero .title-big{
+  font-size:28px;
+  font-weight:800;
+  line-height:1.2;
+  margin-bottom:10px;
+  color:var(--on-dark);
+}
+.welcome-hero .subtitle{
+  font-size:15px;
+  color:var(--on-dark-muted);
+  line-height:1.5;
+}
+.welcome-hero .time-est{
+  display:inline-flex;align-items:center;
+  font-size:12px;font-weight:600;
+  color:var(--on-dark-muted);
+  padding:6px 12px;
+  background:rgba(255,255,255,0.08);
+  border-radius:var(--r-full);
+  margin-top:16px;
+}
+
+.step-list{
+  display:flex;
+  flex-direction:column;
+  background:var(--canvas);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+}
+.step-list-item{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 20px;
+  border-bottom:1px solid var(--hairline-soft);
+  font-size:15px;
+  color:var(--ink);
+}
+.step-list-item:last-child{border-bottom:none}
+.step-list-num{
+  flex-shrink:0;
+  width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface);
+  color:var(--slate);
+  border-radius:var(--r-full);
+  font-size:13px;font-weight:700;
+}
+.step-list-item.active .step-list-num{background:var(--primary);color:var(--on-primary)}
+.step-list-item.done .step-list-num{background:var(--success);color:var(--on-dark)}
+.step-list-item.done{color:var(--steel)}
+.step-list-item .check-mini{
+  margin-left:auto;
+  color:var(--success);
+  font-weight:700;
+  font-size:16px;
+}
+
+/* ============================================================
+   STEP 2 — KOSAKATA (flashcard)
+   ============================================================ */
+.card-counter{
+  text-align:center;
+  font-size:13px;
+  color:var(--steel);
+  font-weight:500;
+  margin-top:16px;
+}
+.dot-row{
+  display:flex;justify-content:center;gap:6px;
+  margin-top:10px;
+}
+.dot{
+  width:8px;height:8px;
+  border-radius:var(--r-full);
+  background:var(--hairline-strong);
+}
+.dot.active{background:var(--primary);width:22px}
+
+.flashcard-wrap{
+  perspective:1200px;
+  margin:0 auto 20px;
+  max-width:480px;
+}
+.flashcard{
+  position:relative;
+  width:100%;
+  height:260px;
+  transform-style:preserve-3d;
+  transition:transform 350ms cubic-bezier(0.4,0,0.2,1);
+  cursor:pointer;
+}
+.flashcard.flipped{transform:rotateY(180deg)}
+.flashcard-face{
+  position:absolute;inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  background:var(--canvas);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-xl);
+  padding:24px;
+  display:flex;flex-direction:column;
+  box-shadow:0 4px 12px rgba(15,15,15,0.06);
+}
+.flashcard-front{
+  align-items:center;justify-content:center;
+  text-align:center;
+}
+.flashcard-front .kanji{
+  font-size:52px;
+  font-weight:700;
+  color:var(--ink-deep);
+  line-height:1.1;
+  margin-bottom:10px;
+  letter-spacing:1px;
+}
+.flashcard-front .hiragana{
+  font-size:24px;
+  color:var(--ink);
+  font-weight:500;
+  margin-bottom:24px;
+}
+.flashcard-front .tap-hint{
+  font-size:12px;
+  color:var(--stone);
+  font-weight:500;
+}
+.flashcard-back{
+  transform:rotateY(180deg);
+  background:linear-gradient(135deg,var(--surface-soft),var(--canvas));
+  justify-content:flex-start;
+}
+.flashcard-back .romaji{
+  font-size:13px;
+  color:var(--steel);
+  font-weight:500;
+  margin-bottom:4px;
+}
+.flashcard-back .meaning{
+  font-size:18px;
+  font-weight:700;
+  color:var(--ink-deep);
+  margin-bottom:16px;
+  line-height:1.3;
+}
+.flashcard-back .example{
+  padding-top:14px;
+  border-top:1px solid var(--hairline-soft);
+}
+.flashcard-back .example-label{
+  font-size:11px;
+  font-weight:600;
+  color:var(--steel);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  margin-bottom:6px;
+}
+.flashcard-back .example-jp{
+  font-size:15px;
+  color:var(--ink);
+  margin-bottom:2px;
+  font-weight:500;
+}
+.flashcard-back .example-id{
+  font-size:13px;
+  color:var(--slate);
+  line-height:1.5;
+}
+
+/* ============================================================
+   STEP 3 — POLA KALIMAT
+   ============================================================ */
+.pattern-card{
+  background:var(--canvas);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  padding:20px;
+  margin-bottom:12px;
+}
+.pattern-num-pill{
+  display:inline-block;
+  background:var(--primary);
+  color:var(--on-primary);
+  padding:3px 10px;
+  border-radius:var(--r-full);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:0.3px;
+  margin-bottom:8px;
+}
+.pattern-name{
+  font-size:18px;
+  font-weight:700;
+  color:var(--ink-deep);
+  margin-bottom:14px;
+  line-height:1.3;
+}
+.formula-box{
+  background:var(--surface);
+  border-radius:var(--r-md);
+  padding:14px 16px;
+  font-size:16px;
+  font-weight:500;
+  line-height:1.6;
+  margin-bottom:16px;
+  text-align:center;
+}
+.formula-subject{color:var(--link-blue);font-weight:700}
+.formula-particle{color:var(--error);font-weight:700}
+.formula-predicate{color:var(--success);font-weight:700}
+.formula-keyword{color:var(--primary);font-weight:700;background:rgba(86,69,212,0.08);padding:2px 6px;border-radius:4px}
+
+.pattern-explain{
+  font-size:15px;
+  color:var(--slate);
+  line-height:1.6;
+  margin-bottom:16px;
+}
+.pattern-explain p{margin-bottom:8px}
+.pattern-explain p:last-child{margin-bottom:0}
+
+.examples-mini{
+  display:flex;flex-direction:column;
+  gap:8px;margin-bottom:16px;
+}
+.example-mini{
+  padding:12px 14px;
+  background:var(--surface-soft);
+  border-radius:var(--r-md);
+  border:1px solid var(--hairline-soft);
+}
+.example-mini-jp{
+  font-size:15px;
+  font-weight:500;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.example-mini-id{
+  font-size:13px;
+  color:var(--steel);
+  line-height:1.4;
+}
+
+.warning-box{
+  background:rgba(224,49,49,0.06);
+  border-left:3px solid var(--error);
+  border-radius:0 var(--r-md) var(--r-md) 0;
+  padding:14px;
+  font-size:14px;
+  line-height:1.5;
+}
+.warning-box .label{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  color:var(--error);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  margin-bottom:6px;
+}
+.warning-box .wrong-line{color:var(--error);margin-bottom:4px}
+.warning-box .right-line{color:var(--success);font-weight:500}
+
+/* ============================================================
+   STEP 4 — PERCAKAPAN
+   ============================================================ */
+.situation-line{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 16px;
+  background:var(--surface);
+  border-radius:var(--r-md);
+  margin-bottom:20px;
+  font-size:14px;
+  color:var(--charcoal);
+}
+.situation-line .label{
+  font-weight:700;
+  color:var(--slate);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+
+.chat{
+  display:flex;flex-direction:column;gap:10px;
+  margin-bottom:8px;
+}
+.chat-name{
+  font-size:12px;
+  font-weight:700;
+  color:var(--steel);
+  margin-bottom:-2px;
+  padding:0 4px;
+}
+.chat-name.left{padding-left:8px;text-align:left}
+.chat-name.right{padding-right:8px;text-align:right}
+.chat-bubble{
+  max-width:85%;
+  padding:12px 16px;
+  border-radius:var(--r-lg);
+  font-size:16px;
+  line-height:1.5;
+}
+.chat-bubble.left{
+  align-self:flex-start;
+  background:var(--surface);
+  color:var(--ink);
+  border-bottom-left-radius:6px;
+}
+.chat-bubble.right{
+  align-self:flex-end;
+  background:var(--primary);
+  color:var(--on-primary);
+  border-bottom-right-radius:6px;
+}
+.chat-bubble .jp{
+  font-size:16px;
+  font-weight:500;
+  margin-bottom:2px;
+}
+.chat-bubble .romaji{
+  font-size:13px;
+  opacity:0.85;
+  font-weight:500;
+  margin-bottom:4px;
+}
+.chat-bubble .id{
+  font-size:14px;
+  font-weight:500;
+  opacity:0.95;
+  padding-top:4px;
+  border-top:1px solid rgba(0,0,0,0.08);
+}
+.chat-bubble.right .id{border-top-color:rgba(255,255,255,0.2)}
+.chat-bubble .label{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  opacity:0.7;
+  font-weight:600;
+  display:block;
+  margin-bottom:4px;
+}
+
+/* ============================================================
+   STEP 5 — BUDAYA
+   ============================================================ */
+.culture-card{
+  background:var(--canvas);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  padding:24px 20px;
+  margin-bottom:16px;
+}
+.culture-title{
+  font-size:18px;
+  font-weight:700;
+  color:var(--ink-deep);
+  margin-bottom:10px;
+  line-height:1.3;
+}
+.culture-text{
+  font-size:15px;
+  color:var(--slate);
+  line-height:1.6;
+}
+.culture-text p{margin-bottom:10px}
+.culture-text p:last-child{margin-bottom:0}
+
+.formal-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:12px;
+}
+.fi-card{
+  padding:16px;
+  border-radius:var(--r-md);
+  border:1px solid var(--hairline);
+  background:var(--surface);
+}
+.fi-label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--slate);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  margin-bottom:8px;
+}
+.fi-text{
+  font-size:14px;
+  color:var(--charcoal);
+  line-height:1.5;
+}
+.fi-text p{margin-bottom:6px}
+.fi-text p:last-child{margin-bottom:0}
+
+/* ============================================================
+   STEP 6 — RANGKUMAN
+   ============================================================ */
+.summary-section-title{
+  font-size:14px;
+  font-weight:700;
+  color:var(--slate);
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  margin:20px 0 10px;
+}
+.summary-section-title:first-child{margin-top:0}
+.summary-list{
+  background:var(--canvas);
+  border:1px solid var(--hairline);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+}
+.summary-list-item{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 16px;
+  border-bottom:1px solid var(--hairline-soft);
+  font-size:15px;
+  color:var(--ink);
+}
+.summary-list-item:last-child{border-bottom:none}
+.summary-list-item .jp{
+  font-weight:600;
+  color:var(--ink-deep);
+  min-width:100px;
+}
+.summary-list-item .id{
+  color:var(--slate);
+  font-size:14px;
+  flex:1;
+}
+.summary-pattern{
+  padding:12px 16px;
+  border-bottom:1px solid var(--hairline-soft);
+  background:var(--canvas);
+}
+.summary-pattern:last-child{border-bottom:none}
+.summary-pattern .name{
+  font-size:15px;
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.summary-pattern .formula{
+  font-size:13px;
+  color:var(--steel);
+}
+
+.key-points{
+  display:flex;flex-direction:column;
+  gap:10px;
+}
+.key-point{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 16px;
+  background:var(--canvas);
+  border:1px solid var(--hairline);
+  border-left:3px solid var(--primary);
+  border-radius:0 var(--r-md) var(--r-md) 0;
+}
+.key-point-num{
+  flex-shrink:0;
+  width:24px;height:24px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--primary);
+  color:var(--on-primary);
+  border-radius:var(--r-full);
+  font-size:12px;
+  font-weight:700;
+}
+.key-point-text{
+  font-size:15px;
+  color:var(--ink);
+  line-height:1.5;
+  flex:1;
+}
+
+.motivation-text{
+  background:var(--surface);
+  border-radius:var(--r-md);
+  padding:16px;
+  font-size:15px;
+  color:var(--charcoal);
+  text-align:center;
+  line-height:1.5;
+  margin-top:20px;
+  margin-bottom:8px;
+}
+
+/* ============================================================
+   STEP 7 — QUIZ
+   ============================================================ */
+.quiz-question{
+  font-size:18px;
+  font-weight:600;
+  color:var(--ink-deep);
+  line-height:1.45;
+  margin-bottom:6px;
+}
+.quiz-progress{
+  font-size:13px;
+  color:var(--steel);
+  font-weight:500;
+  margin-bottom:20px;
+}
+.quiz-options{
+  display:flex;flex-direction:column;
+  gap:10px;
+  margin-bottom:16px;
+}
+.quiz-option{
+  display:flex;align-items:center;gap:12px;
+  width:100%;
+  min-height:52px;
+  padding:14px 16px;
+  background:var(--canvas);
+  border:1.5px solid var(--hairline-strong);
+  border-radius:var(--r-md);
+  font-size:16px;
+  color:var(--ink);
+  text-align:left;
+  font-weight:500;
+  transition:background 150ms ease,border-color 150ms ease,color 150ms ease;
+}
+.quiz-option:active{background:var(--surface)}
+.quiz-option.correct{
+  border-color:var(--success);
+  background:rgba(26,174,57,0.08);
+  color:var(--success);
+  font-weight:600;
+}
+.quiz-option.wrong{
+  border-color:var(--error);
+  background:rgba(224,49,49,0.06);
+  color:var(--error);
+  font-weight:600;
+}
+.quiz-option.disabled{
+  pointer-events:none;
+  opacity:0.65;
+}
+.quiz-option-letter{
+  flex-shrink:0;
+  width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface);
+  border-radius:var(--r-full);
+  font-size:13px;font-weight:700;
+  color:var(--slate);
+}
+.quiz-option.correct .quiz-option-letter{background:var(--success);color:var(--on-dark)}
+.quiz-option.wrong .quiz-option-letter{background:var(--error);color:var(--on-dark)}
+
+.quiz-feedback{
+  padding:14px;
+  border-radius:var(--r-md);
+  font-size:15px;
+  line-height:1.5;
+  animation:fadeIn 180ms ease;
+}
+.quiz-feedback.correct{
+  background:rgba(26,174,57,0.08);
+  border-left:3px solid var(--success);
+  color:var(--charcoal);
+}
+.quiz-feedback.wrong{
+  background:rgba(224,49,49,0.06);
+  border-left:3px solid var(--error);
+  color:var(--charcoal);
+}
+.quiz-feedback .verdict{
+  font-weight:700;
+  display:block;
+  margin-bottom:4px;
+}
+.quiz-feedback.correct .verdict{color:var(--success)}
+.quiz-feedback.wrong .verdict{color:var(--error)}
+
+/* Quiz result screen */
+.result-screen{
+  text-align:center;
+  padding-top:16px;
+}
+.result-title{
+  font-size:24px;
+  font-weight:800;
+  color:var(--ink-deep);
+  margin-bottom:24px;
+}
+.score-circle{
+  width:180px;height:180px;
+  margin:0 auto 24px;
+  position:relative;
+}
+.score-circle svg{transform:rotate(-90deg)}
+.score-circle .score-bg{fill:none;stroke:var(--hairline-soft);stroke-width:14}
+.score-circle .score-fg{fill:none;stroke:var(--primary);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 700ms ease}
+.score-circle .score-text{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.score-circle .score-val{
+  font-size:48px;
+  font-weight:800;
+  color:var(--ink-deep);
+  line-height:1;
+}
+.score-circle .score-lbl{
+  font-size:11px;
+  font-weight:700;
+  color:var(--steel);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-top:6px;
+}
+.result-message{
+  font-size:18px;
+  font-weight:700;
+  line-height:1.4;
+  margin-bottom:6px;
+}
+.result-submessage{
+  font-size:14px;
+  color:var(--steel);
+  margin-bottom:24px;
+  line-height:1.5;
+}
+.result-buttons{
+  display:flex;flex-direction:column;
+  gap:8px;
+  align-items:stretch;
+}
+
+/* ============================================================
+   RESUME DIALOG (modal)
+   ============================================================ */
+.modal-backdrop{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.45);
+  z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  animation:fadeIn 180ms ease;
+}
+.modal-card{
+  background:var(--canvas);
+  border-radius:var(--r-xl);
+  padding:28px 24px;
+  max-width:380px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 16px 48px -8px rgba(15,15,15,0.25);
+}
+.modal-icon{
+  font-size:24px;
+  font-weight:800;
+  color:var(--primary);
+  margin-bottom:8px;
+}
+.modal-title{
+  font-size:20px;
+  font-weight:700;
+  color:var(--ink-deep);
+  margin-bottom:8px;
+  line-height:1.3;
+}
+.modal-text{
+  font-size:15px;
+  color:var(--slate);
+  line-height:1.5;
+  margin-bottom:20px;
+}
+.modal-text b{color:var(--ink-deep);font-weight:700}
+.modal-buttons{
+  display:flex;flex-direction:column;
+  gap:8px;
+}
+
+/* ============================================================
+   CONFETTI
+   ============================================================ */
+#confetti{
+  position:fixed;inset:0;z-index:90;
+  pointer-events:none;
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+.muted{color:var(--steel)}
+.center{text-align:center}
+.mb-0{margin-bottom:0}
+.mb-sm{margin-bottom:8px}
+.mb-md{margin-bottom:16px}
+.mb-lg{margin-bottom:24px}
+.spacer{height:24px}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <!-- ===== HEADER ===== -->
+  <header class="app-header">
+    <div class="header-row">
+      <div class="logo">IKUZE JAPAN</div>
+      <div class="chapter">Bab 5</div>
+      <div class="step-counter" id="stepCounter">Langkah 1 dari 7</div>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main id="content"></main>
+
+  <!-- ===== BOTTOM ACTION ===== -->
+  <div class="bottom-action" id="bottomAction"></div>
+</div>
+
+<!-- ===== RESUME MODAL (hidden by default) ===== -->
+<div id="modalRoot"></div>
+
+<!-- ===== CONFETTI CANVAS ===== -->
+<canvas id="confetti"></canvas>
+
+<script>
+/* ============================================================
+   DATA — Minna no Nihongo Bab 5
+   ============================================================ */
+const DATA = {
+  meta: {
+    chapter: 5,
+    title: 'Kalender dan Partikel Baru',
+    estimateMin: 35,
+    stepNames: ['Selamat Datang','Kosakata','Pola Kalimat','Percakapan','Catatan Budaya','Rangkuman','Quiz']
+  },
+
+  /* ===== KOSAKATA ===== */
+  vocab: [
+    {
+      kanji:'一日', hiragana:'ついたち', romaji:'tsuitachi', indo:'tanggal 1 (cara baca khusus)',
+      example:{jp:'ついたちはがんたんです。', id:'Tanggal 1 adalah hari Tahun Baru.'}
+    },
+    {
+      kanji:'三日', hiragana:'みっか', romaji:'mikka', indo:'tanggal 3 (cara baca khusus)',
+      example:{jp:'みっかにいきます。', id:'Saya pergi tanggal 3.'}
+    },
+    {
+      kanji:'七日', hiragana:'なのか', romaji:'nanoka', indo:'tanggal 7 (cara baca khusus)',
+      example:{jp:'なのかはしちようにちです。', id:'Tanggal 7 adalah hari ke-7.'}
+    },
+    {
+      kanji:'九日', hiragana:'ここのか', romaji:'kokonoka', indo:'tanggal 9 (cara baca khusus)',
+      example:{jp:'ここのかにあいましょう。', id:'Mari bertemu tanggal 9.'}
+    },
+    {
+      kanji:'十日', hiragana:'とおか', romaji:'tooka', indo:'tanggal 10 (cara baca khusus)',
+      example:{jp:'とおかからやすみます。', id:'Saya libur mulai tanggal 10.'}
+    },
+    {
+      kanji:'二十日', hiragana:'はつか', romaji:'hatsuka', indo:'tanggal 20 (cara baca khusus, bukan nijuunichi)',
+      example:{jp:'はつかにかいぎがあります。', id:'Ada rapat tanggal 20.'}
+    },
+    {
+      kanji:'四月', hiragana:'しがつ', romaji:'shigatsu', indo:'April (cara baca khusus, bukan yongatsu)',
+      example:{jp:'しがつからがっこうがはじまります。', id:'Sekolah mulai April.'}
+    },
+    {
+      kanji:'七月', hiragana:'しちがつ', romaji:'shichigatsu', indo:'Juli (cara baca khusus, bukan nanagatsu)',
+      example:{jp:'しちがつはあついです。', id:'Bulan Juli panas.'}
+    },
+    {
+      kanji:'九月', hiragana:'くがつ', romaji:'kugatsu', indo:'September (cara baca khusus, bukan kyuugatsu)',
+      example:{jp:'くがつはあきです。', id:'September adalah musim gugur.'}
+    },
+    {
+      kanji:'年', hiragana:'ねん', romaji:'nen', indo:'tahun',
+      example:{jp:'にせんにじゅうにねんです。', id:'Ini tahun 2022.'}
+    },
+    {
+      kanji:'明日', hiragana:'あした', romaji:'ashita', indo:'besok',
+      example:{jp:'あしたにっぽんへいきます。', id:'Besok pergi ke Jepang.'}
+    },
+    {
+      kanji:'行きます', hiragana:'いきます', romaji:'ikimasu', indo:'pergi',
+      example:{jp:'がっこうへいきます。', id:'Saya pergi ke sekolah.'}
+    }
+  ],
+
+  /* ===== POLA KALIMAT ===== */
+  patterns: [
+    {
+      name:'Pergi ke suatu tempat',
+      formula:'Watashi wa [Tempat] e ikimasu',
+      formulaParts:[
+        {text:'Watashi wa ', cls:'subject'},
+        {text:'[Tempat] ', cls:'plain'},
+        {text:'e', cls:'particle'},
+        {text:' ikimasu', cls:'predicate'}
+      ],
+      explanation:'<p>Partikel <b>e (へ)</b> artinya <b>ke</b>. Menunjukkan tujuan pergi.</p><p>Meskipun ditulis へ, cara bacanya adalah "e". Jangan dibaca "he".</p><p>Pasangan yang sering muncul: iku (pergi), kuru (datang), kaeru (pulang).</p>',
+      examples:[
+        {jp:'わたしはきょうとへいきます。', id:'Saya pergi ke Kyoto.'},
+        {jp:'とうきょうへいきますか。', id:'Apakah Anda pergi ke Tokyo?'}
+      ],
+      warning:{
+        wrong:'Kyoto he ikimasu',
+        right:'Kyoto e ikimasu (dibaca "e", bukan "he")'
+      }
+    },
+    {
+      name:'Pergi dengan kendaraan',
+      formula:'[Tempat] e [Alat] de ikimasu',
+      formulaParts:[
+        {text:'[Tempat] ', cls:'plain'},
+        {text:'e', cls:'particle'},
+        {text:' [Alat] ', cls:'plain'},
+        {text:'de', cls:'particle'},
+        {text:' ikimasu', cls:'predicate'}
+      ],
+      explanation:'<p>Partikel <b>de (で)</b> artinya <b>dengan / menggunakan</b>.</p><p>Menunjukkan alat atau cara yang dipakai.</p><p>Contoh alat umum: takushii (taksi), densha (kereta), shinkansen (kereta cepat).</p>',
+      examples:[
+        {jp:'タクシーでうちへかえります。', id:'Saya pulang ke rumah dengan taksi.'},
+        {jp:'しんかんでんとうきょうへいきます。', id:'Saya pergi ke Tokyo dengan shinkansen.'}
+      ],
+      warning:{
+        wrong:'takushii ni kaerimasu',
+        right:'takushii de kaerimasu (alat pakai de, bukan ni)'
+      }
+    },
+    {
+      name:'Pergi bersama orang',
+      formula:'[Orang] to [Tempat] e ikimasu',
+      formulaParts:[
+        {text:'[Orang] ', cls:'plain'},
+        {text:'to', cls:'particle'},
+        {text:' [Tempat] e ikimasu', cls:'plain'}
+      ],
+      explanation:'<p>Partikel <b>to (と)</b> artinya <b>bersama</b>.</p><p>Menunjukkan temanどうこう. Dipakai untuk aksi yang dilakukan berdua.</p><p>Bukan untuk daftar hal (untuk daftar artinya tetap "dan", mis: minggu to Sabtu).</p>',
+      examples:[
+        {jp:'かぞくとにほんへきました。', id:'Saya datang ke Jepang bersama keluarga.'},
+        {jp:'ともだちとうみへいきました。', id:'Saya pergi ke laut bersama teman.'}
+      ],
+      warning:{
+        wrong:'kazoku to Nihon e ikimashita',
+        right:'kazoku to Nihon e kimashita (datang = kuru → kimashita)'
+      }
+    },
+    {
+      name:'Bertanya tempat tujuan',
+      formula:'Ashita doko e ikimasu ka',
+      formulaParts:[
+        {text:'Ashita ', cls:'plain'},
+        {text:'doko', cls:'subject'},
+        {text:' e', cls:'particle'},
+        {text:' ikimasu', cls:'predicate'},
+        {text:' ka', cls:'keyword'}
+      ],
+      explanation:'<p>Untuk bertanya "ke mana", gunakan <b>doko (mana)</b> + e (ke) + verba + ka (tanda tanya).</p><p>Ka selalu di akhir kalimat, seperti tanda tanya.</p>',
+      examples:[
+        {jp:'あしたどこへいきますか。', id:'Besok pergi ke mana?'},
+        {jp:'ならへいきます。', id:'Pergi ke Nara.'}
+      ],
+      warning:{
+        wrong:'doko he ikimasu ka',
+        right:'doko e ikimasu ka (e, bukan he)'
+      }
+    },
+    {
+      name:'Menyangkal total',
+      formula:'Doko e mo ikimasen deshita',
+      formulaParts:[
+        {text:'Doko ', cls:'plain'},
+        {text:'e mo', cls:'particle'},
+        {text:' ikimasen deshita', cls:'predicate'}
+      ],
+      explanation:'<p>Partikel <b>mo (も)</b> setelah kata tanya + verba negatif = <b>sama sekali tidak</b>.</p><p>Doko e mo = ke mana-mana pun (tidak).</p><p>Verba harus bentuk negatif: ikimasen, tabemasen.</p>',
+      examples:[
+        {jp:'にちようびどこへもいきませんでした。', id:'Hari Minggu tidak pergi ke mana-mana.'},
+        {jp:'なにもたべません。', id:'Tidak makan apa-apa.'}
+      ],
+      warning:{
+        wrong:'doko mo ikimasen deshita',
+        right:'doko E MO ikimasen deshita (mo setelah e, bukan setelah doko)'
+      }
+    },
+    {
+      name:'Bertanya alat',
+      formula:'Nan de [Tempat] e ikimasu ka',
+      formulaParts:[
+        {text:'Nan', cls:'subject'},
+        {text:' de', cls:'particle'},
+        {text:' [Tempat] e ikimasu ka', cls:'plain'}
+      ],
+      explanation:'<p><b>Nan de</b> artinya <b>dengan apa</b>.</p><p>Digunakan untuk bertanya tentang alat yang dipakai.</p><p>Perhatikan: sebelum de, "apa" dibaca <b>nan</b>, bukan nani.</p>',
+      examples:[
+        {jp:'なんでとうきょうへいきますか。', id:'Dengan apa pergi ke Tokyo?'},
+        {jp:'しんかんです。', id:'Dengan shinkansen.'}
+      ],
+      warning:{
+        wrong:'nani de Tokyo e ikimasu ka',
+        right:'nan de Tokyo e ikimasu ka (nan, bukan nani, sebelum de)'
+      }
+    }
+  ],
+
+  /* ===== PERCAKAPAN ===== */
+  conversation: {
+    situation:'Dua rekan kerja membicarakan rencana liburan.',
+    lines:[
+      {by:'Tanaka', jp:'あしたどこへいきますか。', romaji:'Ashita doko e ikimasu ka.', id:'Besok pergi ke mana?', side:'left'},
+      {by:'Yamada', jp:'きょうとへいきます。', romaji:'Kyoto e ikimasu.', id:'Pergi ke Kyoto.', side:'right'},
+      {by:'Tanaka', jp:'なんでとうきょうへいきますか。', romaji:'Nan de Tokyo e ikimasu ka.', id:'Dengan apa pergi ke Tokyo?', side:'left'},
+      {by:'Yamada', jp:'しんかんです。', romaji:'Shinkansen desu.', id:'Dengan shinkansen.', side:'right'},
+      {by:'Tanaka', jp:'にちようびどこへもいきませんでした。', romaji:'Nichiyoubi doko e mo ikimasen deshita.', id:'Hari Minggu tidak pergi ke mana-mana.', side:'left'},
+      {by:'Yamada', jp:'かぞくといっしょにいきますか。', romaji:'Kazoku to issho ni ikimasu ka.', id:'Pergi bersama keluarga?', side:'right'},
+      {by:'Tanaka', jp:'はい、かぞくといっしょにいきます。', romaji:'Hai, kazoku to issho ni ikimasu.', id:'Ya, pergi bersama keluarga.', side:'left'}
+    ]
+  },
+
+  /* ===== CATATAN BUDAYA ===== */
+  culture: [
+    {
+      title:'Tanggal 1 sampai 10 dibaca khusus',
+      text:'<p>Dalam bahasa Jepang, tanggal 1 sampai 10 punya cara baca yang sama sekali berbeda dari angka biasa.</p><p>Misalnya tanggal 3 bukan "sannichi" tapi <b>mikka</b>. Tanggal 7 bukan "shichinichi" tapi <b>nanoka</b>. Tanggal 10 bukan "juunichi" tapi <b>tooka</b>.</p><p>Tanggal 14 (juuyokka) dan 20 (hatsuka) juga punya bacaan khusus. Hafalkan baik-baik karena ini sering keluar di percakapan.</p>'
+    },
+    {
+      title:'Bulan April, Juli, dan September juga khusus',
+      text:'<p>Cara baca bulan juga punya nama khusus untuk bulan 4, 7, dan 9.</p><p>Bulan 4 (April) dibaca <b>shigatsu</b>, bukan "yongatsu".</p><p>Bulan 7 (Juli) dibaca <b>shichigatsu</b>, bukan "nanagatsu".</p><p>Bulan 9 (September) dibaca <b>kugatsu</b>, bukan "kyuugatsu".</p><p>Bulan-bulan lain tinggal tambah "gatsu" setelah angka.</p>'
+    },
+    {
+      title:'Cara bicara resmi vs santai',
+      text:'<p>Dalam bahasa Jepang, cara bicara ada dua gaya besar: <b>resmi</b> dan <b>santai</b>.</p><p>Gaya resmi dipakai saat berbicara dengan orang yang lebih tua, guru, atau di kantor. Bentuknya diakhiri <b>-masu</b> atau <b>-desu</b>.</p><p>Gaya santai dipakai dengan teman sebaya atau keluarga. Bentuknya bisa lebih pendek danしょうりゃく (しょうりゃく =しょうりゃく) beberapa partikel.</p>'
+    }
+  ],
+
+  /* ===== RANGKUMAN ===== */
+  summary: {
+    vocabList:[
+      {jp:'ついたち (tsuitachi)', id:'tanggal 1'},
+      {jp:'みっか (mikka)', id:'tanggal 3'},
+      {jp:'なのか (nanoka)', id:'tanggal 7'},
+      {jp:'とうか (tooka)', id:'tanggal 10'},
+      {jp:'はつか (hatsuka)', id:'tanggal 20'},
+      {jp:'しがつ (shigatsu)', id:'April'},
+      {jp:'しちがつ (shichigatsu)', id:'Juli'},
+      {jp:'くがつ (kugatsu)', id:'September'},
+      {jp:'ねん (nen)', id:'tahun'},
+      {jp:'あした (ashita)', id:'besok'}
+    ],
+    patternList:[
+      {name:'Pergi ke tempat', formula:'... e ikimasu (partikel e)'},
+      {name:'Pergi dengan alat', formula:'... de ikimasu (partikel de)'},
+      {name:'Pergi bersama orang', formula:'[orang] to ... (partikel to)'},
+      {name:'Bertanya tempat', formula:'Doko e ... ka'},
+      {name:'Menyangkal total', formula:'... e mo ikimasen (partikel mo)'},
+      {name:'Bertanya alat', formula:'Nan de ... ka'}
+    ],
+    points:[
+      'Tanggal 1 sampai 10 dibaca khusus, bukan pakai angka biasa.',
+      'へ dibaca "e" (bukan "he"), で untuk alat, と untuk bersama, も untuk menyangkal total.',
+      'Bentuk lampau negatif: ikimasen + deshita = ikimasen deshita (tidak pergi, sudah lampau).'
+    ]
+  },
+
+  /* ===== QUIZ ===== */
+  quiz: [
+    {
+      q:'Bagaimana cara mengatakan "tanggal 5"?',
+      options:['go-nichi','itsuka','go-ka','itsu-ka'],
+      correct:1,
+      explainCorrect:'Itsuka adalah cara baca khusus untuk tanggal 5.',
+      explainWrong:'Tanggal 5 dibaca itsuka, bukan pakai angka biasa (go).'
+    },
+    {
+      q:'Bagaimana cara mengatakan "April"?',
+      options:['yongatsu','shigatsu','shigatsu','yon-gatsu'],
+      correct:2,
+      explainCorrect:'April dibaca shigatsu.',
+      explainWrong:'April dibaca shigatsu, bukan yongatsu atau yon-gatsu.'
+    },
+    {
+      q:'Bacakah kanji "ねん"?',
+      options:['toshi','nen','kotoshi','nen-gatsu'],
+      correct:1,
+      explainCorrect:'ねん dalam konteks tahun dibaca "nen".',
+      explainWrong:'Dalam konteks tahun, ねん dibaca "nen".'
+    },
+    {
+      q:'Apa arti あした?',
+      options:['kemarin','hari ini','besok','lusa'],
+      correct:2,
+      explainCorrect:'Ashita artinya besok.',
+      explainWrong:'Ashita = besok. Kemarin = kinou, hari ini = kyou.'
+    },
+    {
+      q:'Bagaimana membaca partikel "へ"?',
+      options:['he','e','ha','fu'],
+      correct:1,
+      explainCorrect:'Partikel へ selalu dibaca "e".',
+      explainWrong:'Partikel へ dibaca "e", bukan "he". Ini pengecualian.'
+    },
+    {
+      q:'Apa arti いきます?',
+      options:['datang','pulang','pergi','berjalan'],
+      correct:2,
+      explainCorrect:'いきます (ikimasu) artinya pergi.',
+      explainWrong:'Ikimasu = pergi. Datang = kimasu, pulang = kaerimasu.'
+    },
+    {
+      q:'Partikel mana yang berarti "ke" (tujuan)?',
+      options:['ni','de','e','to'],
+      correct:2,
+      explainCorrect:'Partikel e (へ) = ke, untuk tujuan.',
+      explainWrong:'Tujuan pakai e, alat pakai de, bersama pakai to.'
+    },
+    {
+      q:'Partikel mana untuk ALAT?',
+      options:['e','de','to','mo'],
+      correct:1,
+      explainCorrect:'Partikel de (で) untuk alat/cara.',
+      explainWrong:'Alat/cara pakai de. Misal: takushii de kaerimasu.'
+    },
+    {
+      q:'Apa arti "かぞくときました"?',
+      options:['Saya bersama keluarga','Saya datang bersama keluarga','Saya dan keluarga','Saya punya keluarga'],
+      correct:1,
+      explainCorrect:'Kazoku to kimashita = datang bersama keluarga.',
+      explainWrong:'Kazoku to kimashita artinya datang bersama keluarga.'
+    },
+    {
+      q:'Apa arti "どこへもいきませんでした"?',
+      options:['Pergi ke mana?','Tidak pergi ke mana-mana','Pergilah kemana-mana','Saya akan pergi'],
+      correct:1,
+      explainCorrect:'Doko e mo ikimasen deshita = tidak pergi ke mana-mana.',
+      explainWrong:'Doko e mo + verba negatif = menyangkal total, artinya tidak sama sekali.'
+    }
+  ]
+};
+
+/* ============================================================
+   STEP COUNT (for progress)
+   ============================================================ */
+function getStepCounts(){
+  return {
+    welcome: 1,
+    vocab: DATA.vocab.length,
+    patterns: DATA.patterns.length,
+    conversation: 1,
+    culture: 1,
+    summary: 1,
+    quiz: DATA.quiz.length
+  };
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const STORAGE_KEY = 'ikuzebab5-v1';
+
+const defaultState = {
+  step: 0,         // 0..6 (welcome..quiz)
+  subStep: 0,
+  flashFlipped: false,
+  quizAnswered: null,  // index of selected option or null
+  startedAt: Date.now()
+};
+
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      return Object.assign({}, defaultState, parsed);
+    }
+  }catch(e){}
+  return Object.assign({}, defaultState);
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function resetState(){
+  state = Object.assign({}, defaultState, {startedAt: Date.now()});
+  saveState();
+}
+
+/* ============================================================
+   PROGRESS HELPERS
+   ============================================================ */
+function getGlobalSubIndex(){
+  const counts = getStepCounts();
+  let total = 0;
+  for(let i=0; i<state.step; i++){
+    const key = ['welcome','vocab','patterns','conversation','culture','summary','quiz'][i];
+    total += counts[key];
+  }
+  return total + state.subStep;
+}
+function getTotalSubCount(){
+  const c = getStepCounts();
+  return c.welcome + c.vocab + c.patterns + c.conversation + c.culture + c.summary + c.quiz;
+}
+
+/* ============================================================
+   MAIN RENDER
+   ============================================================ */
+const contentEl = document.getElementById('content');
+const bottomActionEl = document.getElementById('bottomAction');
+const stepCounterEl = document.getElementById('stepCounter');
+const progressFillEl = document.getElementById('progressFill');
+
+/* Reserve body padding equal to actual bottom-action height so the last
+   row of content is never hidden under the fixed bottom bar. */
+function syncBottomSpace(){
+  // Use offsetHeight after the DOM has been written
+  const h = bottomActionEl.offsetHeight;
+  if(h > 0) document.body.style.paddingBottom = h + 'px';
+}
+
+function render(){
+  // Header
+  const stepName = DATA.meta.stepNames[state.step];
+  stepCounterEl.textContent = `Langkah ${state.step+1} dari 7`;
+  const pct = Math.round((getGlobalSubIndex() / getTotalSubCount()) * 100);
+  progressFillEl.style.setProperty('--p', pct + '%');
+
+  // Content + Action
+  contentEl.style.animation = 'none';
+  void contentEl.offsetWidth;
+  contentEl.style.animation = '';
+
+  const renderer = RENDERERS[state.step];
+  renderer();
+
+  window.scrollTo({top:0, behavior:'instant'});
+  syncBottomSpace();
+}
+
+const RENDERERS = [
+  renderWelcome,
+  renderVocab,
+  renderPattern,
+  renderConversation,
+  renderCulture,
+  renderSummary,
+  renderQuizQuestion
+];
+
+/* ============================================================
+   STEP 1 — WELCOME
+   ============================================================ */
+function renderWelcome(){
+  contentEl.innerHTML = `
+    <div class="welcome-hero">
+      <div class="greet">Bab 5</div>
+      <h1 class="title-big">${DATA.meta.title}</h1>
+      <p class="subtitle">${DATA.meta.title.toLowerCase().includes('kalender') ? 'Hari ini kamu akan belajar cara menyebut tanggal dan 4 partikel baru.' : 'Selamat belajar!'}</p>
+      <div class="time-est">Estimasi ${DATA.meta.estimateMin} menit</div>
+    </div>
+
+    <h2 class="screen-title">Selamat Datang!</h2>
+    <p class="instruction">Ikuti langkah-langkah berikut sampai selesai ya. Tinggal tap tombol LANJUT di bawah.</p>
+
+    <div class="step-list">
+      ${DATA.meta.stepNames.map((name, i) => {
+        const done = i < state.step;
+        const active = i === state.step;
+        return `
+          <div class="step-list-item ${done?'done':''} ${active?'active':''}">
+            <div class="step-list-num">${i+1}</div>
+            <div>${name}</div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  bottomActionEl.innerHTML = `
+    <button class="btn-primary" id="nextBtn">LANJUT &rarr;</button>
+  `;
+  document.getElementById('nextBtn').onclick = () => {
+    state.step = 1;
+    state.subStep = 0;
+    state.flashFlipped = false;
+    saveState();
+    render();
+  };
+}
+
+/* ============================================================
+   STEP 2 — KOSAKATA (flashcard per sub-step)
+   ============================================================ */
+function renderVocab(){
+  const v = DATA.vocab[state.subStep];
+  const total = DATA.vocab.length;
+  const isLast = state.subStep === total - 1;
+
+  contentEl.innerHTML = `
+    <h2 class="screen-title">Kosakata</h2>
+    <p class="instruction">Baca kata ini. Tap kartu untuk lihat artinya.</p>
+
+    <div class="flashcard-wrap">
+      <div class="flashcard ${state.flashFlipped ? 'flipped' : ''}" id="flashcard">
+        <div class="flashcard-face flashcard-front">
+          <div class="kanji">${v.kanji}</div>
+          <div class="hiragana">${v.hiragana}</div>
+          <div class="tap-hint">${state.flashFlipped ? '' : 'Tap untuk lihat arti'}</div>
+        </div>
+        <div class="flashcard-face flashcard-back">
+          <div class="romaji">${v.romaji}</div>
+          <div class="meaning">${v.indo}</div>
+          <div class="example">
+            <div class="example-label">Contoh kalimat</div>
+            <div class="example-jp">${v.example.jp}</div>
+            <div class="example-id">${v.example.id}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-counter">Kartu ${state.subStep+1} dari ${total}</div>
+    <div class="dot-row">
+      ${DATA.vocab.map((_, i) => `<div class="dot ${i === state.subStep ? 'active' : ''}"></div>`).join('')}
+    </div>
+  `;
+
+  // Flip handler — toggle class for animation + update bottom action
+  document.getElementById('flashcard').onclick = () => {
+    state.flashFlipped = !state.flashFlipped;
+    saveState();
+    document.getElementById('flashcard').classList.toggle('flipped');
+    const hint = document.querySelector('.flashcard-front .tap-hint');
+    if(hint) hint.style.visibility = state.flashFlipped ? 'hidden' : 'visible';
+    // CRITICAL: update bottom action so user can proceed after flipping
+    updateVocabBottomAction();
+  };
+
+  updateVocabBottomAction();
+}
+
+/* Helper: render/update only the bottom action for vocab step */
+function updateVocabBottomAction(){
+  if(!state.flashFlipped){
+    bottomActionEl.innerHTML = `
+      <div class="back-row">
+        <button class="btn-text" id="backBtn" ${state.subStep === 0 ? 'style="visibility:hidden"' : ''}>&larr; Kembali</button>
+      </div>
+      <button class="btn-primary" disabled>TAP KARTU UNTUK LANJUT</button>
+    `;
+    const bb = document.getElementById('backBtn');
+    if(bb) bb.onclick = () => goPrev();
+  } else {
+    const isLast = state.subStep === DATA.vocab.length - 1;
+    bottomActionEl.innerHTML = `
+      <div class="back-row">
+        <button class="btn-text" id="backBtn">&larr; Kembali</button>
+      </div>
+      <button class="btn-primary" id="nextBtn">${isLast ? 'LANJUT KE POLA KALIMAT &rarr;' : 'KARTU BERIKUTNYA &rarr;'}</button>
+    `;
+    document.getElementById('backBtn').onclick = () => goPrev();
+    document.getElementById('nextBtn').onclick = () => goNext();
+  }
+  syncBottomSpace();
+}
+
+/* ============================================================
+   STEP 3 — POLA KALIMAT
+   ============================================================ */
+function renderPattern(){
+  const p = DATA.patterns[state.subStep];
+  const total = DATA.patterns.length;
+  const isLast = state.subStep === total - 1;
+
+  const formulaHTML = p.formulaParts.map(f => {
+    const cls = f.cls || 'plain';
+    return `<span class="formula-${cls}">${f.text}</span>`;
+  }).join('');
+
+  contentEl.innerHTML = `
+    <h2 class="screen-title">Pola Kalimat</h2>
+    <p class="instruction">Baca pola kalimat ini. Tidak perlu dihafal, cukup dipahami.</p>
+
+    <div class="pattern-card">
+      <span class="pattern-num-pill">POLA ${state.subStep+1}</span>
+      <div class="pattern-name">${p.name}</div>
+
+      <div class="formula-box">${formulaHTML}</div>
+
+      <div class="pattern-explain">${p.explanation}</div>
+
+      <div class="examples-mini">
+        ${p.examples.map(ex => `
+          <div class="example-mini">
+            <div class="example-mini-jp">${ex.jp}</div>
+            <div class="example-mini-id">Artinya: ${ex.id}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="warning-box">
+        <span class="label">Perhatikan</span>
+        <div class="wrong-line">Jangan: ${p.warning.wrong}</div>
+        <div class="right-line">Yang benar: ${p.warning.right}</div>
+      </div>
+    </div>
+
+    <div class="card-counter">Pola ${state.subStep+1} dari ${total}</div>
+  `;
+
+  bottomActionEl.innerHTML = `
+    <div class="back-row">
+      <button class="btn-text" id="backBtn">&larr; Kembali</button>
+    </div>
+    <button class="btn-primary" id="nextBtn">${isLast ? 'LANJUT KE PERCAKAPAN &rarr;' : 'POLA BERIKUTNYA &rarr;'}</button>
+  `;
+  document.getElementById('backBtn').onclick = () => goPrev();
+  document.getElementById('nextBtn').onclick = () => goNext();
+}
+
+/* ============================================================
+   STEP 4 — PERCAKAPAN
+   ============================================================ */
+function renderConversation(){
+  const c = DATA.conversation;
+  let lastBy = null;
+  const chatHTML = c.lines.map(line => {
+    let nameBlock = '';
+    if(lastBy !== line.by){
+      nameBlock = `<div class="chat-name ${line.side}">${line.by}</div>`;
+      lastBy = line.by;
+    }
+    return nameBlock + `
+      <div class="chat-bubble ${line.side}">
+        <div class="jp">${line.jp}</div>
+        <div class="romaji">${line.romaji}</div>
+        <div class="id"><span class="label">Artinya</span>${line.id}</div>
+      </div>
+    `;
+  }).join('');
+
+  contentEl.innerHTML = `
+    <h2 class="screen-title">Percakapan</h2>
+    <p class="instruction">Baca percakapan berikut pelan-pelan.</p>
+
+    <div class="situation-line">
+      <span class="label">Situasi:</span>
+      <span>${c.situation}</span>
+    </div>
+
+    <div class="chat">
+      ${chatHTML}
+    </div>
+  `;
+
+  bottomActionEl.innerHTML = `
+    <div class="back-row">
+      <button class="btn-text" id="backBtn">&larr; Kembali</button>
+    </div>
+    <button class="btn-primary" id="nextBtn">LANJUT KE CATATAN BUDAYA &rarr;</button>
+  `;
+  document.getElementById('backBtn').onclick = () => goPrev();
+  document.getElementById('nextBtn').onclick = () => goNext();
+}
+
+/* ============================================================
+   STEP 5 — BUDAYA
+   ============================================================ */
+function renderCulture(){
+  contentEl.innerHTML = `
+    <h2 class="screen-title">Catatan Budaya</h2>
+    <p class="instruction">Ini fakta menarik tentang budaya Jepang yang berhubungan dengan materi hari ini.</p>
+
+    ${DATA.culture.map(c => `
+      <div class="culture-card">
+        <div class="culture-title">${c.title}</div>
+        <div class="culture-text">${c.text}</div>
+      </div>
+    `).join('')}
+
+    <div class="culture-card">
+      <div class="culture-title">Cara bicara resmi vs santai</div>
+      <div class="culture-text">
+        <p>Berikut perbandingan singkat antara cara bicara resmi (saat bertemu orang yang dihormati atau di kantor) dan cara santai (dengan teman atau keluarga).</p>
+      </div>
+      <div class="formal-row">
+        <div class="fi-card">
+          <div class="fi-label">Resmi</div>
+          <div class="fi-text">
+            <p>Akhir kalimat pakai <b>-masu</b> atau <b>-desu</b>.</p>
+            <p>Panggil orang dengan <b>-san</b>.</p>
+            <p>Contoh: あしたきょうとへいきます (Ashita Kyoto e ikimasu).</p>
+          </div>
+        </div>
+        <div class="fi-card">
+          <div class="fi-label">Santai</div>
+          <div class="fi-text">
+            <p>Bisa pakai bentuk kamus atau <b>-da</b>.</p>
+            <p>Panggil nama tanpa <b>-san</b>.</p>
+            <p>Contoh: あしたきょうといく (Ashita Kyoto iku).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  bottomActionEl.innerHTML = `
+    <div class="back-row">
+      <button class="btn-text" id="backBtn">&larr; Kembali</button>
+    </div>
+    <button class="btn-primary" id="nextBtn">LANJUT KE RANGKUMAN &rarr;</button>
+  `;
+  document.getElementById('backBtn').onclick = () => goPrev();
+  document.getElementById('nextBtn').onclick = () => goNext();
+}
+
+/* ============================================================
+   STEP 6 — RANGKUMAN
+   ============================================================ */
+function renderSummary(){
+  const s = DATA.summary;
+  contentEl.innerHTML = `
+    <h2 class="screen-title">Rangkuman</h2>
+    <p class="instruction">Ini ringkasan semua yang sudah kamu pelajari hari ini. Bacalah sekali lagi.</p>
+
+    <div class="summary-section-title">Kamu sudah belajar kosakata ini:</div>
+    <div class="summary-list">
+      ${s.vocabList.map(v => `
+        <div class="summary-list-item">
+          <span class="jp">${v.jp}</span>
+          <span class="id">${v.id}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="summary-section-title">Dan pola kalimat ini:</div>
+    <div class="summary-list">
+      ${s.patternList.map(p => `
+        <div class="summary-pattern">
+          <div class="name">${p.name}</div>
+          <div class="formula">${p.formula}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="summary-section-title">Yang harus diingat:</div>
+    <div class="key-points">
+      ${s.points.map((pt, i) => `
+        <div class="key-point">
+          <div class="key-point-num">${i+1}</div>
+          <div class="key-point-text">${pt}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="motivation-text">
+      Bagus! Kamu sudah sampai langkah terakhir. Sekarang saatnya kuis!
+    </div>
+  `;
+
+  bottomActionEl.innerHTML = `
+    <div class="back-row">
+      <button class="btn-text" id="backBtn">&larr; Kembali</button>
+    </div>
+    <button class="btn-primary" id="nextBtn">MULAI QUIZ &rarr;</button>
+  `;
+  document.getElementById('backBtn').onclick = () => goPrev();
+  document.getElementById('nextBtn').onclick = () => goNext();
+}
+
+/* ============================================================
+   STEP 7 — QUIZ
+   ============================================================ */
+function renderQuizQuestion(){
+  const q = DATA.quiz[state.subStep];
+  const total = DATA.quiz.length;
+  const answered = state.quizAnswered !== null;
+  const isCorrect = answered && state.quizAnswered === q.correct;
+  const isLast = state.subStep === total - 1;
+
+  let feedbackHTML = '';
+  if(answered){
+    if(isCorrect){
+      feedbackHTML = `<div class="quiz-feedback correct"><span class="verdict">Benar!</span>${q.explainCorrect}</div>`;
+    } else {
+      feedbackHTML = `<div class="quiz-feedback wrong"><span class="verdict">Belum tepat.</span>Jawaban yang benar adalah: <b>${q.options[q.correct]}</b>. ${q.explainWrong}</div>`;
+    }
+  }
+
+  contentEl.innerHTML = `
+    <h2 class="screen-title">Quiz</h2>
+    <p class="instruction">Jawab pertanyaan berikut. Tidak apa-apa kalau salah, yang penting dicoba!</p>
+
+    <div class="quiz-progress">Soal ${state.subStep+1} dari ${total}</div>
+    <div class="quiz-question">${q.q}</div>
+
+    <div class="quiz-options">
+      ${q.options.map((opt, i) => {
+        let cls = 'quiz-option';
+        if(answered){
+          cls += ' disabled';
+          if(i === q.correct) cls += ' correct';
+          else if(i === state.quizAnswered) cls += ' wrong';
+        }
+        return `
+          <button class="${cls}" data-idx="${i}">
+            <span class="quiz-option-letter">${String.fromCharCode(65+i)}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('')}
+    </div>
+
+    ${feedbackHTML}
+  `;
+
+  // Option handlers
+  if(!answered){
+    document.querySelectorAll('.quiz-option').forEach(el => {
+      el.onclick = () => {
+        state.quizAnswered = parseInt(el.dataset.idx);
+        saveState();
+        render();
+      };
+    });
+  }
+
+  // Bottom action
+  if(!answered){
+    bottomActionEl.innerHTML = `
+      <div class="back-row">
+        <button class="btn-text" id="backBtn" ${state.subStep === 0 ? 'style="visibility:hidden"' : ''}">&larr; Kembali</button>
+      </div>
+      <button class="btn-primary" disabled>PILIH JAWABAN UNTUK LANJUT</button>
+    `;
+    const bb = document.getElementById('backBtn');
+    if(bb) bb.onclick = () => goPrev();
+  } else {
+    bottomActionEl.innerHTML = `
+      <div class="back-row">
+        <button class="btn-text" id="backBtn">&larr; Kembali</button>
+      </div>
+      <button class="btn-primary" id="nextBtn">${isLast ? 'SELESAIKAN QUIZ &rarr;' : 'SOAL BERIKUTNYA &rarr;'}</button>
+    `;
+    document.getElementById('backBtn').onclick = () => {
+      state.quizAnswered = null;
+      goPrev();
+    };
+    document.getElementById('nextBtn').onclick = () => goNext();
+  }
+}
+
+/* ============================================================
+   QUIZ RESULT SCREEN
+   ============================================================ */
+function renderQuizResult(){
+  // Calculate score from saved answers in localStorage; or compute from current state
+  // We'll use the quiz answers tracked in localStorage
+  const answers = state.quizAnswers || [];
+  const total = DATA.quiz.length;
+  let correct = 0;
+  for(let i=0; i<total; i++){
+    if(answers[i] === DATA.quiz[i].correct) correct++;
+  }
+  const pct = Math.round((correct/total)*100);
+
+  let message, submessage;
+  if(pct >= 90){
+    message = 'Luar biasa!';
+    submessage = 'Kamu sangat pintar! Skor kamu ' + pct + '%.';
+  } else if(pct >= 70){
+    message = 'Bagus sekali!';
+    submessage = 'Terus semangat belajar! Skor kamu ' + pct + '%.';
+  } else if(pct >= 50){
+    message = 'Lumayan!';
+    submessage = 'Coba ulangi materinya ya. Skor kamu ' + pct + '%.';
+  } else {
+    message = 'Jangan menyerah!';
+    submessage = 'Baca lagi dari awal ya. Skor kamu ' + pct + '%.';
+  }
+
+  const circumference = 2 * Math.PI * 70;
+  const offset = circumference - (pct/100) * circumference;
+
+  contentEl.innerHTML = `
+    <div class="result-screen">
+      <div class="result-title">Selesai!</div>
+
+      <div class="score-circle">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="70" class="score-bg"/>
+          <circle cx="90" cy="90" r="70" class="score-fg" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"/>
+        </svg>
+        <div class="score-text">
+          <div class="score-val" id="scoreAnimVal">0%</div>
+          <div class="score-lbl">SKOR</div>
+        </div>
+      </div>
+
+      <div class="result-message">${message}</div>
+      <div class="result-submessage">${submessage}</div>
+
+      <div style="font-size:14px;color:var(--steel);margin-bottom:24px">
+        Kamu menjawab <b>${correct}</b> dari <b>${total}</b> soal dengan benar.
+      </div>
+    </div>
+  `;
+
+  // Animate count up
+  const scoreEl = document.getElementById('scoreAnimVal');
+  let current = 0;
+  const target = pct;
+  const step = Math.max(1, Math.floor(target/30));
+  const counter = setInterval(() => {
+    current += step;
+    if(current >= target){ current = target; clearInterval(counter); }
+    scoreEl.textContent = current + '%';
+  }, 30);
+
+  // Confetti if >=90%
+  if(pct >= 90) showConfetti();
+
+  // Bottom action
+  bottomActionEl.innerHTML = `
+    <button class="btn-secondary" id="retryBtn">ULANGI QUIZ</button>
+    <button class="btn-text" id="restartBtn" style="margin-top:6px">Ulangi dari awal</button>
+  `;
+  document.getElementById('retryBtn').onclick = () => {
+    state.step = 6;
+    state.subStep = 0;
+    state.quizAnswered = null;
+    state.quizAnswers = [];
+    saveState();
+    render();
+  };
+  document.getElementById('restartBtn').onclick = () => {
+    resetState();
+    state.step = 0;
+    state.subStep = 0;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    state.quizAnswers = [];
+    saveState();
+    render();
+  };
+  syncBottomSpace();
+}
+
+/* ============================================================
+   NAVIGATION HELPERS
+   ============================================================ */
+function goNext(){
+  const counts = getStepCounts();
+  const order = ['welcome','vocab','patterns','conversation','culture','summary','quiz'];
+  const currentKey = order[state.step];
+  const currentCount = counts[currentKey];
+
+  // Track quiz answers when advancing from a quiz question
+  if(state.step === 6 && state.quizAnswered !== null){
+    if(!state.quizAnswers) state.quizAnswers = [];
+    state.quizAnswers[state.subStep] = state.quizAnswered;
+  }
+
+  // Advance within step
+  if(state.subStep < currentCount - 1){
+    state.subStep++;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    saveState();
+    render();
+    return;
+  }
+  // Advance to next step
+  if(state.step < 6){
+    state.step++;
+    state.subStep = 0;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    saveState();
+    render();
+    return;
+  }
+  // End of quiz → result screen
+  if(state.step === 6 && state.subStep === currentCount - 1){
+    saveState();
+    renderQuizResult();
+    return;
+  }
+}
+
+function goPrev(){
+  if(state.subStep > 0){
+    state.subStep--;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    saveState();
+    render();
+    return;
+  }
+  if(state.step > 0){
+    const counts = getStepCounts();
+    const order = ['welcome','vocab','patterns','conversation','culture','summary','quiz'];
+    state.step--;
+    const prevKey = order[state.step];
+    state.subStep = counts[prevKey] - 1;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    saveState();
+    render();
+    return;
+  }
+}
+
+/* ============================================================
+   RESUME DIALOG
+   ============================================================ */
+function showResumeDialog(){
+  const modalRoot = document.getElementById('modalRoot');
+  const stepName = DATA.meta.stepNames[state.step];
+  const pct = Math.round((getGlobalSubIndex() / getTotalSubCount()) * 100);
+
+  modalRoot.innerHTML = `
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <div class="modal-icon">IKUZE JAPAN</div>
+        <div class="modal-title">Selamat Datang Kembali!</div>
+        <div class="modal-text">
+          Kemarin kamu berhenti di <b>Langkah ${state.step+1} dari 7</b>: ${stepName}.
+          <br>Mau lanjut dari situ?
+        </div>
+        <div class="modal-buttons">
+          <button class="btn-primary" id="resumeBtn">YA, LANJUTKAN &rarr;</button>
+          <button class="btn-text" id="restartBtn" style="margin-top:6px">Mulai dari awal</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('resumeBtn').onclick = () => {
+    modalRoot.innerHTML = '';
+    // If user is at quiz, check if they had been mid-quiz
+    render();
+  };
+  document.getElementById('restartBtn').onclick = () => {
+    resetState();
+    state.step = 0;
+    state.subStep = 0;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    state.quizAnswers = [];
+    saveState();
+    modalRoot.innerHTML = '';
+    render();
+  };
+}
+
+/* ============================================================
+   CONFETTI (canvas, pure JS)
+   ============================================================ */
+function showConfetti(){
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ['#5645d4','#dd5b00','#ff64c8','#1aae39','#f5d75e','#2a9d99','#7b3ff2'];
+  const particles = [];
+  for(let i=0; i<140; i++){
+    particles.push({
+      x: Math.random()*canvas.width,
+      y: -20,
+      vx: (Math.random()-0.5)*7,
+      vy: Math.random()*4 + 2,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      size: Math.random()*7 + 4,
+      rot: Math.random()*Math.PI*2,
+      vr: (Math.random()-0.5)*0.25
+    });
+  }
+  let frames = 0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.12;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+      ctx.restore();
+    });
+    frames++;
+    if(frames < 180) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+// Determine if we should show resume dialog
+function shouldShowResume(){
+  if(!state.startedAt) return false;
+  // Show resume only if user has progressed past welcome
+  if(state.step === 0 && state.subStep === 0) return false;
+  // Don't show if user already finished quiz
+  if(state.step === 6 && state.subStep === DATA.quiz.length - 1) return false;
+  return true;
+}
+
+if(shouldShowResume()){
+  showResumeDialog();
+} else {
+  render();
+}
+
+window.addEventListener('resize', () => {
+  const canvas = document.getElementById('confetti');
+  if(canvas){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  syncBottomSpace();
+});
+</script>
+</body>
+</html>

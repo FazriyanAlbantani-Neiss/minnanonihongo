@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#5645d4">
+<meta name="mobile-web-app-capable" content="yes">
+<title>IKUZE JAPAN — Bab 8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS (from design.md — Notion design system)
+   ============================================================ */
+:root{
+  --primary:#5645d4;
+  --primary-pressed:#4534b3;
+  --primary-deep:#3a2a99;
+  --on-primary:#ffffff;
+  --brand-navy:#0a1530;
+  --brand-navy-deep:#070f24;
+  --brand-navy-mid:#1a2a52;
+  --link-blue:#0075de;
+  --brand-orange:#dd5b00;
+  --brand-green:#1aae39;
+  --brand-pink:#ff64c8;
+  --canvas:#ffffff;
+  --surface:#f6f5f4;
+  --surface-soft:#fafaf9;
+  --hairline:#e5e3df;
+  --hairline-soft:#ede9e4;
+  --hairline-strong:#c8c4be;
+  --ink:#1a1a1a;
+  --ink-deep:#000000;
+  --charcoal:#37352f;
+  --slate:#5d5b54;
+  --steel:#787671;
+  --stone:#a4a097;
+  --muted:#bbb8b1;
+  --on-dark:#ffffff;
+  --on-dark-muted:#a4a097;
+  --success:#1aae39;
+  --error:#e03131;
+  --font:'Inter',-apple-system,system-ui,'Segoe UI',Helvetica,sans-serif;
+  --r-md:8px;
+  --r-lg:12px;
+  --r-xl:16px;
+  --r-full:9999px;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* ============================================================
+   RESET + BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.55;
+  color:var(--ink);
+  background:var(--canvas);
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+input,textarea,select{font-family:inherit;font-size:16px;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none}
+a{color:var(--link-blue);text-decoration:none}
+img,svg{display:block;max-width:100%}
+
+/* ============================================================
+   APP CONTAINER
+   ============================================================ */
+#app{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--canvas);
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.app-header{
+  position:sticky;top:0;z-index:50;
+  background:var(--canvas);
+  border-bottom:1px solid var(--hairline);
+  padding-top:var(--safe-top);
+}
+.header-row{
+  height:56px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  padding:0 16px;
+  gap:8px;
+}
+.logo{font-weight:800;font-size:14px;letter-spacing:0.5px;color:var(--ink-deep);text-align:left;white-space:nowrap}
+.chapter{font-weight:600;font-size:15px;color:var(--ink);text-align:center}
+.step-counter{font-size:12px;font-weight:600;color:var(--steel);text-align:right;white-space:nowrap}
+.progress-bar-track{height:4px;background:var(--hairline-soft);position:relative;overflow:hidden}
+.progress-bar-fill{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:var(--primary);transition:width 250ms ease}
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+main{
+  flex:1;
+  padding:24px 20px 16px;
+  max-width:560px;
+  width:100%;
+  margin:0 auto;
+  animation:fadeIn 180ms ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================================
+   SHARED COMPONENTS
+   ============================================================ */
+.screen-title{font-size:24px;font-weight:700;line-height:1.25;color:var(--ink-deep);margin-bottom:6px;letter-spacing:-0.3px}
+.instruction{font-size:14px;color:var(--steel);line-height:1.5;margin-bottom:24px}
+.card{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:20px;margin-bottom:12px}
+.btn-primary{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;height:56px;padding:0 24px;
+  background:var(--primary);color:var(--on-primary);
+  font-size:18px;font-weight:700;border-radius:var(--r-md);
+  letter-spacing:0.3px;transition:background 150ms ease,transform 100ms ease;
+  user-select:none;
+}
+.btn-primary:active{background:var(--primary-pressed);transform:scale(0.99)}
+.btn-primary:disabled{background:var(--hairline);color:var(--muted);pointer-events:none}
+.btn-secondary{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;height:52px;background:var(--canvas);color:var(--ink);
+  font-size:16px;font-weight:600;border:1px solid var(--hairline-strong);
+  border-radius:var(--r-md);transition:background 150ms ease;
+}
+.btn-secondary:active{background:var(--surface)}
+.btn-text{
+  background:transparent;color:var(--steel);font-size:14px;font-weight:500;
+  padding:8px 12px;border-radius:6px;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.btn-text:active{background:var(--surface);color:var(--ink)}
+.bottom-action{
+  background:var(--canvas);border-top:1px solid var(--hairline);
+  padding:20px 20px 32px;margin-top:24px;
+  max-width:560px;width:100%;margin-left:auto;margin-right:auto;
+  display:flex;flex-direction:column;gap:6px;align-items:stretch;
+}
+.bottom-action .back-row{display:flex;justify-content:center;margin-bottom:-2px}
+.bottom-action .back-row .btn-text{font-size:13px}
+
+/* ============================================================
+   STEP 1 — WELCOME
+   ============================================================ */
+.welcome-hero{
+  background:var(--brand-navy);color:var(--on-dark);
+  border-radius:var(--r-xl);padding:32px 24px;margin-bottom:20px;text-align:center;
+}
+.welcome-hero .greet{font-size:14px;color:var(--on-dark-muted);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:8px}
+.welcome-hero .title-big{font-size:28px;font-weight:800;line-height:1.2;margin-bottom:10px;color:var(--on-dark)}
+.welcome-hero .subtitle{font-size:15px;color:var(--on-dark-muted);line-height:1.5}
+.welcome-hero .time-est{
+  display:inline-flex;align-items:center;
+  font-size:12px;font-weight:600;color:var(--on-dark-muted);
+  padding:6px 12px;background:rgba(255,255,255,0.08);border-radius:var(--r-full);
+  margin-top:16px;
+}
+.step-list{display:flex;flex-direction:column;background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);overflow:hidden}
+.step-list-item{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--hairline-soft);font-size:15px;color:var(--ink)}
+.step-list-item:last-child{border-bottom:none}
+.step-list-num{flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--surface);color:var(--slate);border-radius:var(--r-full);font-size:13px;font-weight:700}
+.step-list-item.active .step-list-num{background:var(--primary);color:var(--on-primary)}
+.step-list-item.done .step-list-num{background:var(--success);color:var(--on-dark)}
+.step-list-item.done{color:var(--steel)}
+
+/* ============================================================
+   STEP 2 — KOSAKATA
+   ============================================================ */
+.card-counter{text-align:center;font-size:13px;color:var(--steel);font-weight:500;margin-top:16px}
+.dot-row{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dot{width:8px;height:8px;border-radius:var(--r-full);background:var(--hairline-strong)}
+.dot.active{background:var(--primary);width:22px}
+.flashcard-wrap{perspective:1200px;margin:0 auto 20px;max-width:480px}
+.flashcard{
+  position:relative;width:100%;height:260px;
+  transform-style:preserve-3d;
+  transition:transform 350ms cubic-bezier(0.4,0,0.2,1);
+  cursor:pointer;
+}
+.flashcard.flipped{transform:rotateY(180deg)}
+.flashcard-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-xl);
+  padding:24px;display:flex;flex-direction:column;
+  box-shadow:0 4px 12px rgba(15,15,15,0.06);
+}
+.flashcard-front{align-items:center;justify-content:center;text-align:center}
+.flashcard-front .kanji{font-size:52px;font-weight:700;color:var(--ink-deep);line-height:1.1;margin-bottom:10px;letter-spacing:1px}
+.flashcard-front .hiragana{font-size:24px;color:var(--ink);font-weight:500;margin-bottom:24px}
+.flashcard-front .tap-hint{font-size:12px;color:var(--stone);font-weight:500}
+.flashcard-back{transform:rotateY(180deg);background:linear-gradient(135deg,var(--surface-soft),var(--canvas));justify-content:flex-start}
+.flashcard-back .romaji{font-size:13px;color:var(--steel);font-weight:500;margin-bottom:4px}
+.flashcard-back .meaning{font-size:18px;font-weight:700;color:var(--ink-deep);margin-bottom:16px;line-height:1.3}
+.flashcard-back .example{padding-top:14px;border-top:1px solid var(--hairline-soft)}
+.flashcard-back .example-label{font-size:11px;font-weight:600;color:var(--steel);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.flashcard-back .example-jp{font-size:15px;color:var(--ink);margin-bottom:2px;font-weight:500}
+.flashcard-back .example-id{font-size:13px;color:var(--slate);line-height:1.5}
+
+/* ============================================================
+   STEP 3 — POLA KALIMAT
+   ============================================================ */
+.pattern-card{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:20px;margin-bottom:12px}
+.pattern-num-pill{
+  display:inline-block;background:var(--primary);color:var(--on-primary);
+  padding:3px 10px;border-radius:var(--r-full);font-size:11px;font-weight:700;
+  letter-spacing:0.3px;margin-bottom:8px;
+}
+.pattern-name{font-size:18px;font-weight:700;color:var(--ink-deep);margin-bottom:14px;line-height:1.3}
+.formula-box{
+  background:var(--surface);border-radius:var(--r-md);
+  padding:14px 16px;font-size:16px;font-weight:500;
+  line-height:1.6;margin-bottom:16px;text-align:center;
+}
+.formula-subject{color:var(--link-blue);font-weight:700}
+.formula-particle{color:var(--error);font-weight:700}
+.formula-predicate{color:var(--success);font-weight:700}
+.formula-keyword{color:var(--primary);font-weight:700;background:rgba(86,69,212,0.08);padding:2px 6px;border-radius:4px}
+.pattern-explain{font-size:15px;color:var(--slate);line-height:1.6;margin-bottom:16px}
+.pattern-explain p{margin-bottom:8px}
+.pattern-explain p:last-child{margin-bottom:0}
+.examples-mini{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.example-mini{padding:12px 14px;background:var(--surface-soft);border-radius:var(--r-md);border:1px solid var(--hairline-soft)}
+.example-mini-jp{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.example-mini-id{font-size:13px;color:var(--steel);line-height:1.4}
+.warning-box{
+  background:rgba(224,49,49,0.06);border-left:3px solid var(--error);
+  border-radius:0 var(--r-md) var(--r-md) 0;padding:14px;font-size:14px;line-height:1.5;
+}
+.warning-box .label{display:block;font-size:11px;font-weight:700;color:var(--error);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px}
+.warning-box .wrong-line{color:var(--error);margin-bottom:4px}
+.warning-box .right-line{color:var(--success);font-weight:500}
+
+/* ============================================================
+   STEP 4 — PERCAKAPAN
+   ============================================================ */
+.situation-line{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--surface);border-radius:var(--r-md);margin-bottom:20px;font-size:14px;color:var(--charcoal)}
+.situation-line .label{font-weight:700;color:var(--slate);font-size:12px;text-transform:uppercase;letter-spacing:0.5px}
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.chat-name{font-size:12px;font-weight:700;color:var(--steel);margin-bottom:-2px;padding:0 4px}
+.chat-name.left{padding-left:8px;text-align:left}
+.chat-name.right{padding-right:8px;text-align:right}
+.chat-bubble{max-width:85%;padding:12px 16px;border-radius:var(--r-lg);font-size:16px;line-height:1.5}
+.chat-bubble.left{align-self:flex-start;background:var(--surface);color:var(--ink);border-bottom-left-radius:6px}
+.chat-bubble.right{align-self:flex-end;background:var(--primary);color:var(--on-primary);border-bottom-right-radius:6px}
+.chat-bubble .jp{font-size:16px;font-weight:500;margin-bottom:2px}
+.chat-bubble .romaji{font-size:13px;opacity:0.85;font-weight:500;margin-bottom:4px}
+.chat-bubble .id{font-size:14px;font-weight:500;opacity:0.95;padding-top:4px;border-top:1px solid rgba(0,0,0,0.08)}
+.chat-bubble.right .id{border-top-color:rgba(255,255,255,0.2)}
+.chat-bubble .label{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;opacity:0.7;font-weight:600;display:block;margin-bottom:4px}
+
+/* ============================================================
+   STEP 5 — BUDAYA
+   ============================================================ */
+.culture-card{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:24px 20px;margin-bottom:16px}
+.culture-title{font-size:18px;font-weight:700;color:var(--ink-deep);margin-bottom:10px;line-height:1.3}
+.culture-text{font-size:15px;color:var(--slate);line-height:1.6}
+.culture-text p{margin-bottom:10px}
+.culture-text p:last-child{margin-bottom:0}
+.formal-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.fi-card{padding:16px;border-radius:var(--r-md);border:1px solid var(--hairline);background:var(--surface)}
+.fi-label{font-size:12px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.fi-text{font-size:14px;color:var(--charcoal);line-height:1.5}
+.fi-text p{margin-bottom:6px}
+.fi-text p:last-child{margin-bottom:0}
+
+/* ============================================================
+   STEP 6 — RANGKUMAN
+   ============================================================ */
+.summary-section-title{font-size:14px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:0.5px;margin:20px 0 10px}
+.summary-section-title:first-child{margin-top:0}
+.summary-list{background:var(--canvas);border:1px solid var(--hairline);border-radius:var(--r-lg);overflow:hidden}
+.summary-list-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--hairline-soft);font-size:15px;color:var(--ink)}
+.summary-list-item:last-child{border-bottom:none}
+.summary-list-item .jp{font-weight:600;color:var(--ink-deep);min-width:160px}
+.summary-list-item .id{color:var(--slate);font-size:14px;flex:1}
+.summary-pattern{padding:12px 16px;border-bottom:1px solid var(--hairline-soft);background:var(--canvas)}
+.summary-pattern:last-child{border-bottom:none}
+.summary-pattern .name{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.summary-pattern .formula{font-size:13px;color:var(--steel)}
+.key-points{display:flex;flex-direction:column;gap:10px}
+.key-point{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--canvas);border:1px solid var(--hairline);border-left:3px solid var(--primary);border-radius:0 var(--r-md) var(--r-md) 0}
+.key-point-num{flex-shrink:0;width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--on-primary);border-radius:var(--r-full);font-size:12px;font-weight:700}
+.key-point-text{font-size:15px;color:var(--ink);line-height:1.5;flex:1}
+.motivation-text{background:var(--surface);border-radius:var(--r-md);padding:16px;font-size:15px;color:var(--charcoal);text-align:center;line-height:1.5;margin-top:20px;margin-bottom:8px}
+
+/* ============================================================
+   STEP 7 — QUIZ
+   ============================================================ */
+.quiz-question{font-size:18px;font-weight:600;color:var(--ink-deep);line-height:1.45;margin-bottom:6px}
+.quiz-progress{font-size:13px;color:var(--steel);font-weight:500;margin-bottom:20px}
+.quiz-options{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.quiz-option{
+  display:flex;align-items:center;gap:12px;width:100%;min-height:52px;
+  padding:14px 16px;background:var(--canvas);border:1.5px solid var(--hairline-strong);
+  border-radius:var(--r-md);font-size:16px;color:var(--ink);text-align:left;
+  font-weight:500;transition:background 150ms ease,border-color 150ms ease,color 150ms ease;
+}
+.quiz-option:active{background:var(--surface)}
+.quiz-option.correct{border-color:var(--success);background:rgba(26,174,57,0.08);color:var(--success);font-weight:600}
+.quiz-option.wrong{border-color:var(--error);background:rgba(224,49,49,0.06);color:var(--error);font-weight:600}
+.quiz-option.disabled{pointer-events:none;opacity:0.65}
+.quiz-option-letter{flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;background:var(--surface);border-radius:var(--r-full);font-size:13px;font-weight:700;color:var(--slate)}
+.quiz-option.correct .quiz-option-letter{background:var(--success);color:var(--on-dark)}
+.quiz-option.wrong .quiz-option-letter{background:var(--error);color:var(--on-dark)}
+.quiz-feedback{padding:14px;border-radius:var(--r-md);font-size:15px;line-height:1.5;animation:fadeIn 180ms ease}
+.quiz-feedback.correct{background:rgba(26,174,57,0.08);border-left:3px solid var(--success);color:var(--charcoal)}
+.quiz-feedback.wrong{background:rgba(224,49,49,0.06);border-left:3px solid var(--error);color:var(--charcoal)}
+.quiz-feedback .verdict{font-weight:700;display:block;margin-bottom:4px}
+.quiz-feedback.correct .verdict{color:var(--success)}
+.quiz-feedback.wrong .verdict{color:var(--error)}
+.result-screen{text-align:center;padding-top:16px}
+.result-title{font-size:24px;font-weight:800;color:var(--ink-deep);margin-bottom:24px}
+.score-circle{width:180px;height:180px;margin:0 auto 24px;position:relative}
+.score-circle svg{transform:rotate(-90deg)}
+.score-circle .score-bg{fill:none;stroke:var(--hairline-soft);stroke-width:14}
+.score-circle .score-fg{fill:none;stroke:var(--primary);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 700ms ease}
+.score-circle .score-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-circle .score-val{font-size:48px;font-weight:800;color:var(--ink-deep);line-height:1}
+.score-circle .score-lbl{font-size:11px;font-weight:700;color:var(--steel);text-transform:uppercase;letter-spacing:1px;margin-top:6px}
+.result-message{font-size:18px;font-weight:700;line-height:1.4;margin-bottom:6px}
+.result-submessage{font-size:14px;color:var(--steel);margin-bottom:24px;line-height:1.5}
+
+/* ============================================================
+   RESUME DIALOG
+   ============================================================ */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn 180ms ease}
+.modal-card{background:var(--canvas);border-radius:var(--r-xl);padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 16px 48px -8px rgba(15,15,15,0.25)}
+.modal-icon{font-size:14px;font-weight:800;color:var(--primary);margin-bottom:8px;letter-spacing:0.5px}
+.modal-title{font-size:20px;font-weight:700;color:var(--ink-deep);margin-bottom:8px;line-height:1.3}
+.modal-text{font-size:15px;color:var(--slate);line-height:1.5;margin-bottom:20px}
+.modal-text b{color:var(--ink-deep);font-weight:700}
+.modal-buttons{display:flex;flex-direction:column;gap:8px}
+
+/* ============================================================
+   CONFETTI
+   ============================================================ */
+#confetti{position:fixed;inset:0;z-index:90;pointer-events:none}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+.muted{color:var(--steel)}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="app-header">
+    <div class="header-row">
+      <div class="logo">IKUZE JAPAN</div>
+      <div class="chapter">Bab 8</div>
+      <div class="step-counter" id="stepCounter">Langkah 1 dari 7</div>
+    </div>
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+  </header>
+  <main id="content"></main>
+  <div class="bottom-action" id="bottomAction"></div>
+</div>
+<div id="modalRoot"></div>
+<canvas id="confetti"></canvas>
+<script>
+/* ============================================================
+   DATA — Minna no Nihongo Bab 8
+   (Kata sifat i & na, negasi, totemo/amari, donna, ga, warna, rasa, musim)
+   ============================================================ */
+const DATA = {
+  meta: {
+    chapter: 8,
+    title: 'Kata Sifat i & na',
+    estimateMin: 45,
+    stepNames: ['Selamat Datang','Kosakata','Pola Kalimat','Percakapan','Catatan Budaya','Rangkuman','Quiz']
+  },
+
+  /* ===== KOSAKATA ===== */
+  vocab: [
+    { kanji:'高い', hiragana:'たかい', romaji:'takai', indo:'mahal atau tinggi (kata sifat i)',
+      example:{ jp:'ふじさんは たかいです。', id:'Gunung Fuji itu tinggi.' } },
+    { kanji:'安い', hiragana:'やすい', romaji:'yasui', indo:'murah (kata sifat i)',
+      example:{ jp:'これは やすいです。', id:'Ini murah.' } },
+    { kanji:'新しい', hiragana:'あたらしい', romaji:'atarashii', indo:'baru (kata sifat i)',
+      example:{ jp:'あたらしい くるま。', id:'Mobil baru.' } },
+    { kanji:'古い', hiragana:'ふるい', romaji:'furui', indo:'lama atau tua (kata sifat i)',
+      example:{ jp:'ふるい うち。', id:'Rumah tua.' } },
+    { kanji:'寒い', hiragana:'さむい', romaji:'samui', indo:'dingin untuk cuaca (kata sifat i)',
+      example:{ jp:'きょうは さむいです。', id:'Hari ini dingin.' } },
+    { kanji:'暑い', hiragana:'あつい', romaji:'atsui', indo:'panas untuk cuaca (kata sifat i)',
+      example:{ jp:'あつい ですね。', id:'Panas ya.' } },
+    { kanji:'綺麗', hiragana:'きれい', romaji:'kirei', indo:'cantik, indah, bersih (kata sifat na)',
+      example:{ jp:'きれいな はな。', id:'Bunga yang cantik.' } },
+    { kanji:'静か', hiragana:'しずか', romaji:'shizuka', indo:'tenang atau sunyi (kata sifat na)',
+      example:{ jp:'しずかな ところ。', id:'Tempat yang tenang.' } },
+    { kanji:'有名', hiragana:'ゆうめい', romaji:'yuumei', indo:'terkenal (kata sifat na)',
+      example:{ jp:'ゆうめいな だいがく。', id:'Universitas terkenal.' } },
+    { kanji:'とても', hiragana:'とても', romaji:'totemo', indo:'sangat',
+      example:{ jp:'とても さむいです。', id:'Sangat dingin.' } },
+    { kanji:'あまり', hiragana:'あまり', romaji:'amari', indo:'tidak terlalu (pakai bentuk negatif)',
+      example:{ jp:'あまり あつくないです。', id:'Tidak terlalu panas.' } },
+    { kanji:'どんな', hiragana:'どんな', romaji:'donna', indo:'seperti apa',
+      example:{ jp:'どんな ひと。', id:'Orang seperti apa.' } }
+  ],
+
+  /* ===== POLA KALIMAT ===== */
+  patterns: [
+    {
+      name:'Kata sifat i sebagai predikat',
+      formula:'[Subjek] wa [Adjektiva i] desu',
+      formulaParts:[
+        {text:'[Subjek] wa ', cls:'subject'},
+        {text:'[Adjektiva i]', cls:'predicate', label:'kata sifat i'},
+        {text:' desu', cls:'plain'}
+      ],
+      explanation:'<p>Kata sifat <b>i</b> yang berfungsi sebagai predikat langsung diakhiri <b>desu</b>.</p><p>Tidak perlu kata penghubung apapun di antara.</p><p>Contoh: takai desu (tinggi), yasui desu (murah), samui desu (dingin).</p>',
+      examples:[
+        {jp:'ふじさんは たかいです。', id:'Gunung Fuji itu tinggi.'},
+        {jp:'この くるまは ふるいです。', id:'Mobil ini sudah lama.'}
+      ],
+      warning:{
+        wrong:'ふじさんは たかい です。',
+        right:'ふじさんは たかいです。 (sambung langsung tanpa spasi)'
+      }
+    },
+    {
+      name:'Kata sifat na sebagai predikat',
+      formula:'[Subjek] wa [Adjektiva na] desu',
+      formulaParts:[
+        {text:'[Subjek] wa ', cls:'subject'},
+        {text:'[Adjektiva na]', cls:'predicate', label:'kata sifat na'},
+        {text:' desu', cls:'plain'}
+      ],
+      explanation:'<p>Kata sifat <b>na</b> juga diakhiri <b>desu</b> saat jadi predikat.</p><p>Bedanya dengan i-adjective: na-adjective tidak punya -i di akhir kata (kecuali kirei, yuumei yang merupakan pengecualian).</p>',
+      examples:[
+        {jp:'さくらは きれいです。', id:'Sakura itu cantik.'},
+        {jp:'ここは しずかです。', id:'Tempat ini tenang.'}
+      ],
+      warning:{
+        wrong:'さくらは きれい です (terpisah).',
+        right:'さくらは きれいです. (sambung langsung)'
+      }
+    },
+    {
+      name:'Kata sifat na dengan na untuk menjelaskan benda',
+      formula:'[Benda] wa [Adjektiva na] na [Benda] desu',
+      formulaParts:[
+        {text:'[Benda] wa ', cls:'subject'},
+        {text:'[Adjektiva na]', cls:'plain'},
+        {text:'na', cls:'keyword', label:'penghubung'},
+        {text:' [Benda] desu', cls:'predicate'}
+      ],
+      explanation:'<p>Saat na-adjective <b>menerangkan kata benda</b>, harus ditambah <b>na</b> di antara.</p><p>Contoh: kirei + na + hana = kirei na hana (bunga yang cantik).</p><p>Berbeda dari bahasa Indonesia, urutannya terbalik: kata sifat di depan.</p>',
+      examples:[
+        {jp:'さくらは きれいな はなです。', id:'Sakura itu bunga yang cantik.'},
+        {jp:'ここは しずかな ところです。', id:'Ini tempat yang tenang.'}
+      ],
+      warning:{
+        wrong:'さくらは きれい はなです。',
+        right:'さくらは きれいな はなです。 (wajib pakai na sebagai penghubung)'
+      }
+    },
+    {
+      name:'Kata sifat i langsung dengan benda tanpa penghubung',
+      formula:'[Benda] wa [Adjektiva i] [Benda] desu',
+      formulaParts:[
+        {text:'[Benda] wa ', cls:'subject'},
+        {text:'[Adjektiva i]', cls:'plain'},
+        {text:' [Benda] desu', cls:'predicate'}
+      ],
+      explanation:'<p>Saat i-adjective <b>menerangkan kata benda</b>, <b>tidak perlu</b> penghubung tambahan.</p><p>Langsung digabung: takai + yama = takai yama (gunung yang tinggi).</p><p>Ini salah satu perbedaan utama antara i-adjective dan na-adjective.</p>',
+      examples:[
+        {jp:'ふじさんは たかい やまです。', id:'Fuji itu gunung yang tinggi.'},
+        {jp:'これは あたらしい くるまです。', id:'Ini mobil yang baru.'}
+      ],
+      warning:{
+        wrong:'ふじさんは たかい な やまです。',
+        right:'ふじさんは たかい やまです。 (i-adjective tidak pakai na)'
+      }
+    },
+    {
+      name:'Negasi kata sifat i dengan -kunai',
+      formula:'[Subjek] wa [Adjektiva i] kunai desu',
+      formulaParts:[
+        {text:'[Subjek] wa ', cls:'subject'},
+        {text:'[Adjektiva i]', cls:'plain'},
+        {text:'kunai', cls:'keyword', label:'negasi i-adj'},
+        {text:' desu', cls:'plain'}
+      ],
+      explanation:'<p>Untuk membuat i-adjective negatif, ganti akhiran <b>-i</b> dengan <b>-kunai</b>.</p><p>Contoh: takai menjadi takaku nai, yasui menjadi yasuku nai.</p><p>Perhatikan: kunai dipisah dari bentuk kata dasarnya.</p>',
+      examples:[
+        {jp:'たかく ないです。', id:'Tidak mahal atau tidak tinggi.'},
+        {jp:'やすく ないです。', id:'Tidak murah.'}
+      ],
+      warning:{
+        wrong:'たかい ないです。',
+        right:'たかく ないです。 (i diganti kunai, bukan cuma tambah ない)'
+      }
+    },
+    {
+      name:'Bertanya seperti apa dengan donna',
+      formula:'[Benda] wa donna [Benda] desu ka',
+      formulaParts:[
+        {text:'[Benda] wa ', cls:'subject'},
+        {text:'donna', cls:'keyword', label:'seperti apa'},
+        {text:' [Benda] desu ka', cls:'plain'}
+      ],
+      explanation:'<p><b>Donna</b> digunakan untuk bertanya seperti apa.</p><p>Letakkan di antara subjek dan kata benda yang ditanyakan.</p><p>Mirip dengan dou (bagaimana) tapi donna fokus pada sifat atau ciri.</p>',
+      examples:[
+        {jp:'あなたの うちは どんな うちですか。', id:'Rumahmu seperti apa?'},
+        {jp:'きれいな うちです。', id:'Rumah yang cantik.'}
+      ],
+      warning:{
+        wrong:'あなたの うちは どの うちですか。',
+        right:'あなたの うちは どんな うちですか。 (donna, bukan dono)'
+      }
+    }
+  ],
+
+  /* ===== PERCAKAPAN ===== */
+  conversation: {
+    situation:'Tamu mengunjungi rumah Yamada-san. Ngobrol soal kehidupan di Jepang, pekerjaan, dan pamit pulang.',
+    lines:[
+      {by:'Yamada', jp:'マリアさん、 にほんの せいかつは どうですか。', romaji:'Maria-san, Nihon no seikatsu wa dou desu ka.', id:'Maria-san, bagaimana kehidupan di Jepang?', side:'left'},
+      {by:'Maria', jp:'まいにち とても たのしいです。', romaji:'Mainichi totemo tanoshii desu.', id:'Setiap hari sangat menyenangkan.', side:'right'},
+      {by:'Yamada', jp:'そうですか。 サントスさんの しごとは どうですか。', romaji:'Sou desu ka. Santos-san no shigoto wa dou desu ka.', id:'Begitu ya. Bagaimana pekerjaan Santos-san?', side:'left'},
+      {by:'Santos', jp:'そうですね... いそがしいです が おもしろいです。', romaji:'Sou desu ne... isogashii desu ga omoshiroi desu.', id:'Hmm... sibuk tapi menarik.', side:'right'},
+      {by:'Yamada (istri)', jp:'コーヒー、 もう いっぱい いかがですか。', romaji:'Kohii, mou ippai ikaga desu ka.', id:'Kopi, satu cangkir lagi bagaimana?', side:'left'},
+      {by:'Maria', jp:'けっこうです。', romaji:'Kekkou desu.', id:'Tidak usah.', side:'right'},
+      {by:'Santos', jp:'もう ろくじですね。 そろそろ...', romaji:'Mou roku-ji desu ne. Sorosoro...', id:'Sudah jam 6 ya. Sudah saatnya...', side:'left'},
+      {by:'Maria', jp:'きょうは どうも ありがとう ございました。', romaji:'Kyou wa doumo arigatou gozaimashita.', id:'Hari ini terima kasih banyak.', side:'right'},
+      {by:'Yamada', jp:'いいえ、 どういたしまして。 また いらっしゃってください。', romaji:'Iie, dou itashimashite. Mata irasshite kudasai.', id:'Tidak, santai saja. Silahkan datang lagi.', side:'left'}
+    ]
+  },
+
+  /* ===== CATATAN BUDAYA ===== */
+  culture: [
+    {
+      title:'Urutan kata sifat dan kata benda terbalik',
+      text:'<p>Berbeda dengan bahasa Indonesia, dalam bahasa Jepang <b>kata sifat di depan</b> kata benda.</p><p>Contoh: あかい くるま (akai kuruma) = mobil merah. Bukan mobil merah dalam urutan biasa.</p><p>Sama dengan English: red car = あかい くるま.</p><p>Jadi ketika menerjemahkan dari Indonesia ke Jepang, <b>balik urutan</b>: gunung tinggi menjadi たかい やま.</p>'
+    },
+    {
+      title:'Kata sifat na perlu na saat menjelaskan kata benda',
+      text:'<p>Ada dua jenis kata sifat. Yang <b>i-adjective</b> (akhiran -i): langsung digabung, misal たかい やま (gunung tinggi).</p><p>Yang <b>na-adjective</b>: harus pakai な sebagai penghubung, misal しずかな ばしょ (tempat tenang).</p><p>Cara membedakan: lihat apakah bisa berdiri sendiri sebagai predikat. きれいです (cantik) berarti na-adj. たかいです (tinggi) berarti i-adj.</p>'
+    },
+    {
+      title:'そろそろ untuk pamit',
+      text:'<p>Saat bertamu dan merasa sudah waktunya pulang, orang Jepang bilang <b>そろそろ</b>.</p><p>Artinya sudah saatnya. Sering dilanjutkan dengan verba seperti かえります (pulang).</p><p>Contoh: そろそろ かえります (Sudah saatnya saya pulang).</p><p>Ini cara halus untuk menyatakan pamit tanpa langsung bilang aku mau pulang.</p>'
+    }
+  ],
+
+  /* ===== RANGKUMAN ===== */
+  summary: {
+    vocabList:[
+      {jp:'たかい (takai)', id:'mahal atau tinggi'},
+      {jp:'やすい (yasui)', id:'murah'},
+      {jp:'あたらしい (atarashii)', id:'baru'},
+      {jp:'ふるい (furui)', id:'lama atau tua'},
+      {jp:'さむい (samui)', id:'dingin'},
+      {jp:'あつい (atsui)', id:'panas'},
+      {jp:'きれい (kirei)', id:'cantik atau indah'},
+      {jp:'しずか (shizuka)', id:'tenang'},
+      {jp:'ゆうめい (yuumei)', id:'terkenal'},
+      {jp:'とても (totemo)', id:'sangat'}
+    ],
+    patternList:[
+      {name:'i-adj sebagai predikat', formula:'[Subjek] wa [i-adj] desu'},
+      {name:'na-adj sebagai predikat', formula:'[Subjek] wa [na-adj] desu'},
+      {name:'na-adj dengan na untuk benda', formula:'[Benda] wa [na-adj] na [Benda]'},
+      {name:'i-adj langsung dengan benda', formula:'[Benda] wa [i-adj] [Benda]'},
+      {name:'Negasi i-adj dengan kunai', formula:'[i-adj] menjadi -kunai'},
+      {name:'Bertanya seperti apa', formula:'[Benda] wa donna [Benda] desu ka'}
+    ],
+    points:[
+      'Kata sifat i diakhiri -i (たかい, やすい) langsung digabung ke kata benda tanpa penghubung.',
+      'Kata sifat na perlu な saat menjelaskan kata benda (きれいな はな).',
+      'Negasi i-adj: ganti -i jadi -kunai (たかくない). Negasi na-adj: tambah じゃない.'
+    ]
+  },
+
+  /* ===== QUIZ ===== */
+  quiz: [
+    {
+      q:'Mana yang BENAR untuk gunung Fuji itu tinggi?',
+      options:['Fuji san wa takai desu','Fuji san takai wa desu','Fuji san wa takai na desu','Takai Fuji san desu'],
+      correct:0,
+      explainCorrect:'Fuji san wa takai desu (i-adjective sebagai predikat).',
+      explainWrong:'i-adjective sebagai predikat: subjek + wa + adj + desu.'
+    },
+    {
+      q:'Bagaimana negasi dari たかい (mahal)?',
+      options:['Takai nai desu','Takaku nai desu','Takaku desu','Takai desu'],
+      correct:1,
+      explainCorrect:'Takaku nai desu (ganti -i jadi -kunai).',
+      explainWrong:'i-adjective negatif: ganti -i dengan -kunai.'
+    },
+    {
+      q:'Mana BENAR untuk bunga yang cantik?',
+      options:['Kirei hana','Kirei na hana','Kirei ga hana','Hana wa kirei'],
+      correct:1,
+      explainCorrect:'Kirei na hana (na-adj + na + benda).',
+      explainWrong:'na-adjective harus pakai な saat menjelaskan benda.'
+    },
+    {
+      q:'Mana yang BENAR untuk mobil baru?',
+      options:['Atarashii na kuruma','Kuruma ga atarashii','Atarashii kuruma','Atarashii wa kuruma'],
+      correct:2,
+      explainCorrect:'Atarashii kuruma (i-adj langsung digabung dengan benda).',
+      explainWrong:'i-adjective tidak pakai な saat menjelaskan benda.'
+    },
+    {
+      q:'Apa artinya とてもさむい?',
+      options:['Tidak dingin','Sangat dingin','Dingin sekali juga','Sedikit dingin'],
+      correct:1,
+      explainCorrect:'Totemo samui artinya sangat dingin.',
+      explainWrong:'Totemo berarti sangat. Membentuk makna sangat + adj.'
+    },
+    {
+      q:'Kata あまり dipakai dengan bentuk apa?',
+      options:['Positif','Negatif','Tanya','Sopan'],
+      correct:1,
+      explainCorrect:'Amari dipakai dengan bentuk negatif (tidak terlalu).',
+      explainWrong:'Amari + adj-negatif = tidak terlalu. Contoh: amari samukunai (tidak terlalu dingin).'
+    },
+    {
+      q:'Bagaimana bertanya rumah seperti apa?',
+      options:['Uchi wa dou desu ka','Uchi wa donna uchi desu ka','Uchi wa dono desu ka','Uchi wa ikaga desu ka'],
+      correct:1,
+      explainCorrect:'Uchi wa donna uchi desu ka (donna untuk seperti apa).',
+      explainWrong:'Donna fokus pada sifat atau ciri. Dou lebih ke bagaimana.'
+    },
+    {
+      q:'Apa beda しろ (shiro) dengan しろい (shiroi)?',
+      options:['Sama saja','Shiro kata benda, shiroi kata sifat i','Shiroi kata benda, shiro adj','Shiro lebih sopan'],
+      correct:1,
+      explainCorrect:'Shiro = kata benda (putih). Shiroi = kata sifat i (berwarna putih).',
+      explainWrong:'Bentuk kata benda vs kata sifat. Saat menerangkan benda, gunakan shiroi.'
+    },
+    {
+      q:'Apa partikel yang berarti tapi menghubungkan dua kata sifat?',
+      options:['ka','ga','wa','de'],
+      correct:1,
+      explainCorrect:'Ga berarti tapi menghubungkan dua hal.',
+      explainWrong:'Ga (が) sebagai penghubung = tapi. Contoh: isogashii GA omoshiroi.'
+    },
+    {
+      q:'Musim semi (semi) bahasa Jepangnya?',
+      options:['Natsu','Aki','Haru','Fuyu'],
+      correct:2,
+      explainCorrect:'Haru = musim semi (Maret-Mei).',
+      explainWrong:'Haru = semi. Natsu = panas, Aki = gugur, Fuyu = dingin.'
+    }
+  ]
+};
+
+/* ============================================================
+   STEP COUNT
+   ============================================================ */
+function getStepCounts(){
+  return {
+    welcome: 1,
+    vocab: DATA.vocab.length,
+    patterns: DATA.patterns.length,
+    conversation: 1,
+    culture: 1,
+    summary: 1,
+    quiz: DATA.quiz.length
+  };
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const STORAGE_KEY = 'ikuzebab8-v1';
+
+const defaultState = {
+  step: 0,
+  subStep: 0,
+  flashFlipped: false,
+  quizAnswered: null,
+  quizAnswers: [],
+  startedAt: Date.now()
+};
+
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      return Object.assign({}, defaultState, parsed);
+    }
+  }catch(e){}
+  return Object.assign({}, defaultState);
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function resetState(){
+  state = Object.assign({}, defaultState, {startedAt: Date.now()});
+  saveState();
+}
+
+/* ============================================================
+   PROGRESS
+   ============================================================ */
+function getGlobalSubIndex(){
+  const counts = getStepCounts();
+  let total = 0;
+  for(let i=0; i<state.step; i++){
+    const key = ['welcome','vocab','patterns','conversation','culture','summary','quiz'][i];
+    total += counts[key];
+  }
+  return total + state.subStep;
+}
+function getTotalSubCount(){
+  const c = getStepCounts();
+  return c.welcome + c.vocab + c.patterns + c.conversation + c.culture + c.summary + c.quiz;
+}
+
+/* ============================================================
+   MAIN RENDER
+   ============================================================ */
+const contentEl = document.getElementById('content');
+const bottomActionEl = document.getElementById('bottomAction');
+const stepCounterEl = document.getElementById('stepCounter');
+const progressFillEl = document.getElementById('progressFill');
+
+function render(){
+  stepCounterEl.textContent = 'Langkah ' + (state.step+1) + ' dari 7';
+  const pct = Math.round((getGlobalSubIndex() / getTotalSubCount()) * 100);
+  progressFillEl.style.setProperty('--p', pct + '%');
+
+  contentEl.style.animation = 'none';
+  void contentEl.offsetWidth;
+  contentEl.style.animation = '';
+
+  RENDERERS[state.step]();
+
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+const RENDERERS = [
+  renderWelcome,
+  renderVocab,
+  renderPattern,
+  renderConversation,
+  renderCulture,
+  renderSummary,
+  renderQuizQuestion
+];
+
+/* ============================================================
+   STEP 1 — WELCOME
+   ============================================================ */
+function renderWelcome(){
+  contentEl.innerHTML = '<div class="welcome-hero"><div class="greet">Bab 8</div><h1 class="title-big">' + DATA.meta.title + '</h1><p class="subtitle">Dua jenis kata sifat dalam bahasa Jepang: kata sifat i dan kata sifat na. Plus cara bertanya seperti apa dengan donna.</p><div class="time-est">Estimasi ' + DATA.meta.estimateMin + ' menit</div></div><h2 class="screen-title">Selamat Datang!</h2><p class="instruction">Ikuti langkah-langkah berikut sampai selesai ya. Tinggal tap tombol LANJUT di bawah.</p><div class="step-list">' + DATA.meta.stepNames.map(function(name, i){
+    var done = i < state.step;
+    var active = i === state.step;
+    return '<div class="step-list-item ' + (done?'done':'') + ' ' + (active?'active':'') + '"><div class="step-list-num">' + (i+1) + '</div><div>' + name + '</div></div>';
+  }).join('') + '</div>';
+
+  bottomActionEl.innerHTML = '<button class="btn-primary" id="nextBtn">LANJUT &rarr;</button>';
+  document.getElementById('nextBtn').onclick = function(){
+    state.step = 1;
+    state.subStep = 0;
+    state.flashFlipped = false;
+    saveState();
+    render();
+  };
+}
+
+/* ============================================================
+   STEP 2 — KOSAKATA
+   ============================================================ */
+function renderVocab(){
+  var v = DATA.vocab[state.subStep];
+  var total = DATA.vocab.length;
+  var isLast = state.subStep === total - 1;
+
+  contentEl.innerHTML = '<h2 class="screen-title">Kosakata</h2><p class="instruction">Baca kata ini. Tap kartu untuk lihat artinya.</p><div class="flashcard-wrap"><div class="flashcard ' + (state.flashFlipped ? 'flipped' : '') + '" id="flashcard"><div class="flashcard-face flashcard-front"><div class="kanji">' + v.kanji + '</div><div class="hiragana">' + v.hiragana + '</div><div class="tap-hint">' + (state.flashFlipped ? '' : 'Tap untuk lihat arti') + '</div></div><div class="flashcard-face flashcard-back"><div class="romaji">' + v.romaji + '</div><div class="meaning">' + v.indo + '</div><div class="example"><div class="example-label">Contoh kalimat</div><div class="example-jp">' + v.example.jp + '</div><div class="example-id">' + v.example.id + '</div></div></div></div></div><div class="card-counter">Kartu ' + (state.subStep+1) + ' dari ' + total + '</div><div class="dot-row">' + DATA.vocab.map(function(_, i){ return '<div class="dot ' + (i === state.subStep ? 'active' : '') + '"></div>'; }).join('') + '</div>';
+
+  document.getElementById('flashcard').onclick = function(){
+    state.flashFlipped = !state.flashFlipped;
+    saveState();
+    document.getElementById('flashcard').classList.toggle('flipped');
+    var hint = document.querySelector('.flashcard-front .tap-hint');
+    if(hint) hint.style.visibility = state.flashFlipped ? 'hidden' : 'visible';
+    updateVocabBottomAction();
+  };
+
+  updateVocabBottomAction();
+}
+
+function updateVocabBottomAction(){
+  if(!state.flashFlipped){
+    bottomActionEl.innerHTML = '<div class="back-row"><button class="btn-text" id="backBtn" ' + (state.subStep === 0 ? 'style="visibility:hidden"' : '') + '>&larr; Kembali</button></div><button class="btn-primary" disabled>TAP KARTU UNTUK LANJUT</button>';
+    var bb = document.getElementById('backBtn');
+    if(bb) bb.onclick = function(){ goPrev(); };
+  } else {
+    var isLast = state.subStep === DATA.vocab.length - 1;
+    bottomActionEl.innerHTML = '<div class="back-row"><button class="btn-text" id="backBtn">&larr; Kembali</button></div><button class="btn-primary" id="nextBtn">' + (isLast ? 'LANJUT KE POLA KALIMAT &rarr;' : 'KARTU BERIKUTNYA &rarr;') + '</button>';
+    document.getElementById('backBtn').onclick = function(){ goPrev(); };
+    document.getElementById('nextBtn').onclick = function(){ goNext(); };
+  }
+}
+
+/* ============================================================
+   STEP 3 — POLA KALIMAT
+   ============================================================ */
+function renderPattern(){
+  var p = DATA.patterns[state.subStep];
+  var total = DATA.patterns.length;
+  var isLast = state.subStep === total - 1;
+
+  var formulaHTML = p.formulaParts.map(function(f){
+    var cls = f.cls || 'plain';
+    return '<span class="formula-' + cls + '">' + f.text + '</span>';
+  }).join('');
+
+  contentEl.innerHTML = '<h2 class="screen-title">Pola Kalimat</h2><p class="instruction">Baca pola kalimat ini. Tidak perlu dihafal, cukup dipahami.</p><div class="pattern-card"><span class="pattern-num-pill">POLA ' + (state.subStep+1) + '</span><div class="pattern-name">' + p.name + '</div><div class="formula-box">' + formulaHTML + '</div><div class="pattern-explain">' + p.explanation + '</div><div class="examples-mini">' + p.examples.map(function(ex){ return '<div class="example-mini"><div class="example-mini-jp">' + ex.jp + '</div><div class="example-mini-id">Artinya: ' + ex.id + '</div></div>'; }).join('') + '</div><div class="warning-box"><span class="label">Perhatikan</span><div class="wrong-line">Jangan: ' + p.warning.wrong + '</div><div class="right-line">Yang benar: ' + p.warning.right + '</div></div></div><div class="card-counter">Pola ' + (state.subStep+1) + ' dari ' + total + '</div>';
+
+  bottomActionEl.innerHTML = '<div class="back-row"><button class="btn-text" id="backBtn">&larr; Kembali</button></div><button class="btn-primary" id="nextBtn">' + (isLast ? 'LANJUT KE PERCAKAPAN &rarr;' : 'POLA BERIKUTNYA &rarr;') + '</button>';
+  document.getElementById('backBtn').onclick = function(){ goPrev(); };
+  document.getElementById('nextBtn').onclick = function(){ goNext(); };
+}
+
+/* ============================================================
+   STEP 4 — PERCAKAPAN
+   ============================================================ */
+function renderConversation(){
+  var c = DATA.conversation;
+  var lastBy = null;
+  var chatHTML = c.lines.map(function(line){
+    var nameBlock = '';
+    if(lastBy !== line.by){
+      nameBlock = '<div class="chat-name ' + line.side + '">' + line.by + '</div>';
+      lastBy = line.by;
+    }
+    return nameBlock + '<div class="chat-bubble ' + line.side + '"><div class="jp">' + line.jp + '</div><div class="romaji">' + line.romaji + '</div><div class="id"><span class="label">Artinya</span>' + line.id + '</div></div>';
+  }).join('');
+
+  contentEl.innerHTML = '<h2 class="screen-title">Percakapan</h2><p class="instruction">Baca percakapan berikut pelan-pelan.</p><div class="situation-line"><span class="label">Situasi:</span><span>' + c.situation + '</span></div><div class="chat">' + chatHTML + '</div>';
+
+  bottomActionEl.innerHTML = '<div class="back-row"><button class="btn-text" id="backBtn">&larr; Kembali</button></div><button class="btn-primary" id="nextBtn">LANJUT KE CATATAN BUDAYA &rarr;</button>';
+  document.getElementById('backBtn').onclick = function(){ goPrev(); };
+  document.getElementById('nextBtn').onclick = function(){ goNext(); };
+}
+
+/* ============================================================
+   STEP 5 — BUDAYA
+   ============================================================ */
+function renderCulture(){
+  contentEl.innerHTML = '<h2 class="screen-title">Catatan Budaya</h2><p class="instruction">Ini fakta menarik tentang budaya Jepang yang berhubungan dengan materi hari ini.</p>' + DATA.culture.map(function(c){ return '<div class="culture-card"><div class="culture-title">' + c.title + '</div><div class="culture-text">' + c.text + '</div></div>'; }).join('') + '<div class="culture-card"><div class="culture-title">Empat musim di Jepang</div><div class="culture-text"><p>Jepang punya 4 musim yang jelas. Masing-masing punya bulan dan ciri khas.</p></div><div class="formal-row"><div class="fi-card"><div class="fi-label">Semi (haru)</div><div class="fi-text"><p>Maret - Mei</p><p>Sakura mekar</p></div></div><div class="fi-card"><div class="fi-label">Panas (natsu)</div><div class="fi-text"><p>Juni - Agustus</p><p>Festival musim panas</p></div></div></div><div class="formal-row"><div class="fi-card"><div class="fi-label">Gugur (aki)</div><div class="fi-text"><p>September - November</p><p>Daun momiji berubah warna</p></div></div><div class="fi-card"><div class="fi-label">Dingin (fuyu)</div><div class="fi-text"><p>Desember - Februari</p><p>Salju di banyak daerah</p></div></div></div></div>';
+
+  bottomActionEl.innerHTML = '<div class="back-row"><button class="btn-text" id="backBtn">&larr; Kembali</button></div><button class="btn-primary" id="nextBtn">LANJUT KE RANGKUMAN &rarr;</button>';
+  document.getElementById('backBtn').onclick = function(){ goPrev(); };
+  document.getElementById('nextBtn').onclick = function(){ goNext(); };
+}
+
+/* ============================================================
+   STEP 6 — RANGKUMAN
+   ============================================================ */
+function renderSummary(){
+  var s = DATA.summary;
+  contentEl.innerHTML = '<h2 class="screen-title">Rangkuman</h2><p class="instruction">Ini ringkasan semua yang sudah kamu pelajari hari ini. Bacalah sekali lagi.</p><div class="summary-section-title">Kamu sudah belajar kosakata ini:</div><div class="summary-list">' + s.vocabList.map(function(v){ return '<div class="summary-list-item"><span class="jp">' + v.jp + '</span><span class="id">' + v.id + '</span></div>'; }).join('') + '</div><div class="summary-section-title">Dan pola kalimat ini:</div><div class="summary-list">' + s.patternList.map(function(p){ return '<div class="summary-pattern"><div class="name">' + p.name + '</div><div class="formula">' + p.formula + '</div></div>'; }).join('') + '</div><div class="summary-section-title">Yang harus diingat:</div><div class="key-points">' + s.points.map(function(pt, i){ return '<div class="key-point"><div class="key-point-num">' + (i+1) + '</div><div class="key-point-text">' + pt + '</div></div>'; }).join('') + '</div><div class="motivation-text">Bagus! Kamu sudah sampai langkah terakhir. Sekarang saatnya kuis!</div>';
+
+  bottomActionEl.innerHTML = '<div class="back-row"><button class="btn-text" id="backBtn">&larr; Kembali</button></div><button class="btn-primary" id="nextBtn">MULAI QUIZ &rarr;</button>';
+  document.getElementById('backBtn').onclick = function(){ goPrev(); };
+  document.getElementById('nextBtn').onclick = function(){ goNext(); };
+}
+
+/* ============================================================
+   STEP 7 — QUIZ
+   ============================================================ */
+function renderQuizQuestion(){
+  var q = DATA.quiz[state.subStep];
+  var total = DATA.quiz.length;
+  var answered = state.quizAnswered !== null;
+  var isCorrect = answered && state.quizAnswered === q.correct;
+  var isLast = state.subStep === total - 1;
+
+  var feedbackHTML = '';
+  if(answered){
+    if(isCorrect){
+      feedbackHTML = '<div class="quiz-feedback correct"><span class="verdict">Benar!</span>' + q.explainCorrect + '</div>';
+    } else {
+      feedbackHTML = '<div class="quiz-feedback wrong"><span class="verdict">Belum tepat.</span>Jawaban yang benar adalah: <b>' + q.options[q.correct] + '</b>. ' + q.explainWrong + '</div>';
+    }
+  }
+
+  contentEl.innerHTML = '<h2 class="screen-title">Quiz</h2><p class="instruction">Jawab pertanyaan berikut. Tidak apa-apa kalau salah, yang penting dicoba!</p><div class="quiz-progress">Soal ' + (state.subStep+1) + ' dari ' + total + '</div><div class="quiz-question">' + q.q + '</div><div class="quiz-options">' + q.options.map(function(opt, i){
+    var cls = 'quiz-option';
+    if(answered){
+      cls += ' disabled';
+      if(i === q.correct) cls += ' correct';
+      else if(i === state.quizAnswered) cls += ' wrong';
+    }
+    return '<button class="' + cls + '" data-idx="' + i + '"><span class="quiz-option-letter">' + String.fromCharCode(65+i) + '</span><span>' + opt + '</span></button>';
+  }).join('') + '</div>' + feedbackHTML;
+
+  if(!answered){
+    document.querySelectorAll('.quiz-option').forEach(function(el){
+      el.onclick = function(){
+        state.quizAnswered = parseInt(el.dataset.idx);
+        saveState();
+        render();
+      };
+    });
+  }
+
+  if(!answered){
+    bottomActionEl.innerHTML = '<div class="back-row"><button class="btn-text" id="backBtn" ' + (state.subStep === 0 ? 'style="visibility:hidden"' : '') + '>&larr; Kembali</button></div><button class="btn-primary" disabled>PILIH JAWABAN UNTUK LANJUT</button>';
+    var bb = document.getElementById('backBtn');
+    if(bb) bb.onclick = function(){ goPrev(); };
+  } else {
+    bottomActionEl.innerHTML = '<div class="back-row"><button class="btn-text" id="backBtn">&larr; Kembali</button></div><button class="btn-primary" id="nextBtn">' + (isLast ? 'SELESAIKAN QUIZ &rarr;' : 'SOAL BERIKUTNYA &rarr;') + '</button>';
+    document.getElementById('backBtn').onclick = function(){ state.quizAnswered = null; goPrev(); };
+    document.getElementById('nextBtn').onclick = function(){ goNext(); };
+  }
+}
+
+/* ============================================================
+   QUIZ RESULT
+   ============================================================ */
+function renderQuizResult(){
+  var answers = state.quizAnswers || [];
+  var total = DATA.quiz.length;
+  var correct = 0;
+  for(var i=0; i<total; i++){
+    if(answers[i] === DATA.quiz[i].correct) correct++;
+  }
+  var pct = Math.round((correct/total)*100);
+
+  var message, submessage;
+  if(pct >= 90){ message = 'Luar biasa!'; submessage = 'Kamu sangat pintar! Skor kamu ' + pct + '%.'; }
+  else if(pct >= 70){ message = 'Bagus sekali!'; submessage = 'Terus semangat belajar! Skor kamu ' + pct + '%.'; }
+  else if(pct >= 50){ message = 'Lumayan!'; submessage = 'Coba ulangi materinya ya. Skor kamu ' + pct + '%.'; }
+  else { message = 'Jangan menyerah!'; submessage = 'Baca lagi dari awal ya. Skor kamu ' + pct + '%.'; }
+
+  var circumference = 2 * Math.PI * 70;
+  var offset = circumference - (pct/100) * circumference;
+
+  contentEl.innerHTML = '<div class="result-screen"><div class="result-title">Selesai!</div><div class="score-circle"><svg width="180" height="180" viewBox="0 0 180 180"><circle cx="90" cy="90" r="70" class="score-bg"/><circle cx="90" cy="90" r="70" class="score-fg" stroke-dasharray="' + circumference + '" stroke-dashoffset="' + offset + '"/></svg><div class="score-text"><div class="score-val" id="scoreAnimVal">0%</div><div class="score-lbl">SKOR</div></div></div><div class="result-message">' + message + '</div><div class="result-submessage">' + submessage + '</div><div style="font-size:14px;color:var(--steel);margin-bottom:24px">Kamu menjawab <b>' + correct + '</b> dari <b>' + total + '</b> soal dengan benar.</div></div>';
+
+  var scoreEl = document.getElementById('scoreAnimVal');
+  var current = 0;
+  var target = pct;
+  var step = Math.max(1, Math.floor(target/30));
+  var counter = setInterval(function(){
+    current += step;
+    if(current >= target){ current = target; clearInterval(counter); }
+    scoreEl.textContent = current + '%';
+  }, 30);
+
+  if(pct >= 90) showConfetti();
+
+  bottomActionEl.innerHTML = '<button class="btn-secondary" id="retryBtn">ULANGI QUIZ</button><button class="btn-text" id="restartBtn" style="margin-top:6px">Ulangi dari awal</button>';
+  document.getElementById('retryBtn').onclick = function(){
+    state.step = 6;
+    state.subStep = 0;
+    state.quizAnswered = null;
+    state.quizAnswers = [];
+    saveState();
+    render();
+  };
+  document.getElementById('restartBtn').onclick = function(){
+    resetState();
+    state.step = 0;
+    state.subStep = 0;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    state.quizAnswers = [];
+    saveState();
+    render();
+  };
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function goNext(){
+  var counts = getStepCounts();
+  var order = ['welcome','vocab','patterns','conversation','culture','summary','quiz'];
+  var currentKey = order[state.step];
+  var currentCount = counts[currentKey];
+
+  if(state.step === 6 && state.quizAnswered !== null){
+    if(!state.quizAnswers) state.quizAnswers = [];
+    state.quizAnswers[state.subStep] = state.quizAnswered;
+  }
+
+  if(state.subStep < currentCount - 1){
+    state.subStep++;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    saveState();
+    render();
+    return;
+  }
+  if(state.step < 6){
+    state.step++;
+    state.subStep = 0;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    saveState();
+    render();
+    return;
+  }
+  if(state.step === 6 && state.subStep === currentCount - 1){
+    saveState();
+    renderQuizResult();
+    return;
+  }
+}
+
+function goPrev(){
+  if(state.subStep > 0){
+    state.subStep--;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    saveState();
+    render();
+    return;
+  }
+  if(state.step > 0){
+    var counts = getStepCounts();
+    var order = ['welcome','vocab','patterns','conversation','culture','summary','quiz'];
+    state.step--;
+    var prevKey = order[state.step];
+    state.subStep = counts[prevKey] - 1;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    saveState();
+    render();
+    return;
+  }
+}
+
+/* ============================================================
+   RESUME DIALOG
+   ============================================================ */
+function showResumeDialog(){
+  var modalRoot = document.getElementById('modalRoot');
+  var stepName = DATA.meta.stepNames[state.step];
+
+  modalRoot.innerHTML = '<div class="modal-backdrop"><div class="modal-card"><div class="modal-icon">IKUZE JAPAN</div><div class="modal-title">Selamat Datang Kembali!</div><div class="modal-text">Kemarin kamu berhenti di <b>Langkah ' + (state.step+1) + ' dari 7</b>: ' + stepName + '.<br>Mau lanjut dari situ?</div><div class="modal-buttons"><button class="btn-primary" id="resumeBtn">YA, LANJUTKAN &rarr;</button><button class="btn-text" id="restartBtn" style="margin-top:6px">Mulai dari awal</button></div></div></div>';
+
+  document.getElementById('resumeBtn').onclick = function(){
+    modalRoot.innerHTML = '';
+    render();
+  };
+  document.getElementById('restartBtn').onclick = function(){
+    resetState();
+    state.step = 0;
+    state.subStep = 0;
+    state.flashFlipped = false;
+    state.quizAnswered = null;
+    state.quizAnswers = [];
+    saveState();
+    modalRoot.innerHTML = '';
+    render();
+  };
+}
+
+/* ============================================================
+   CONFETTI
+   ============================================================ */
+function showConfetti(){
+  var canvas = document.getElementById('confetti');
+  var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var colors = ['#5645d4','#dd5b00','#ff64c8','#1aae39','#f5d75e','#2a9d99','#7b3ff2'];
+  var particles = [];
+  for(var i=0; i<140; i++){
+    particles.push({
+      x: Math.random()*canvas.width,
+      y: -20,
+      vx: (Math.random()-0.5)*7,
+      vy: Math.random()*4 + 2,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      size: Math.random()*7 + 4,
+      rot: Math.random()*Math.PI*2,
+      vr: (Math.random()-0.5)*0.25
+    });
+  }
+  var frames = 0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(function(p){
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.12;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+      ctx.restore();
+    });
+    frames++;
+    if(frames < 180) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+function shouldShowResume(){
+  if(!state.startedAt) return false;
+  if(state.step === 0 && state.subStep === 0) return false;
+  if(state.step === 6 && state.subStep === DATA.quiz.length - 1) return false;
+  return true;
+}
+
+if(shouldShowResume()){
+  showResumeDialog();
+} else {
+  render();
+}
+
+window.addEventListener('resize', function(){
+  var canvas = document.getElementById('confetti');
+  if(canvas){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+});
+</script>
+</body>
+</html>

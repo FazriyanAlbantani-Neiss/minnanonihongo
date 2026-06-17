@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a1530">
+<meta name="mobile-web-app-capable" content="yes">
+<title>IKUZE JAPAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS (from design.md — Notion design system)
+   ============================================================ */
+:root{
+  --primary:#5645d4;
+  --primary-pressed:#4534b3;
+  --primary-deep:#3a2a99;
+  --on-primary:#ffffff;
+  --brand-navy:#0a1530;
+  --brand-navy-deep:#070f24;
+  --brand-navy-mid:#1a2a52;
+  --link-blue:#0075de;
+  --brand-orange:#dd5b00;
+  --brand-pink:#ff64c8;
+  --brand-purple:#7b3ff2;
+  --brand-green:#1aae39;
+  --brand-yellow:#f5d75e;
+  --brand-teal:#2a9d99;
+  --canvas:#ffffff;
+  --surface:#f6f5f4;
+  --surface-soft:#fafaf9;
+  --hairline:#e5e3df;
+  --hairline-soft:#ede9e4;
+  --hairline-strong:#c8c4be;
+  --ink:#1a1a1a;
+  --ink-deep:#000000;
+  --charcoal:#37352f;
+  --slate:#5d5b54;
+  --steel:#787671;
+  --stone:#a4a097;
+  --muted:#bbb8b1;
+  --on-dark:#ffffff;
+  --on-dark-muted:#a4a097;
+  --success:#1aae39;
+  --font:'Inter',-apple-system,system-ui,'Segoe UI',Helvetica,sans-serif;
+  --r-sm:6px;
+  --r-md:8px;
+  --r-lg:12px;
+  --r-xl:16px;
+  --r-full:9999px;
+  --safe-top:env(safe-area-inset-top,0px);
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.55;
+  color:var(--on-dark);
+  background:linear-gradient(180deg,var(--brand-navy) 0%,var(--brand-navy-mid) 60%,var(--brand-navy) 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
+  min-height:100vh;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+
+/* ============================================================
+   STAR/CIRCLE DECORATIONS — full page background
+   ============================================================ */
+.stars{
+  position:fixed;inset:0;
+  pointer-events:none;
+  z-index:0;
+  overflow:hidden;
+}
+.star{
+  position:absolute;
+  border-radius:50%;
+}
+/* Decorative dots & circles spread across full page */
+.s1{width:14px;height:14px;background:var(--brand-pink);top:8%;left:6%;opacity:0.55}
+.s2{width:8px;height:8px;background:var(--brand-yellow);top:14%;right:14%;opacity:0.7}
+.s3{width:20px;height:20px;background:var(--primary);top:22%;right:8%;opacity:0.4}
+.s4{width:6px;height:6px;background:var(--brand-teal);top:6%;left:48%;opacity:0.6}
+.s5{width:12px;height:12px;background:var(--brand-orange);top:32%;left:4%;opacity:0.5}
+.s6{width:10px;height:10px;background:var(--brand-green);top:38%;right:18%;opacity:0.5}
+.s7{width:18px;height:18px;background:var(--brand-purple);top:46%;left:12%;opacity:0.4}
+.s8{width:8px;height:8px;background:var(--brand-pink);top:52%;right:6%;opacity:0.55}
+.s9{width:14px;height:14px;background:var(--brand-yellow);top:58%;left:8%;opacity:0.5}
+.s10{width:6px;height:6px;background:var(--brand-orange);top:64%;right:14%;opacity:0.6}
+.s11{width:22px;height:22px;background:var(--primary);top:70%;left:50%;opacity:0.3;transform:translateX(-50%)}
+.s12{width:10px;height:10px;background:var(--brand-teal);top:74%;right:8%;opacity:0.55}
+.s13{width:16px;height:16px;background:var(--brand-pink);top:80%;left:6%;opacity:0.45}
+.s14{width:8px;height:8px;background:var(--brand-green);top:86%;left:46%;opacity:0.55}
+.s15{width:12px;height:12px;background:var(--brand-purple);top:90%;right:10%;opacity:0.4}
+.s16{width:6px;height:6px;background:var(--brand-yellow);top:96%;left:20%;opacity:0.6}
+
+/* ============================================================
+   APP
+   ============================================================ */
+#app{
+  position:relative;
+  z-index:1;
+  min-height:100vh;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  padding:calc(48px + var(--safe-top)) 24px 32px;
+  text-align:center;
+  position:relative;
+}
+.hero-eyebrow{
+  font-size:11px;
+  color:var(--on-dark-muted);
+  text-transform:uppercase;
+  letter-spacing:2.5px;
+  font-weight:600;
+  margin-bottom:14px;
+}
+.hero-logo{
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  color:var(--on-dark);
+  line-height:1;
+  margin-bottom:10px;
+}
+.hero-sub{
+  font-size:15px;
+  color:var(--on-dark-muted);
+  line-height:1.5;
+  max-width:320px;
+  margin:0 auto;
+}
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+.container{
+  max-width:560px;
+  margin:0 auto;
+  padding:16px 20px 0;
+}
+
+/* ============================================================
+   SECTION LABEL
+   ============================================================ */
+.section-label{
+  display:flex;align-items:center;gap:10px;
+  font-size:11px;
+  font-weight:700;
+  color:var(--on-dark-muted);
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  margin:0 4px 14px;
+}
+.section-label::after{
+  content:'';
+  flex:1;
+  height:1px;
+  background:rgba(255,255,255,0.15);
+}
+
+/* ============================================================
+   CHAPTER CARDS
+   ============================================================ */
+.list{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding-bottom:40px;
+}
+
+.card{
+  display:block;
+  background:var(--canvas);
+  color:var(--ink);
+  border-radius:var(--r-xl);
+  padding:24px;
+  cursor:pointer;
+  transition:transform 150ms ease,box-shadow 150ms ease;
+  position:relative;
+  border:1px solid var(--hairline);
+  box-shadow:0 4px 20px rgba(0,0,0,0.18);
+}
+.card:active{transform:scale(0.99)}
+.card:hover{box-shadow:0 6px 24px rgba(0,0,0,0.25)}
+
+.card-head{
+  display:flex;align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+}
+.card-eyebrow{
+  font-size:11px;
+  font-weight:700;
+  color:var(--primary);
+  letter-spacing:1px;
+  text-transform:uppercase;
+  background:var(--tint-lavender, #e6e0f5);
+  padding:4px 10px;
+  border-radius:var(--r-full);
+}
+.card.done .card-eyebrow{background:rgba(26,174,57,0.12);color:var(--success)}
+
+.card-title{
+  font-size:22px;
+  font-weight:700;
+  color:var(--ink-deep);
+  line-height:1.25;
+  letter-spacing:-0.3px;
+  margin-bottom:8px;
+}
+.card-desc{
+  font-size:14px;
+  color:var(--slate);
+  line-height:1.5;
+  margin-bottom:16px;
+}
+.card-meta{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;
+  color:var(--steel);
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+.card-meta-sep{
+  width:3px;height:3px;
+  border-radius:var(--r-full);
+  background:var(--stone);
+  opacity:0.6;
+}
+
+.card-action{
+  display:flex;align-items:center;justify-content:space-between;
+  height:48px;
+  padding:0 18px;
+  background:var(--surface);
+  color:var(--ink);
+  font-size:15px;
+  font-weight:600;
+  border-radius:var(--r-md);
+  border:1px solid var(--hairline-strong);
+  transition:background 150ms ease;
+}
+.card-action:active{background:var(--hairline-soft)}
+.card-action .arrow{font-size:18px;transition:transform 150ms ease;color:var(--steel)}
+.card:hover .card-action .arrow{transform:translateX(3px);color:var(--primary)}
+
+.card.started .card-action{
+  background:var(--ink-deep);
+  color:var(--on-dark);
+  border-color:var(--ink-deep);
+}
+.card.started .card-action .arrow{color:var(--on-dark)}
+.card.done .card-action{
+  background:var(--success);
+  color:var(--on-dark);
+  border-color:var(--success);
+}
+.card.done .card-action .arrow{color:var(--on-dark)}
+
+/* Subtle accent dot in card corner (matches chapter tint) */
+.card-accent{
+  position:absolute;
+  top:24px;right:24px;
+  width:10px;height:10px;
+  border-radius:var(--r-full);
+  background:var(--primary);
+  opacity:0.85;
+}
+.card.done .card-accent{background:var(--success)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer{
+  text-align:center;
+  padding:24px 20px calc(32px + env(safe-area-inset-bottom,0px));
+  font-size:12px;
+  color:var(--on-dark-muted);
+}
+.footer .brand{
+  font-weight:700;
+  color:var(--on-dark);
+  letter-spacing:1px;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero-inner,.section-label,.card,.footer{
+  animation:fadeUp 280ms ease both;
+}
+.hero-inner{animation-delay:0ms}
+.section-label{animation-delay:80ms}
+.card:nth-child(1){animation-delay:160ms}
+.card:nth-child(2){animation-delay:240ms}
+.card:nth-child(3){animation-delay:320ms}
+.card:nth-child(4){animation-delay:400ms}
+.footer{animation-delay:480ms}
+</style>
+</head>
+<body>
+
+<!-- ===== STAR/CIRCLE DECORATIONS (fixed, behind everything) ===== -->
+<div class="stars" aria-hidden="true">
+  <div class="star s1"></div>
+  <div class="star s2"></div>
+  <div class="star s3"></div>
+  <div class="star s4"></div>
+  <div class="star s5"></div>
+  <div class="star s6"></div>
+  <div class="star s7"></div>
+  <div class="star s8"></div>
+  <div class="star s9"></div>
+  <div class="star s10"></div>
+  <div class="star s11"></div>
+  <div class="star s12"></div>
+  <div class="star s13"></div>
+  <div class="star s14"></div>
+  <div class="star s15"></div>
+  <div class="star s16"></div>
+</div>
+
+<div id="app">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Belajar Bahasa Jepang</div>
+      <h1 class="hero-logo">IKUZE JAPAN</h1>
+      <p class="hero-sub">Satu bab setiap kali. Baca pelan, pahami, dan lanjut ke bab berikutnya.</p>
+    </div>
+  </section>
+
+  <!-- ===== MAIN ===== -->
+  <div class="container">
+
+    <div class="section-label">Pilih Bab</div>
+
+    <div class="list" id="list"></div>
+
+    <div class="footer">
+      <div><span class="brand">IKUZE JAPAN</span> · Minna no Nihongo</div>
+      <div style="margin-top:4px">Progress otomatis tersimpan di perangkat ini.</div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CHAPTER LIST — tambah bab baru di array ini
+   ============================================================ */
+const CHAPTERS = [
+  {
+    num: 5,
+    title: 'Kalender dan Partikel Baru',
+    description: 'Cara menyebut tanggal, bulan, dan tahun. Plus 4 partikel baru: へ, で, と, も.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: '../bab-5/index.html',
+    storageKey: 'ikuzebab5-v1'
+  },
+  {
+    num: 6,
+    title: 'Kata Kerja Transitif dan Mengajak',
+    description: 'Kata kerja yang butuh objek (を), tempat kegiatan (で), dan cara mengajak orang lain.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: '../bab-6/index.html',
+    storageKey: 'ikuzebab6-v1'
+  },
+  {
+    num: 7,
+    title: 'Memberi, Menerima, dan Sudah',
+    description: 'Cara memberi dan menerima dengan partikel に, kata もう untuk "sudah", dan menghilangkan partikel.',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: '../bab-7/index.html',
+    storageKey: 'ikuzebab7-v1'
+  },
+  {
+    num: 8,
+    title: 'Kata Sifat i & na',
+    description: 'Dua jenis kata sifat dalam bahasa Jepang, negasi, totemo/amari, dan cara bertanya "seperti apa".',
+    meta: ['12 kosakata', '6 pola', '7 langkah'],
+    url: '../bab-8/index.html',
+    storageKey: 'ikuzebab8-v1'
+  }
+];
+
+const TOTAL_STEPS = 7;
+
+function progressOf(ch){
+  try{
+    const raw = localStorage.getItem(ch.storageKey);
+    if(!raw) return {state:'new', pct:0};
+    const d = JSON.parse(raw);
+    if(d.step === 6 && (d.quizAnswers||[]).length > 0){
+      return {state:'done', pct:100};
+    }
+    if((d.step||0) > 0){
+      const subStep = d.subStep || 0;
+      const pct = Math.round(((d.step + subStep*0.1) / TOTAL_STEPS) * 100);
+      return {state:'started', pct:Math.min(pct,99)};
+    }
+    return {state:'new', pct:0};
+  }catch(e){ return {state:'new', pct:0}; }
+}
+
+function render(){
+  document.getElementById('list').innerHTML = CHAPTERS.map(ch => {
+    const p = progressOf(ch);
+    const label = p.state==='done' ? 'ULANGI' : p.state==='started' ? 'LANJUT' : 'MULAI';
+    return `
+      <a class="card ${p.state}" href="${ch.url}">
+        <div class="card-accent"></div>
+        <div class="card-head">
+          <span class="card-eyebrow">Bab ${ch.num}</span>
+        </div>
+        <div class="card-title">${ch.title}</div>
+        <div class="card-desc">${ch.description}</div>
+        <div class="card-meta">
+          ${ch.meta.map((m,i) => i>0 ? `<span class="card-meta-sep"></span><span>${m}</span>` : `<span>${m}</span>`).join('')}
+        </div>
+        <div class="card-action">
+          <span>${label}</span>
+          <span class="arrow">&rarr;</span>
+        </div>
+      </a>
+    `;
+  }).join('');
+}
+
+render();
+</script>
+</body>
+</html>
