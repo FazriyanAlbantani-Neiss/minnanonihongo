@@ -769,7 +769,7 @@ const RENDERERS = [
    STEP 1 — WELCOME
    ============================================================ */
 function renderWelcome(){
-  contentEl.innerHTML = '<div class="welcome-hero"><div class="greet">Bab 12</div><h1 class="title-big">' + DATA.meta.title + '</h1><p class="subtitle">Belajar perkenalan diri, menyebut identitas dengan desu, bertanya dengan ka, serta memakai wa, mo, dan no.</p><div class="time-est">Estimasi ' + DATA.meta.estimateMin + ' menit</div></div><h2 class="screen-title">Selamat Datang!</h2><p class="instruction">Ikuti langkah-langkah berikut sampai selesai ya. Tinggal tap tombol LANJUT di bawah.</p><div class="step-list">' + DATA.meta.stepNames.map(function(name, i){
+  contentEl.innerHTML = '<div class="welcome-hero"><div class="greet">Bab 1</div><h1 class="title-big">' + DATA.meta.title + '</h1><p class="subtitle">Belajar perkenalan diri, menyebut identitas dengan desu, bertanya dengan ka, serta memakai wa, mo, dan no.</p><div class="time-est">Estimasi ' + DATA.meta.estimateMin + ' menit</div></div><h2 class="screen-title">Selamat Datang!</h2><p class="instruction">Ikuti langkah-langkah berikut sampai selesai ya. Tinggal tap tombol LANJUT di bawah.</p><div class="step-list">' + DATA.meta.stepNames.map(function(name, i){
     var done = i < state.step;
     var active = i === state.step;
     return '<div class="step-list-item ' + (done?'done':'') + ' ' + (active?'active':'') + '"><div class="step-list-num">' + (i+1) + '</div><div>' + name + '</div></div>';
@@ -1275,20 +1275,29 @@ window.addEventListener('resize', function(){
     </div>
     <!-- Konten yang bisa digulir -->
     <div class="popup-scroll">
-      <div class="popup-badge-icon">&#x1F1EF;&#x1F1F5;</div>
-      <div class="popup-title">IKUZE JAPAN</div>
-      <p class="popup-sub">Gabung komunitas belajar bahasa Jepang kami! Pilih salah satu tombol di bawah untuk terhubung dengan kami.</p>
+      <div style="display: flex; justify-content: center; align-items: center;"><img src="../ikuze.png" alt="icon" style="width: 120px; height: 120px;"></div>
+      <div class="popup-title" style="text-align: center;">IKUZE JAPAN</div>
+      <p class="popup-sub" style="text-align: center;">
+        Gabung komunitas belajar bahasa Jepang kami!
+      </p>
       <div class="popup-btns">
         <!-- TAMBAHKAN TOMBOL BARU DI BAWAH SINI -->
         <a href="https://whatsapp.com/channel/0029Vb7hzsdDzgTKCVpmJI0Y" target="_blank" rel="noopener" class="popup-btn wa">
-          <span class="ic">&#x1F4E2;</span> Ikuti Saluran WA
+          Ikuti Saluran WA
         </a>
+        <a href="https://ikuze-apps.my.id/" target="_blank" rel="noopener" class="popup-btn grp">
+          Kisi-kisi JFT
+       </a>
         <a href="https://chat.whatsapp.com/DmVyvk8Twuc7ozZXUsgO9f" target="_blank" rel="noopener" class="popup-btn grp">
-          <span class="ic">&#x1F4AC;</span> Gabung Grup JFT
+          Gabung Grup JFT
         </a>
         <a href="https://chat.whatsapp.com/CigMsJAw9biGfRkQSRgHbU" target="_blank" rel="noopener" class="popup-btn grp">
-          <span class="ic">&#x1F5E3;&#xFE0F;</span> Gabung Grup Kaiwa
+           Gabung Grup Kaiwa
         </a>
+        <a href="https://ikuze-apps.my.id/minnanonihongo/" target="_blank" rel="noopener" class="popup-btn grp">
+           Kosakata Minna No Nihongo
+        </a>
+        
         <!-- Contoh tombol tambahan (salin & ubah untuk menambah): -->
         <!-- <a href="LINK-ANDA" target="_blank" rel="noopener" class="popup-btn alt"><span class="ic">&#x2B50;</span> Tombol Baru</a> -->
       </div>
@@ -1347,6 +1356,5 @@ window.addEventListener('resize', function(){
   }
 })();
 </script>
-
 </body>
 </html>
